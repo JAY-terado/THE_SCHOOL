@@ -157,7 +157,7 @@ const AdmissionModal: React.FC = () => {
           aria-modal="true"
           aria-labelledby="admission-modal-title"
           data-lenis-prevent
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-[100] flex items-start sm:items-center [@media(max-height:680px)]:items-start justify-center p-3 sm:p-6 [@media(max-height:680px)]:py-3 overflow-y-auto"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -173,23 +173,23 @@ const AdmissionModal: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: 10 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative bg-offwhite w-full max-w-xl rounded-2xl shadow-[0_16px_48px_rgba(11,31,58,0.22)] border border-bordercream overflow-hidden z-10 my-auto"
+            className="relative bg-offwhite w-full max-w-xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] overflow-y-auto rounded-2xl shadow-[0_16px_48px_rgba(11,31,58,0.22)] border border-bordercream z-10 my-auto"
           >
-            <div className="h-1 w-full bg-gold" />
+            <div className="h-1 w-full bg-gold sticky top-0 z-20" />
 
             <button
               type="button"
               onClick={handleClose}
-              className="absolute top-4 right-4 z-20 w-8 h-8 rounded-lg bg-cream hover:bg-bordercream/70 text-muted hover:text-navy flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-9 h-9 rounded-lg bg-cream hover:bg-bordercream/70 text-muted hover:text-navy flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               aria-label="Close admission enquiry dialog"
             >
-              <X size={16} strokeWidth={1.5} />
+              <X size={17} strokeWidth={1.5} />
             </button>
 
-            <div className="p-6 sm:p-8">
+            <div className="p-5 sm:p-7 md:p-8 [@media(max-height:680px)]:p-5">
               {!isSubmitted ? (
                 <div>
-                  <div className="max-w-md mb-6 space-y-2 pr-8">
+                  <div className="max-w-md mb-5 [@media(max-height:680px)]:mb-4 space-y-1.5 pr-9">
                     <span className="inline-block text-xs font-medium text-gold-dark">
                       Admissions Open 2027–28 · Vasai West
                     </span>
@@ -201,9 +201,9 @@ const AdmissionModal: React.FC = () => {
                     </p>
                   </div>
 
-                  <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                  <form onSubmit={handleSubmit} noValidate className="space-y-3.5 sm:space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div className="space-y-1.5">
+                      <div className="space-y-1">
                         <label htmlFor="modal-parentName" className="block text-xs font-medium text-navy">
                           Parent's name <span className="text-rose-600">*</span>
                         </label>
@@ -215,7 +215,7 @@ const AdmissionModal: React.FC = () => {
                           onChange={handleInputChange}
                           onBlur={handleBlur}
                           placeholder="Full name"
-                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${getFieldClass(
+                          className={`w-full h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${getFieldClass(
                             'parentName',
                             formData.parentName
                           )}`}
@@ -228,7 +228,7 @@ const AdmissionModal: React.FC = () => {
                         )}
                       </div>
 
-                      <div className="space-y-1.5">
+                      <div className="space-y-1">
                         <label htmlFor="modal-phone" className="block text-xs font-medium text-navy">
                           Mobile number <span className="text-rose-600">*</span>
                         </label>
@@ -243,7 +243,7 @@ const AdmissionModal: React.FC = () => {
                           onChange={handleInputChange}
                           onBlur={handleBlur}
                           placeholder="10-digit mobile number"
-                          className={`w-full h-10 border px-3 text-[13px] rounded-lg tabular-nums focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${getFieldClass(
+                          className={`w-full h-10 border px-3 text-base sm:text-[13px] rounded-lg tabular-nums focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${getFieldClass(
                             'phone',
                             formData.phone
                           )}`}
@@ -257,7 +257,7 @@ const AdmissionModal: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="space-y-1.5">
+                    <div className="space-y-1">
                       <label htmlFor="modal-email" className="block text-xs font-medium text-navy">
                         Email address <span className="text-rose-600">*</span>
                       </label>
@@ -269,7 +269,7 @@ const AdmissionModal: React.FC = () => {
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         placeholder="parent@example.com"
-                        className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${getFieldClass(
+                        className={`w-full h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${getFieldClass(
                           'email',
                           formData.email
                         )}`}
@@ -283,7 +283,7 @@ const AdmissionModal: React.FC = () => {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div className="space-y-1.5">
+                      <div className="space-y-1">
                         <label htmlFor="modal-childName" className="block text-xs font-medium text-navy">
                           Child's name <span className="text-rose-600">*</span>
                         </label>
@@ -295,7 +295,7 @@ const AdmissionModal: React.FC = () => {
                           onChange={handleInputChange}
                           onBlur={handleBlur}
                           placeholder="Child's full name"
-                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${getFieldClass(
+                          className={`w-full h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${getFieldClass(
                             'childName',
                             formData.childName
                           )}`}
@@ -308,7 +308,7 @@ const AdmissionModal: React.FC = () => {
                         )}
                       </div>
 
-                      <div className="space-y-1.5">
+                      <div className="space-y-1">
                         <label htmlFor="modal-grade" className="block text-xs font-medium text-navy">
                           Applying for grade <span className="text-rose-600">*</span>
                         </label>
@@ -318,7 +318,7 @@ const AdmissionModal: React.FC = () => {
                           value={formData.grade}
                           onChange={handleInputChange}
                           onBlur={handleBlur}
-                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 cursor-pointer ${getFieldClass(
+                          className={`w-full h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 cursor-pointer ${getFieldClass(
                             'grade',
                             formData.grade
                           )}`}
@@ -341,7 +341,7 @@ const AdmissionModal: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="space-y-1.5">
+                    <div className="space-y-1">
                       <div className="flex justify-between items-center">
                         <label htmlFor="modal-message" className="block text-xs font-medium text-navy">
                           Questions or remarks <span className="text-muted font-normal">(optional)</span>
@@ -359,7 +359,7 @@ const AdmissionModal: React.FC = () => {
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         placeholder="Curriculum, transport, or campus visit questions"
-                        className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${
+                        className={`w-full h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${
                           touched.message && errors.message
                             ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy'
                             : formData.message.trim().length > 0
@@ -383,7 +383,7 @@ const AdmissionModal: React.FC = () => {
                       <ArrowRight size={16} strokeWidth={1.5} />
                     </button>
 
-                    <div className="pt-1 flex items-center justify-center gap-3 text-xs text-muted">
+                    <div className="pt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-muted">
                       <span className="inline-flex items-center gap-1.5">
                         <ShieldCheck size={14} strokeWidth={1.5} className="text-teal" />
                         <span>Confidential</span>
@@ -411,7 +411,7 @@ const AdmissionModal: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="inline-flex items-center justify-center h-10 bg-cream border border-bordercream text-navy font-medium text-[13px] px-6 rounded-lg hover:bg-bordercream/40 transition-colors duration-150"
+                    className="inline-flex items-center justify-center h-10 bg-cream border border-bordercream text-navy font-medium text-[13px] px-6 rounded-lg hover:border-navy/40 transition-colors duration-150"
                   >
                     Close window
                   </button>

@@ -451,7 +451,7 @@ const Academics: React.FC = () => {
       />
 
       {/* ── FOUR STAGES OVERVIEW ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <span className="text-[13px] font-medium text-gold-dark block">
@@ -484,7 +484,7 @@ const Academics: React.FC = () => {
                       framed={false}
                       className="border-b border-bordercream"
                     />
-                    <div className={`p-6 border-t-[3px] ${card.accent}`}>
+                    <div className={`p-5 xl:p-6 border-t-[3px] ${card.accent}`}>
                       <div className="flex items-center justify-between gap-2 mb-1">
                         <h3 className="font-serif-display text-xl font-medium text-navy">
                           {card.title}
@@ -501,11 +501,11 @@ const Academics: React.FC = () => {
                       <p className="text-muted text-[13px] leading-relaxed">{card.desc}</p>
                     </div>
                   </div>
-                  <div className="px-6 pb-6">
+                  <div className="px-5 xl:px-6 pb-5 xl:pb-6">
                     <button
                       type="button"
                       onClick={() => handleStageChange(card.id, true)}
-                      className="text-teal-dark text-[13px] font-medium inline-flex items-center gap-1.5 hover:text-navy text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md"
+                      className="min-h-[36px] text-teal-dark text-[13px] font-medium inline-flex items-center gap-1.5 hover:text-navy text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md"
                     >
                       <span>View roadmap</span>
                       <ArrowRight size={14} strokeWidth={1.5} />
@@ -519,7 +519,7 @@ const Academics: React.FC = () => {
       </section>
 
       {/* ── GRADE-BY-GRADE ROADMAP ── */}
-      <section ref={roadmapRef} className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-b border-bordercream" id="roadmap">
+      <section ref={roadmapRef} className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream" id="roadmap">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-10 space-y-3">
             <span className="text-[13px] font-medium text-gold-dark block">
@@ -544,7 +544,7 @@ const Academics: React.FC = () => {
                   aria-selected={isSelected}
                   type="button"
                   onClick={() => handleStageChange(stage.id)}
-                  className={`h-10 px-4 text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                  className={`h-10 sm:h-11 px-4 text-xs sm:text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                     isSelected
                       ? 'bg-navy text-white'
                       : 'bg-white text-navy border border-bordercream hover:bg-cream-light'
@@ -567,7 +567,7 @@ const Academics: React.FC = () => {
                   aria-selected={isSelected}
                   type="button"
                   onClick={() => setActiveGrade(tab.id)}
-                  className={`h-11 px-5 text-[13px] font-medium transition-colors duration-150 border-b-2 -mb-px shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                  className={`h-11 px-4 sm:px-5 text-xs sm:text-[13px] font-medium transition-colors duration-150 border-b-2 -mb-px shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                     isSelected
                       ? 'border-gold-dark text-navy font-semibold'
                       : 'border-transparent text-muted hover:text-navy'
@@ -662,7 +662,7 @@ const Academics: React.FC = () => {
       </section>
 
       {/* ── BEYOND THE CORE ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <span className="text-[13px] font-medium text-gold-dark block">Beyond the Core</span>

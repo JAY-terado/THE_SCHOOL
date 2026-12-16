@@ -109,7 +109,7 @@ const CampusLife: React.FC = () => {
       />
 
       {/* ── CO-CURRICULAR CLUBS ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-14">
             <div className="lg:col-span-6 space-y-3">
@@ -138,7 +138,7 @@ const CampusLife: React.FC = () => {
             Student Clubs &amp; Programmes
           </h3>
 
-          <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
             {clubs.map((club) => {
               const Icon = club.icon;
               return (
@@ -162,7 +162,7 @@ const CampusLife: React.FC = () => {
       </section>
 
       {/* ── ANNUAL EVENTS CALENDAR ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-b border-bordercream" id="events">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream" id="events">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
             <div className="lg:col-span-6 space-y-3">
@@ -203,9 +203,9 @@ const CampusLife: React.FC = () => {
       </section>
 
       {/* ── STUDENT LEADERSHIP ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
-          <div data-gsap="reveal" className="md:col-span-6 space-y-5">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div data-gsap="reveal" className="lg:col-span-6 space-y-5">
             <span className="text-[13px] font-medium text-gold-dark block">Student Leadership</span>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               We develop leaders, <span className="text-teal-dark font-normal">not just achievers</span>
@@ -221,7 +221,7 @@ const CampusLife: React.FC = () => {
             </p>
           </div>
 
-          <div data-gsap="stagger" className="md:col-span-6 space-y-4">
+          <div data-gsap="stagger" className="lg:col-span-6 space-y-4">
             <div data-gsap="item" className="bg-navy text-white p-6 border-l-4 border-gold rounded-xl">
               <h3 className="font-serif-display text-xl font-medium text-gold-light mb-1.5">
                 Student Council

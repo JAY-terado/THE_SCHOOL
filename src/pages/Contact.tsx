@@ -145,10 +145,10 @@ const Contact: React.FC = () => {
       />
 
       {/* ── CONTACT MAIN ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Info Column */}
-          <div data-gsap="reveal" className="md:col-span-5 space-y-6">
+          <div data-gsap="reveal" className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
               <span className="text-[13px] font-medium text-gold-dark block">Contact Details</span>
               <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
@@ -220,7 +220,7 @@ const Contact: React.FC = () => {
           </div>
 
           {/* Form Column */}
-          <div data-gsap="reveal" className="md:col-span-7 space-y-6">
+          <div data-gsap="reveal" className="lg:col-span-7 space-y-6">
             <div className="bg-cream p-6 sm:p-8 md:p-10 border border-bordercream rounded-2xl">
               <AnimatePresence mode="wait">
                 {!isSubmitted ? (
@@ -254,7 +254,7 @@ const Contact: React.FC = () => {
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         placeholder="Your full name"
-                        className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                        className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                           'name',
                           formData.name
                         )}`}
@@ -283,7 +283,7 @@ const Contact: React.FC = () => {
                           onChange={handleInputChange}
                           onBlur={handleBlur}
                           placeholder="10-digit mobile number"
-                          className={`w-full h-10 border px-3 text-[13px] rounded-lg tabular-nums focus:outline-none transition-colors duration-150 ${getFieldClass(
+                          className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg tabular-nums focus:outline-none transition-colors duration-150 ${getFieldClass(
                             'phone',
                             formData.phone
                           )}`}
@@ -307,7 +307,7 @@ const Contact: React.FC = () => {
                           onChange={handleInputChange}
                           onBlur={handleBlur}
                           placeholder="email@example.com"
-                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                          className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                             'email',
                             formData.email
                           )}`}
@@ -332,7 +332,7 @@ const Contact: React.FC = () => {
                           value={formData.role}
                           onChange={handleInputChange}
                           onBlur={handleBlur}
-                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                          className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                             'role',
                             formData.role
                           )}`}
@@ -361,7 +361,7 @@ const Contact: React.FC = () => {
                           value={formData.subject}
                           onChange={handleInputChange}
                           onBlur={handleBlur}
-                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                          className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                             'subject',
                             formData.subject
                           )}`}
@@ -398,7 +398,7 @@ const Contact: React.FC = () => {
                         onBlur={handleBlur}
                         maxLength={1000}
                         placeholder="Tell us how we can help you"
-                        className={`w-full border px-3 py-2.5 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 min-h-[120px] resize-y ${
+                        className={`w-full border px-3 py-2.5 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 min-h-[120px] resize-y ${
                           touched.message && errors.message
                             ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy'
                             : formData.message.trim().length > 0
@@ -475,8 +475,8 @@ const Contact: React.FC = () => {
       </section>
 
       {/* ── CAMPUS LOCATION CARD ── */}
-      <section className="bg-cream border-t border-b border-bordercream py-14 px-4 md:px-8">
-        <div data-gsap="reveal" className="max-w-6xl mx-auto bg-white border border-bordercream rounded-2xl p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <section className="bg-cream border-t border-b border-bordercream py-12 sm:py-14 px-4 sm:px-6 md:pr-14 xl:px-8">
+        <div data-gsap="reveal" className="max-w-6xl mx-auto bg-white border border-bordercream rounded-2xl p-6 sm:p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-16 h-20 rounded-xl bg-navy border border-gold/30 px-2.5 py-2 flex items-center justify-center shrink-0">
               <img
@@ -510,7 +510,7 @@ const Contact: React.FC = () => {
       </section>
 
       {/* ── QUICK LINKS GRID ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-10 space-y-2">
             <span className="text-[13px] font-medium text-gold-dark block">Looking for something specific?</span>
@@ -519,7 +519,7 @@ const Contact: React.FC = () => {
             </h2>
           </div>
 
-          <div data-gsap="stagger" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {quickLinks.map((item) => {
               const Icon = item.icon;
               return (
@@ -527,7 +527,7 @@ const Contact: React.FC = () => {
                   key={item.name}
                   to={item.path}
                   data-gsap="item"
-                  className="flex items-center gap-3 p-5 bg-white border border-bordercream rounded-xl text-navy hover:border-gold hover:bg-cream-light transition-colors duration-150 group"
+                  className="flex items-center gap-3 p-4 sm:p-5 bg-white border border-bordercream rounded-xl text-navy hover:border-gold hover:bg-cream-light transition-colors duration-150 group"
                 >
                   <div className="w-10 h-10 rounded-lg bg-cream border border-bordercream flex items-center justify-center text-teal-dark shrink-0">
                     <Icon size={18} strokeWidth={1.5} />

@@ -116,7 +116,7 @@ const Home: React.FC = () => {
       stage: 'Early Years',
       levels: 'Playgroup · Nursery · Jr KG · Sr KG',
       desc: 'Play-based discovery, sensory richness, and joyful beginnings—where curiosity is born.',
-      cardClass: 'bg-white border-bordercream hover:border-gold lg:min-h-[296px]',
+      cardClass: 'bg-white border-bordercream hover:border-gold lg:min-h-[268px] xl:min-h-[296px]',
       badgeClass: 'bg-cream text-gold-dark',
       numClass: 'text-muted/60',
       titleClass: 'text-navy',
@@ -130,7 +130,7 @@ const Home: React.FC = () => {
       stage: 'Primary School',
       levels: 'Grades 1–5',
       desc: 'Strong foundations in literacy, numeracy, and inquiry—where a love of learning deepens.',
-      cardClass: 'bg-cream border-[#DDD5C7] hover:border-gold lg:min-h-[348px]',
+      cardClass: 'bg-cream border-[#DDD5C7] hover:border-gold lg:min-h-[308px] xl:min-h-[348px]',
       badgeClass: 'bg-[#EAE1CE] text-gold-dark',
       numClass: 'text-muted/60',
       titleClass: 'text-navy',
@@ -144,7 +144,7 @@ const Home: React.FC = () => {
       stage: 'Middle School',
       levels: 'Grades 6–8',
       desc: 'Analytical thinking, project-based learning, and leadership—where identity and ambition form.',
-      cardClass: 'bg-teal-dark border-teal-dark hover:border-gold/80 lg:min-h-[400px]',
+      cardClass: 'bg-teal-dark border-teal-dark hover:border-gold/80 lg:min-h-[348px] xl:min-h-[400px]',
       badgeClass: 'bg-white/15 text-cream-light',
       numClass: 'text-white/50',
       titleClass: 'text-white',
@@ -158,7 +158,7 @@ const Home: React.FC = () => {
       stage: 'Secondary School',
       levels: 'Grades 9–12',
       desc: 'Academic excellence, career readiness, and university pathways—where futures are built.',
-      cardClass: 'bg-navy border-navy hover:border-gold/80 lg:min-h-[452px]',
+      cardClass: 'bg-navy border-navy hover:border-gold/80 lg:min-h-[388px] xl:min-h-[452px]',
       badgeClass: 'bg-white/15 text-cream-light',
       numClass: 'text-white/50',
       titleClass: 'text-white',
@@ -213,13 +213,13 @@ const Home: React.FC = () => {
   return (
     <div ref={pageRef}>
       {/* ── FIRST SCREEN: FULL-VIEWPORT HERO CAROUSEL + HIGHLIGHTS BAR ── */}
-      <div className="min-h-[calc(100dvh-77px)] flex flex-col">
+      <div className="min-h-[calc(100dvh-64px-58px-env(safe-area-inset-bottom))] md:min-h-[calc(100dvh-68px)] xl:min-h-[calc(100dvh-76px)] [@media(max-height:660px)]:md:min-h-[calc(100dvh-64px)] flex flex-col">
         <HeroCarousel slides={heroSlides} facts={heroFacts} />
 
         {/* ── HIGHLIGHTS STRIP ── */}
-        <section className="bg-gold py-2.5 border-b border-gold/30 shrink-0" aria-label="School Highlights">
-          <div className="max-w-6xl mx-auto px-4 md:px-8">
-            <div className="flex gap-10 overflow-x-auto scrollbar-none justify-between whitespace-nowrap">
+        <section className="bg-gold py-2 sm:py-2.5 border-b border-gold/30 shrink-0" aria-label="School Highlights">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 md:pr-14 xl:px-8">
+            <div className="flex gap-6 sm:gap-10 overflow-x-auto scrollbar-none justify-between whitespace-nowrap">
               {highlights.map((item) => (
                 <div key={item} className="flex items-center gap-2 text-[11px] font-semibold text-navy uppercase tracking-[0.08em] shrink-0">
                   <span className="text-navy/50" aria-hidden="true">✦</span>
@@ -232,7 +232,7 @@ const Home: React.FC = () => {
       </div>
 
       {/* ── PHILOSOPHY ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite overflow-hidden">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite overflow-hidden">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div data-gsap="reveal" className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-3">
@@ -252,22 +252,22 @@ const Home: React.FC = () => {
             </p>
 
             {/* Three Mini Feature Cards */}
-            <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg pt-1">
-              <div className="bg-cream rounded-xl p-4 text-center flex flex-col items-center justify-center gap-2.5 border border-bordercream/60">
-                <GraduationCap size={24} strokeWidth={1.5} className="text-navy" />
-                <span className="text-xs font-medium text-navy leading-snug">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 max-w-lg pt-1">
+              <div className="bg-cream rounded-xl p-2.5 sm:p-4 text-center flex flex-col items-center justify-center gap-2 sm:gap-2.5 border border-bordercream/60">
+                <GraduationCap size={22} strokeWidth={1.5} className="text-navy sm:w-6 sm:h-6" />
+                <span className="text-[11px] sm:text-xs font-medium text-navy leading-snug">
                   Holistic<br />Development
                 </span>
               </div>
-              <div className="bg-cream rounded-xl p-4 text-center flex flex-col items-center justify-center gap-2.5 border border-bordercream/60">
-                <Users size={24} strokeWidth={1.5} className="text-navy" />
-                <span className="text-xs font-medium text-navy leading-snug">
+              <div className="bg-cream rounded-xl p-2.5 sm:p-4 text-center flex flex-col items-center justify-center gap-2 sm:gap-2.5 border border-bordercream/60">
+                <Users size={22} strokeWidth={1.5} className="text-navy sm:w-6 sm:h-6" />
+                <span className="text-[11px] sm:text-xs font-medium text-navy leading-snug">
                   Expert<br />Faculty
                 </span>
               </div>
-              <div className="bg-cream rounded-xl p-4 text-center flex flex-col items-center justify-center gap-2.5 border border-bordercream/60">
-                <Trophy size={24} strokeWidth={1.5} className="text-navy" />
-                <span className="text-xs font-medium text-navy leading-snug">
+              <div className="bg-cream rounded-xl p-2.5 sm:p-4 text-center flex flex-col items-center justify-center gap-2 sm:gap-2.5 border border-bordercream/60">
+                <Trophy size={22} strokeWidth={1.5} className="text-navy sm:w-6 sm:h-6" />
+                <span className="text-[11px] sm:text-xs font-medium text-navy leading-snug">
                   Future-Ready<br />Skills
                 </span>
               </div>
@@ -320,7 +320,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── PILLARS ── */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-12 bg-cream border-t border-b border-bordercream">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-12 bg-cream border-t border-b border-bordercream">
         <div className="w-full">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl space-y-3">
@@ -356,11 +356,11 @@ const Home: React.FC = () => {
                 <div
                   key={pillar.title}
                   data-gsap="item"
-                  className="group px-[30px] lg:px-10 pt-[34px] pb-[42px] border-b border-[#D9D2C4] transition-colors duration-300 hover:bg-cream-light focus-within:bg-cream-light motion-reduce:transition-none sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0"
+                  className="group px-5 sm:px-7 xl:px-10 py-7 lg:py-9 border-b border-[#D9D2C4] transition-colors duration-300 hover:bg-cream-light focus-within:bg-cream-light motion-reduce:transition-none sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0"
                 >
-                  <span className="block w-7 h-0.5 bg-gold mb-[18px] transition-[width] duration-300 group-hover:w-14 motion-reduce:transition-none" />
-                  <Icon size={30} strokeWidth={1.25} className="text-gold-dark mb-[26px]" />
-                  <h3 className="font-serif-display text-[27px] leading-[1.15] font-medium text-navy mb-3">
+                  <span className="block w-7 h-0.5 bg-gold mb-4 lg:mb-[18px] transition-[width] duration-300 group-hover:w-14 motion-reduce:transition-none" />
+                  <Icon size={28} strokeWidth={1.25} className="text-gold-dark mb-5 lg:mb-[26px]" />
+                  <h3 className="font-serif-display text-2xl xl:text-[27px] leading-[1.15] font-medium text-navy mb-3">
                     {pillar.title}
                   </h3>
                   <p className="text-muted text-sm leading-[1.75] max-w-[42ch]">{pillar.desc}</p>
@@ -372,7 +372,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── PROGRAMMES OVERVIEW ── */}
-      <section className="relative overflow-hidden py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+      <section className="relative overflow-hidden py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
         {/* Smooth layered cream contour planes rising subtly behind the staircase */}
         <svg
           aria-hidden="true"
@@ -462,7 +462,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── LEARNING FRAMEWORK ── */}
-      <section className="relative overflow-hidden py-16 md:py-24 px-4 md:px-8 bg-navy text-white">
+      <section className="relative overflow-hidden py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-navy text-white">
         <img
           src="/campus/library-lounge.webp"
           alt=""
@@ -484,7 +484,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── FACILITIES GLIMPSE ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-xl space-y-3">
@@ -504,7 +504,7 @@ const Home: React.FC = () => {
             </Link>
           </div>
 
-          <div data-gsap="stagger" className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div data-gsap="stagger" className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             {facilities.map((fac) => {
               const Icon = fac.icon;
               return (
@@ -512,7 +512,7 @@ const Home: React.FC = () => {
                   key={fac.name}
                   to="/infrastructure"
                   data-gsap="item"
-                  className="bg-cream border border-bordercream p-5 rounded-xl flex items-center gap-3 hover:border-gold hover:bg-cream-light transition-colors duration-150"
+                  className="bg-cream border border-bordercream p-3.5 sm:p-5 rounded-xl flex items-center gap-2.5 sm:gap-3 hover:border-gold hover:bg-cream-light transition-colors duration-150"
                 >
                   <div className="w-9 h-9 rounded-lg bg-white border border-bordercream flex items-center justify-center shrink-0 text-teal-dark">
                     <Icon size={18} strokeWidth={1.5} />
@@ -526,7 +526,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── TESTIMONIALS ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-bordercream">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-bordercream">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <span className="text-[13px] font-medium text-gold-dark block">
@@ -537,7 +537,7 @@ const Home: React.FC = () => {
             </h2>
           </div>
 
-          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
             {testimonials.map((testi) => (
               <div
                 key={testi.author}

@@ -213,7 +213,7 @@ const Admissions: React.FC = () => {
       />
 
       {/* ── WHY FAMILIES ENTRUST US ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <span className="text-[13px] font-medium text-gold-dark block">Why Families Entrust Us</span>
@@ -244,9 +244,9 @@ const Admissions: React.FC = () => {
       </section>
 
       {/* ── ENROLMENT PROCESS ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-b border-bordercream" id="process">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
-          <div data-gsap="reveal" className="md:col-span-5 space-y-5">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream" id="process">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div data-gsap="reveal" className="lg:col-span-5 space-y-5">
             <span className="text-[13px] font-medium text-gold-dark block">The Process</span>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               Your Pathway <span className="text-teal-dark font-normal">to Enrolment</span>
@@ -279,7 +279,7 @@ const Admissions: React.FC = () => {
             </div>
           </div>
 
-          <div data-gsap="stagger" className="md:col-span-7 space-y-5 relative">
+          <div data-gsap="stagger" className="lg:col-span-7 space-y-5 relative">
             <div className="absolute left-[22px] top-6 bottom-6 w-px bg-bordercream hidden sm:block" />
 
             {steps.map((step) => (
@@ -302,9 +302,9 @@ const Admissions: React.FC = () => {
       </section>
 
       {/* ── ENQUIRY FORM ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite" id="apply">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
-          <div data-gsap="reveal" className="md:col-span-5 space-y-5">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite" id="apply">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div data-gsap="reveal" className="lg:col-span-5 space-y-5">
             <span className="text-[13px] font-medium text-gold-dark block">Apply Now</span>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               Start your <span className="text-teal-dark font-normal">enquiry today</span>
@@ -345,7 +345,7 @@ const Admissions: React.FC = () => {
             </div>
           </div>
 
-          <div data-gsap="reveal" className="md:col-span-7 bg-cream p-6 sm:p-8 md:p-10 border border-bordercream rounded-2xl">
+          <div data-gsap="reveal" className="lg:col-span-7 bg-cream p-6 sm:p-8 md:p-10 border border-bordercream rounded-2xl">
             <AnimatePresence mode="wait">
               {!isSubmitted ? (
                 <motion.form
@@ -374,7 +374,7 @@ const Admissions: React.FC = () => {
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         placeholder="Full name"
-                        className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                        className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                           'parentName',
                           formData.parentName
                         )}`}
@@ -401,7 +401,7 @@ const Admissions: React.FC = () => {
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         placeholder="10-digit mobile number"
-                        className={`w-full h-10 border px-3 text-[13px] rounded-lg tabular-nums focus:outline-none transition-colors duration-150 ${getFieldClass(
+                        className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg tabular-nums focus:outline-none transition-colors duration-150 ${getFieldClass(
                           'phone',
                           formData.phone
                         )}`}
@@ -427,7 +427,7 @@ const Admissions: React.FC = () => {
                       onChange={handleInputChange}
                       onBlur={handleBlur}
                       placeholder="parent@example.com"
-                      className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                      className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                         'email',
                         formData.email
                       )}`}
@@ -453,7 +453,7 @@ const Admissions: React.FC = () => {
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         placeholder="Child's full name"
-                        className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                        className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                           'childName',
                           formData.childName
                         )}`}
@@ -477,7 +477,7 @@ const Admissions: React.FC = () => {
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         placeholder="DD/MM/YYYY"
-                        className={`w-full h-10 border px-3 text-[13px] rounded-lg tabular-nums focus:outline-none transition-colors duration-150 ${getFieldClass(
+                        className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg tabular-nums focus:outline-none transition-colors duration-150 ${getFieldClass(
                           'childDob',
                           formData.childDob
                         )}`}
@@ -502,7 +502,7 @@ const Admissions: React.FC = () => {
                         value={formData.grade}
                         onChange={handleInputChange}
                         onBlur={handleBlur}
-                        className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                        className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                           'grade',
                           formData.grade
                         )}`}
@@ -532,7 +532,7 @@ const Admissions: React.FC = () => {
                         name="year"
                         value={formData.year}
                         onChange={handleInputChange}
-                        className="w-full h-10 bg-white border border-bordercream px-3 text-[13px] rounded-lg focus:outline-none focus:border-teal transition-colors duration-150"
+                        className="w-full h-11 sm:h-10 bg-white border border-bordercream px-3 text-base sm:text-[13px] rounded-lg focus:outline-none focus:border-teal transition-colors duration-150"
                       >
                         <option>2027–28</option>
                         <option>2028–29</option>
@@ -549,7 +549,7 @@ const Admissions: React.FC = () => {
                       name="source"
                       value={formData.source}
                       onChange={handleInputChange}
-                      className="w-full h-10 bg-white border border-bordercream px-3 text-[13px] rounded-lg focus:outline-none focus:border-teal transition-colors duration-150"
+                      className="w-full h-11 sm:h-10 bg-white border border-bordercream px-3 text-base sm:text-[13px] rounded-lg focus:outline-none focus:border-teal transition-colors duration-150"
                     >
                       <option value="">Select an option</option>
                       <option>Word of mouth</option>
@@ -575,7 +575,7 @@ const Admissions: React.FC = () => {
                       onBlur={handleBlur}
                       maxLength={1000}
                       placeholder="Tell us anything that would help us support your child better"
-                      className={`w-full border px-3 py-2.5 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 min-h-[100px] resize-y ${
+                      className={`w-full border px-3 py-2.5 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 min-h-[100px] resize-y ${
                         touched.message && errors.message
                           ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy'
                           : formData.message.trim().length > 0
@@ -633,7 +633,7 @@ const Admissions: React.FC = () => {
       </section>
 
       {/* ── DOCUMENTS REQUIRED ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-b border-bordercream">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream">
         <div className="max-w-5xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <span className="text-[13px] font-medium text-gold-dark block">Documents Required</span>
@@ -680,7 +680,7 @@ const Admissions: React.FC = () => {
       </section>
 
       {/* ── FAQS ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite" id="faq">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite" id="faq">
         <div className="max-w-3xl mx-auto">
           <div className="mb-12 space-y-3">
             <span className="text-[13px] font-medium text-gold-dark block">Frequently Asked Questions</span>

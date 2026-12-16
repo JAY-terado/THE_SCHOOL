@@ -39,9 +39,9 @@ const About: React.FC = () => {
       />
 
       {/* ── WELCOME MESSAGE ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-b border-bordercream">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
-          <div data-gsap="reveal" className="md:col-span-7 space-y-5">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-b border-bordercream">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div data-gsap="reveal" className="lg:col-span-7 space-y-5">
             <span className="text-[13px] font-medium text-gold-dark block">
               Welcome Message
             </span>
@@ -56,7 +56,7 @@ const About: React.FC = () => {
             </p>
           </div>
 
-          <div data-gsap="stagger" className="md:col-span-5 space-y-4">
+          <div data-gsap="stagger" className="lg:col-span-5 space-y-4">
             <div data-gsap="item" className="bg-white p-5 border border-bordercream border-l-4 border-l-gold rounded-xl">
               <h3 className="font-serif-display text-lg font-medium text-navy mb-1">
                 Inquiry-Led Cambridge Pedagogy
@@ -86,9 +86,9 @@ const About: React.FC = () => {
       </section>
 
       {/* ── OUR STORY ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
-          <div data-gsap="reveal" className="md:col-span-7 space-y-5">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div data-gsap="reveal" className="lg:col-span-7 space-y-5">
             <span className="text-[13px] font-medium text-gold-dark block">
               Our Story
             </span>
@@ -106,7 +106,7 @@ const About: React.FC = () => {
             </p>
           </div>
 
-          <div data-gsap="reveal" className="md:col-span-5 space-y-4">
+          <div data-gsap="reveal" className="lg:col-span-5 space-y-4">
             <EditorialPhoto
               src="/campus/collaborative-studios.webp"
               alt="Senior students collaborating around architectural and environmental landscape plans"
@@ -129,7 +129,7 @@ const About: React.FC = () => {
       </section>
 
       {/* ── OUR MISSION ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-navy text-white border-t border-b border-white/10">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-navy text-white border-t border-b border-white/10">
         <div className="max-w-4xl mx-auto">
           <div data-gsap="reveal" className="space-y-6">
             <span className="text-[13px] font-medium text-gold-light block">
@@ -159,10 +159,10 @@ const About: React.FC = () => {
       </section>
 
       {/* ── OUR MASCOT ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite border-b border-bordercream">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
-          <div data-gsap="reveal" className="md:col-span-4 flex justify-center">
-            <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-navy flex items-center justify-center p-8 border-2 border-gold/80 ring-1 ring-gold/30 ring-offset-4 ring-offset-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite border-b border-bordercream">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div data-gsap="reveal" className="lg:col-span-4 flex justify-center">
+            <div className="w-40 h-40 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-full bg-navy flex items-center justify-center p-6 sm:p-8 border-2 border-gold/80 ring-1 ring-gold/30 ring-offset-4 ring-offset-offwhite">
               <img
                 src="/brand/tse-emblem.webp"
                 alt="The School of Excellence Torch and Laurel Crest"
@@ -173,7 +173,7 @@ const About: React.FC = () => {
             </div>
           </div>
 
-          <div data-gsap="reveal" className="md:col-span-8 space-y-5">
+          <div data-gsap="reveal" className="lg:col-span-8 space-y-5">
             <span className="text-[13px] font-medium text-gold-dark block">
               Our Emblem
             </span>
@@ -191,7 +191,7 @@ const About: React.FC = () => {
       </section>
 
       {/* ── LEADERSHIP MESSAGES ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-b border-bordercream">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-b border-bordercream">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <span className="text-[13px] font-medium text-gold-dark block">
@@ -203,7 +203,7 @@ const About: React.FC = () => {
           </div>
 
           <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-            <div data-gsap="item" className="bg-navy text-white p-8 rounded-2xl border-b-4 border-gold">
+            <div data-gsap="item" className="bg-navy text-white p-6 sm:p-8 rounded-2xl border-b-4 border-gold">
               <p className="font-serif-display text-base md:text-lg text-white/90 leading-relaxed mb-4">
                 Education is not merely the acquisition of knowledge. It is the cultivation of character, the awakening of curiosity, and the building of courage. At The School of Excellence, we do not measure our success by the marks our students achieve—we measure it by the people they become.
               </p>
@@ -239,7 +239,7 @@ const About: React.FC = () => {
       </section>
 
       {/* ── FOUNDATION: MISSION, VISION & VALUES ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <span className="text-[13px] font-medium text-gold-dark block">Our Foundation</span>
@@ -249,14 +249,14 @@ const About: React.FC = () => {
           </div>
 
           <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-            <div data-gsap="item" className="bg-navy text-white p-8 rounded-2xl border-b-4 border-gold">
+            <div data-gsap="item" className="bg-navy text-white p-6 sm:p-8 rounded-2xl border-b-4 border-gold">
               <span className="text-xs text-gold-light font-medium block mb-3">Our Mission</span>
               <p className="font-serif-display text-lg md:text-xl text-white/95 leading-relaxed">
                 To nurture confident, compassionate, and future-ready learners through experiential education, strong values, academic excellence, and holistic development in a safe and inspiring environment.
               </p>
             </div>
 
-            <div data-gsap="item" className="bg-teal-dark text-white p-8 rounded-2xl border-b-4 border-gold">
+            <div data-gsap="item" className="bg-teal-dark text-white p-6 sm:p-8 rounded-2xl border-b-4 border-gold">
               <span className="text-xs text-teal-light font-medium block mb-3">Our Vision</span>
               <p className="font-serif-display text-lg md:text-xl text-white/95 leading-relaxed">
                 To become a leading institution that empowers children to think independently, lead responsibly, innovate fearlessly, and contribute meaningfully to the world.
@@ -288,7 +288,7 @@ const About: React.FC = () => {
       </section>
 
       {/* ── EDUCATIONAL PHILOSOPHY ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-navy text-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-navy text-white">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-xl space-y-3">

@@ -74,13 +74,13 @@ const Navbar: React.FC = () => {
         Skip to main content
       </a>
 
-      <div className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-[76px] gap-6">
+      <div className="w-full px-4 sm:px-6 xl:px-8">
+        <div className="flex items-center justify-between h-16 lg:h-[68px] xl:h-[76px] [@media(max-height:660px)]:h-16 gap-3 xl:gap-6">
           {/* Brand Logo */}
           <Link
             to="/"
             onClick={() => setIsOpen(false)}
-            className="flex items-center py-1.5 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="flex items-center py-1 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             aria-label="The School of Excellence Home"
           >
             <img
@@ -88,19 +88,19 @@ const Navbar: React.FC = () => {
               alt="The School of Excellence"
               width={254}
               height={101}
-              className="h-12 md:h-14 w-auto object-contain transition-opacity duration-150 hover:opacity-90"
+              className="h-10 sm:h-11 lg:h-10 xl:h-14 [@media(max-height:660px)]:h-10 w-auto object-contain transition-opacity duration-150 hover:opacity-90"
             />
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+          {/* Desktop Navigation (fits cleanly from 1024px Nest Hub up to 4K) */}
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 min-w-0">
             {links.map((link) => (
               <NavLink
                 key={link.path}
                 to={link.path}
                 end={link.path === '/'}
                 className={({ isActive }) =>
-                  `relative h-10 px-2.5 xl:px-3 inline-flex items-center text-[13px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md after:content-[''] after:absolute after:left-2.5 after:right-2.5 xl:after:left-3 xl:after:right-3 after:bottom-1.5 after:h-[1.5px] after:rounded-full after:transition-transform after:duration-200 after:ease-smooth after:origin-left ${
+                  `relative h-9 xl:h-10 px-2 xl:px-3 inline-flex items-center text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md after:content-[''] after:absolute after:left-2 after:right-2 xl:after:left-3 xl:after:right-3 after:bottom-1.5 after:h-[1.5px] after:rounded-full after:transition-transform after:duration-200 after:ease-smooth after:origin-left ${
                     isActive
                       ? 'text-gold-light after:bg-gold after:scale-x-100'
                       : 'text-white/80 hover:text-white after:bg-gold/60 after:scale-x-0 hover:after:scale-x-100'
@@ -111,31 +111,31 @@ const Navbar: React.FC = () => {
               </NavLink>
             ))}
 
-            <span className="h-4 w-px bg-white/15 mx-2 shrink-0" aria-hidden="true" />
+            <span className="h-4 w-px bg-white/15 mx-1.5 xl:mx-2 shrink-0" aria-hidden="true" />
 
             <Link
               to="/contact"
-              className="h-9 px-4 inline-flex items-center bg-gold text-navy font-medium text-[13px] rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-gold-light active:scale-[0.98] transition-[background-color,transform] duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="h-9 px-3 xl:px-4 inline-flex items-center bg-gold text-navy font-medium text-xs xl:text-[13px] rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-gold-light active:scale-[0.98] transition-[background-color,transform] duration-150 shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Contact Us
             </Link>
           </nav>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile & Tablet Menu Toggle (< 1024px) */}
           <button
             type="button"
             onClick={toggleMenu}
             aria-expanded={isOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-white hover:border-gold/50 hover:text-gold-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="lg:hidden w-11 h-11 flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-white hover:border-gold/50 hover:text-gold-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
-            {isOpen ? <X size={19} strokeWidth={1.5} /> : <Menu size={19} strokeWidth={1.5} />}
+            {isOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.nav
@@ -146,10 +146,10 @@ const Navbar: React.FC = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden bg-navy-dark/95 backdrop-blur-md border-t border-gold/20 overflow-hidden"
+            className="lg:hidden bg-navy-dark/95 backdrop-blur-md border-t border-gold/20 overflow-y-auto max-h-[calc(100dvh-64px)]"
           >
-            <div className="px-4 py-4 space-y-4">
-              <ul className="flex flex-col gap-1">
+            <div className="px-4 sm:px-6 py-4 space-y-4">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 {links.map((link) => (
                   <li key={link.path}>
                     <NavLink
@@ -179,7 +179,7 @@ const Navbar: React.FC = () => {
                 >
                   Contact Us
                 </Link>
-                <div className="flex items-center justify-between text-xs text-white/65 px-1">
+                <div className="flex items-center justify-between text-xs text-white/65 px-1 pb-2">
                   <span>Vasai West Campus</span>
                   <a
                     href="tel:+919876543210"

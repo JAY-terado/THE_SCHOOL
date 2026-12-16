@@ -183,7 +183,7 @@ const News: React.FC = () => {
       />
 
       {/* ── ARTICLES LIST ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
         <div className="max-w-6xl mx-auto space-y-8">
           {/* Category Filter */}
           <div
@@ -200,7 +200,7 @@ const News: React.FC = () => {
                   aria-selected={isSelected}
                   type="button"
                   onClick={() => setActiveTag(tag)}
-                  className={`h-9 px-4 text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                  className={`h-10 px-4 text-xs sm:text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                     isSelected
                       ? 'bg-navy text-white'
                       : 'bg-white text-navy border border-bordercream hover:bg-cream-light'
@@ -295,7 +295,7 @@ const News: React.FC = () => {
       </section>
 
       {/* ── MEDIA BANNER ── */}
-      <section className="py-12 px-4 md:px-8 bg-navy text-white border-t border-white/10">
+      <section className="py-10 sm:py-12 px-4 sm:px-6 md:pr-14 xl:px-8 bg-navy text-white border-t border-white/10">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-1.5">
             <h3 className="font-serif-display text-xl font-medium text-gold-light flex items-center gap-2">
@@ -327,7 +327,7 @@ const News: React.FC = () => {
             aria-modal="true"
             aria-labelledby="news-reader-title"
             data-lenis-prevent
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-[100] flex items-start sm:items-center [@media(max-height:680px)]:items-start justify-center p-3 sm:p-6 overflow-y-auto"
           >
             <motion.div
               initial={{ opacity: 0 }}
@@ -342,7 +342,7 @@ const News: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98, y: 10 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="relative bg-offwhite w-full max-w-2xl rounded-2xl border border-bordercream shadow-[0_16px_48px_rgba(11,31,58,0.22)] overflow-hidden z-10 my-auto"
+              className="relative bg-offwhite w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] overflow-y-auto rounded-2xl border border-bordercream shadow-[0_16px_48px_rgba(11,31,58,0.22)] z-10 my-auto"
             >
               <div className="h-1 w-full bg-gold" />
               <button

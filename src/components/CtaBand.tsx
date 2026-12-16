@@ -23,12 +23,15 @@ const CtaBand: React.FC<CtaBandProps> = ({
   secondaryAction,
   surface = 'cream',
 }) => {
-  const bgClass = surface === 'cream' ? 'bg-cream border-t border-bordercream' : 'bg-offwhite border-t border-bordercream';
+  const bgClass =
+    surface === 'cream'
+      ? 'bg-cream border-t border-bordercream'
+      : 'bg-offwhite border-t border-bordercream';
 
   const renderAction = (action: ActionLink, isPrimary: boolean) => {
     const className = isPrimary
-      ? 'inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-navy text-white font-medium text-sm hover:bg-navy-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2'
-      : 'inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-white border border-bordercream text-navy font-medium text-sm hover:border-navy/40 hover:bg-cream-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2';
+      ? 'w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-navy text-white font-medium text-sm hover:bg-navy-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2'
+      : 'w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-white border border-bordercream text-navy font-medium text-sm hover:border-navy/40 hover:bg-cream-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2';
 
     if (action.isHash) {
       return (
@@ -48,17 +51,17 @@ const CtaBand: React.FC<CtaBandProps> = ({
   };
 
   return (
-    <section className={`py-14 md:py-16 px-4 md:px-8 ${bgClass}`}>
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-8">
+    <section className={`py-12 sm:py-14 md:py-16 px-4 sm:px-6 md:pr-14 xl:px-8 ${bgClass}`}>
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-8">
         <div className="max-w-xl space-y-2">
-          <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+          <h2 className="font-serif-display text-2xl sm:text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
             {title}
           </h2>
           <p className="text-sm md:text-[15px] text-muted leading-relaxed">
             {description}
           </p>
         </div>
-        <div className="flex flex-wrap gap-3 shrink-0">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-3 shrink-0 w-full sm:w-auto">
           {renderAction(primaryAction, true)}
           {secondaryAction && renderAction(secondaryAction, false)}
         </div>

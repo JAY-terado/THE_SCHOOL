@@ -74,7 +74,7 @@ const EditorialPhoto: React.FC<EditorialPhotoProps> = ({
             type="button"
             onClick={() => setIsLightboxOpen(true)}
             aria-label={`View larger image: ${caption || alt}`}
-            className="absolute bottom-3 right-3 w-9 h-9 rounded-lg bg-navy/85 text-white border border-white/15 flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-navy transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="absolute bottom-3 right-3 w-10 h-10 sm:w-9 sm:h-9 rounded-lg bg-navy/85 text-white border border-white/15 flex items-center justify-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-navy transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <Maximize2 size={15} strokeWidth={1.5} />
           </button>
@@ -95,7 +95,7 @@ const EditorialPhoto: React.FC<EditorialPhotoProps> = ({
                 role="dialog"
                 aria-modal="true"
                 aria-label={caption || alt}
-                className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6"
+                className="fixed inset-0 z-[110] flex items-start sm:items-center [@media(max-height:680px)]:items-start justify-center p-3 sm:p-6 overflow-y-auto"
               >
                 <motion.div
                   initial={{ opacity: 0 }}
@@ -110,15 +110,15 @@ const EditorialPhoto: React.FC<EditorialPhotoProps> = ({
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.98, y: 8 }}
                   transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative z-10 max-w-4xl w-full bg-offwhite border border-bordercream rounded-2xl overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.35)]"
+                  className="relative z-10 max-w-4xl w-full bg-offwhite border border-bordercream rounded-2xl overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.35)] my-auto"
                 >
-                  <div className="relative bg-navy-dark flex items-center justify-center max-h-[75vh] overflow-hidden">
+                  <div className="relative bg-navy-dark flex items-center justify-center max-h-[70dvh] [@media(max-height:680px)]:max-h-[60dvh] overflow-hidden">
                     <img
                       src={src}
                       alt={alt}
                       width={width}
                       height={height}
-                      className="w-full max-h-[75vh] object-contain"
+                      className="w-full max-h-[70dvh] [@media(max-height:680px)]:max-h-[60dvh] object-contain"
                     />
                     <button
                       type="button"
@@ -129,14 +129,14 @@ const EditorialPhoto: React.FC<EditorialPhotoProps> = ({
                       <X size={16} strokeWidth={1.5} />
                     </button>
                   </div>
-                  <div className="px-5 py-4 bg-offwhite border-t border-bordercream flex items-center justify-between gap-4">
-                    <p className="text-sm text-navy font-medium leading-snug">
+                  <div className="px-4 sm:px-5 py-3.5 sm:py-4 bg-offwhite border-t border-bordercream flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                    <p className="text-xs sm:text-sm text-navy font-medium leading-snug">
                       {caption || alt}
                     </p>
                     <button
                       type="button"
                       onClick={() => setIsLightboxOpen(false)}
-                      className="h-9 px-4 rounded-lg bg-cream border border-bordercream text-navy text-xs font-medium hover:bg-bordercream/40 transition-colors duration-150 shrink-0"
+                      className="h-9 px-4 rounded-lg bg-cream border border-bordercream text-navy text-xs font-medium hover:bg-bordercream/40 transition-colors duration-150 shrink-0 self-end sm:self-auto"
                     >
                       Close
                     </button>

@@ -155,9 +155,9 @@ const Parents: React.FC = () => {
       />
 
       {/* ── PARTNERSHIP PHILOSOPHY ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
-          <div data-gsap="reveal" className="md:col-span-7 space-y-5">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div data-gsap="reveal" className="lg:col-span-7 space-y-5">
             <span className="text-[13px] font-medium text-gold-dark block">
               Our Partnership Philosophy
             </span>
@@ -175,7 +175,7 @@ const Parents: React.FC = () => {
             </p>
           </div>
 
-          <div data-gsap="stagger" className="md:col-span-5 space-y-4">
+          <div data-gsap="stagger" className="lg:col-span-5 space-y-4">
             <div data-gsap="item" className="bg-cream p-5 border border-bordercream border-t-[3px] border-t-teal rounded-xl">
               <strong className="text-xs text-teal-dark font-medium block mb-1.5">Our Commitment to You</strong>
               <p className="text-muted text-[13px] leading-relaxed">
@@ -201,7 +201,7 @@ const Parents: React.FC = () => {
       </section>
 
       {/* ── SUPPORT SYSTEMS ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-b border-bordercream">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <span className="text-[13px] font-medium text-gold-dark block">How We Keep You Connected</span>
@@ -210,7 +210,7 @@ const Parents: React.FC = () => {
             </h2>
           </div>
 
-          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
             {supportSystems.map((item) => {
               const Icon = item.icon;
               return (
@@ -237,7 +237,7 @@ const Parents: React.FC = () => {
       </section>
 
       {/* ── ACADEMIC YEAR AT A GLANCE ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <span className="text-[13px] font-medium text-gold-dark block">Academic Year at a Glance</span>
@@ -271,7 +271,7 @@ const Parents: React.FC = () => {
       </section>
 
       {/* ── TESTIMONIALS ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-navy text-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-navy text-white">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <span className="text-[13px] font-medium text-gold-light block">Parent Voices</span>
@@ -280,7 +280,7 @@ const Parents: React.FC = () => {
             </h2>
           </div>
 
-          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
             {testimonials.map((testi) => (
               <div
                 key={testi.author}
@@ -306,7 +306,7 @@ const Parents: React.FC = () => {
       </section>
 
       {/* ── PARENT FAQS ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
         <div className="max-w-3xl mx-auto">
           <div className="mb-12 space-y-3">
             <span className="text-[13px] font-medium text-gold-dark block">Parent FAQs</span>

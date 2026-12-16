@@ -189,7 +189,7 @@ const Careers: React.FC = () => {
       />
 
       {/* ── WHY JOIN ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <span className="text-[13px] font-medium text-gold-dark block">Faculty Experience</span>
@@ -223,7 +223,7 @@ const Careers: React.FC = () => {
       </section>
 
       {/* ── OPEN POSITIONS ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-b border-bordercream" id="openings">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream" id="openings">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <span className="text-[13px] font-medium text-gold-dark block">Current Opportunities</span>
@@ -263,7 +263,7 @@ const Careers: React.FC = () => {
       </section>
 
       {/* ── APPLICATION FORM ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite" id="apply-faculty">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite" id="apply-faculty">
         <div className="max-w-3xl mx-auto">
           <div className="bg-cream p-6 sm:p-8 md:p-10 border border-bordercream rounded-2xl">
             <span className="text-[13px] font-medium text-gold-dark block mb-2">Faculty Application</span>
@@ -293,7 +293,7 @@ const Careers: React.FC = () => {
                       onChange={handleInputChange}
                       onBlur={handleBlur}
                       placeholder="Dr. / Mr. / Ms. Full name"
-                      className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                      className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                         'name',
                         formData.name
                       )}`}
@@ -320,7 +320,7 @@ const Careers: React.FC = () => {
                       onChange={handleInputChange}
                       onBlur={handleBlur}
                       placeholder="10-digit mobile number"
-                      className={`w-full h-10 border px-3 text-[13px] rounded-lg tabular-nums focus:outline-none transition-colors duration-150 ${getFieldClass(
+                      className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg tabular-nums focus:outline-none transition-colors duration-150 ${getFieldClass(
                         'phone',
                         formData.phone
                       )}`}
@@ -347,7 +347,7 @@ const Careers: React.FC = () => {
                       onChange={handleInputChange}
                       onBlur={handleBlur}
                       placeholder="name@example.com"
-                      className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                      className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                         'email',
                         formData.email
                       )}`}
@@ -379,7 +379,7 @@ const Careers: React.FC = () => {
                         const err = validateField('selectedRole', selectedRole);
                         setErrors((prev) => ({ ...prev, selectedRole: err || '' }));
                       }}
-                      className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                      className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                         'selectedRole',
                         selectedRole
                       )}`}
@@ -405,7 +405,7 @@ const Careers: React.FC = () => {
                     onChange={handleInputChange}
                     onBlur={handleBlur}
                     placeholder="e.g., 5 years in Cambridge IGCSE / ICSE"
-                    className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                    className={`w-full h-11 sm:h-10 border px-3 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                       'experience',
                       formData.experience
                     )}`}
@@ -434,7 +434,7 @@ const Careers: React.FC = () => {
                     onBlur={handleBlur}
                     maxLength={1000}
                     placeholder="Tell us how you cultivate curiosity and academic excellence in your classroom"
-                    className={`w-full border px-3 py-2.5 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 resize-y ${
+                    className={`w-full border px-3 py-2.5 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 resize-y ${
                       touched.philosophy && errors.philosophy
                         ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy'
                         : formData.philosophy.trim().length > 0

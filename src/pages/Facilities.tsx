@@ -200,7 +200,7 @@ const Facilities: React.FC = () => {
       />
 
       {/* ── INTERACTIVE FACILITY SHOWCASE ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
         <div className="max-w-6xl mx-auto">
           <div
             role="tablist"
@@ -216,7 +216,7 @@ const Facilities: React.FC = () => {
                   aria-selected={isSelected}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`h-10 px-5 text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                  className={`h-10 sm:h-11 px-4 sm:px-5 text-xs sm:text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                     isSelected
                       ? 'bg-navy text-white'
                       : 'bg-white text-navy border border-bordercream hover:bg-cream-light'
@@ -272,10 +272,10 @@ const Facilities: React.FC = () => {
                   <div
                     key={item.name}
                     data-gsap="item"
-                    className="bg-white border border-bordercream p-6 rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:border-gold transition-colors duration-150 flex flex-col justify-between"
+                    className="bg-white border border-bordercream p-5 xl:p-6 rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:border-gold transition-colors duration-150 flex flex-col justify-between"
                   >
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
                         <div className="w-10 h-10 rounded-lg bg-teal-light/40 text-teal-dark flex items-center justify-center shrink-0">
                           <Icon size={18} strokeWidth={1.5} />
                         </div>
@@ -310,7 +310,7 @@ const Facilities: React.FC = () => {
       </section>
 
       {/* ── SAFETY & HYGIENE STANDARDS ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-bordercream">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-bordercream">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
             <div className="lg:col-span-6 space-y-3">

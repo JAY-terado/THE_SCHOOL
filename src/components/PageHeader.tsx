@@ -40,13 +40,13 @@ const PageHeader: React.FC<PageHeaderProps> = ({
   }, [title, eyebrow]);
 
   return (
-    <section className="bg-navy text-white py-14 md:py-20 px-4 md:px-8 border-b border-gold/20">
+    <section className="bg-navy text-white py-12 sm:py-16 xl:py-20 [@media(max-height:680px)]:py-10 px-4 sm:px-6 md:pr-14 xl:px-8 border-b border-gold/20">
       <div className="max-w-6xl mx-auto">
-        <div ref={contentRef} className="max-w-3xl space-y-4">
+        <div ref={contentRef} className="max-w-3xl space-y-3 sm:space-y-4">
           <span className="inline-block text-[13px] font-medium text-gold-light">
             {eyebrow}
           </span>
-          <h1 className="font-serif-display text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.08] tracking-[-0.02em] text-white">
+          <h1 className="font-serif-display text-3xl sm:text-5xl xl:text-6xl [@media(max-height:680px)]:text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-white">
             {title}
             {titleAccent && (
               <>
@@ -55,7 +55,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
               </>
             )}
           </h1>
-          <p className="text-white/75 text-[15px] md:text-lg max-w-2xl leading-relaxed">
+          <p className="text-white/75 text-sm sm:text-[15px] md:text-lg max-w-2xl leading-relaxed">
             {description}
           </p>
         </div>
