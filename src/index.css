@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+@import 'lenis/dist/lenis.css';
 
 @tailwind base;
 @tailwind components;
@@ -6,94 +7,33 @@
 
 @layer base {
   :root {
-    /* Core Brand Palette (Theme Locked) */
-    --color-navy: #0B1F3A;
-    --color-navy-dark: #071426;
-    --color-navy-light: #142848;
-
-    --color-gold: #C9A84C;
-    --color-gold-light: #E8C96A;
-    --color-gold-dark: #9A7826;
-    --color-gold-ink: #7E5F16;
-
-    --color-cream: #F5F0E8;
-    --color-cream-light: #FAF7F2;
-    --color-offwhite: #FAFAF7;
-
-    --color-teal: #246D6D;
-    --color-teal-light: #D4ECEC;
-    --color-teal-dark: #194F4F;
-
-    --color-charcoal: #161B2E;
-    --color-muted: #52586A;
-    --color-border: #E2DDD5;
-
-    /* Legacy variable aliases for backward compatibility */
-    --navy: var(--color-navy);
-    --gold: var(--color-gold);
-    --cream: var(--color-cream);
-    --offwhite: var(--color-offwhite);
-    --teal: var(--color-teal);
-
-    /* Layout tokens */
-    --header-height: 80px;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-height) + 16px);
+    --navy: #0B1F3A;
+    --gold: #C9A84C;
+    --gold-ink: #8A6A1C;
+    --cream: #F5F0E8;
+    --offwhite: #FAFAF7;
+    --teal: #2A7B7B;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body {
     @apply font-sans bg-offwhite text-charcoal antialiased leading-relaxed;
-    text-rendering: optimizeLegibility;
   }
 
-  /* Consistent keyboard focus visibility across every interactive element */
-  a:focus-visible,
-  button:focus-visible,
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible,
-  [tabindex]:focus-visible {
-    outline: 2px solid var(--color-gold);
-    outline-offset: 2px;
-  }
-
-  /* Text selection styling */
   ::selection {
-    background-color: rgba(201, 168, 76, 0.28);
-    color: var(--color-navy);
+    @apply bg-gold/25 text-navy;
   }
 
-  /* Refined scrollbars */
+  /* Custom scrollbars */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background-color: var(--color-cream-light);
+    @apply bg-cream/40;
   }
   ::-webkit-scrollbar-thumb {
-    background-color: rgba(201, 168, 76, 0.5);
-    border-radius: 9999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(201, 168, 76, 0.8);
-  }
-}
-
-@layer components {
-  .t-card-light {
-    @apply bg-white border border-bordercream rounded-card shadow-card;
-  }
-
-  .t-card-cream {
-    @apply bg-cream border border-bordercream rounded-card shadow-card;
-  }
-
-  .t-card-navy {
-    @apply bg-white/[0.04] border border-white/15 rounded-card;
+    @apply bg-navy/20 rounded-full hover:bg-navy/35;
   }
 }
 
@@ -102,11 +42,6 @@
     font-family: 'Cormorant Garamond', Georgia, serif;
   }
 
-  .tabular-figures {
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Scrollbar hiding utility */
   .scrollbar-none::-webkit-scrollbar {
     display: none;
   }
@@ -115,21 +50,7 @@
     scrollbar-width: none;
   }
 
-  /* Subtle hero architectural vignette (restrained, no neon wash) */
-  .bg-glow-radial {
-    background-image: radial-gradient(circle at 50% 42%, rgba(201, 168, 76, 0.11) 0%, transparent 62%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }

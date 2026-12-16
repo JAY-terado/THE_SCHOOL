@@ -1,29 +1,28 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useRef } from 'react';
 import {
   Check,
   ShieldCheck,
   Heart,
-  Sparkles,
+  Droplets,
   School,
-  Users,
   BookOpen,
+  Library,
   Sun,
   Cpu,
-  FlaskConical,
+  Microscope,
   Monitor,
   Palette,
   Music,
-  Mic2,
-  Trophy,
-  Dumbbell,
+  Mic,
+  Activity,
+  Award,
   Compass,
-  type LucideIcon,
 } from 'lucide-react';
-import PageHeader from '../components/ui/PageHeader';
-import SectionHeading from '../components/ui/SectionHeading';
-import CTABand from '../components/ui/CTABand';
-import { fadeInUp, EASE_EDITORIAL } from '../components/ui/motionTokens';
+import type { LucideIcon } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
+import CtaBand from '../components/CtaBand';
+import EditorialPhoto from '../components/EditorialPhoto';
+import { useGsapReveal } from '../hooks/useGsapReveal';
 
 type FacilityItem = {
   icon: LucideIcon;
@@ -33,129 +32,149 @@ type FacilityItem = {
   features: string[];
 };
 
-type CategoryData = {
-  [key: string]: {
+type CategoryKey = 'academic' | 'labs' | 'studios' | 'sports';
+
+type CategoryData = Record<
+  CategoryKey,
+  {
     title: string;
     description: string;
+    image: string;
+    imageAlt: string;
+    imageCaption: string;
     items: FacilityItem[];
-  };
-};
+  }
+>;
 
 const Facilities: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'academic' | 'labs' | 'studios' | 'sports'>('academic');
+  const [activeTab, setActiveTab] = useState<CategoryKey>('academic');
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  useGsapReveal(pageRef, activeTab);
 
-  const tabs = [
+  const tabs: { id: CategoryKey; name: string }[] = [
     { id: 'academic', name: 'Academic Spaces' },
     { id: 'labs', name: 'Science & Tech Labs' },
     { id: 'studios', name: 'Creative Studios' },
     { id: 'sports', name: 'Sports & Fitness' },
-  ] as const;
+  ];
 
   const categoryData: CategoryData = {
     academic: {
       title: 'Academic Spaces',
-      description: 'Environments designed to inspire collaboration, focus, and deep reading — nurturing intellectual curiosity every day.',
+      description: 'Environments designed to inspire collaboration, focus, and deep reading—nurturing intellectual curiosity every day.',
+      image: '/campus/library-lounge.webp',
+      imageAlt: 'Students reading quietly in the sunlit Central Library & Reading Lounge',
+      imageCaption: 'Central Library & Reading Lounge · 12,000+ books, digital archives, and quiet study zones',
       items: [
         {
-          icon: Users,
+          icon: BookOpen,
           name: 'Collaborative Learning Studios',
           desc: 'Climate-controlled academic spaces equipped with ergonomic furniture and adaptable layouts that support both focused seminar study and dynamic group inquiry.',
           metric: 'Ergonomic Architecture',
           features: ['Ergonomic seating', 'Abundant natural light', 'Acoustic design'],
         },
         {
-          icon: BookOpen,
+          icon: Library,
           name: 'Central Library & Reading Lounge',
           desc: 'A vast sanctuary of knowledge featuring print books, digital resources, quiet study cubicles, and comfortable reading nooks for early readers.',
           metric: '12,000+ Books & Journals',
-          features: ['Digital archives access', 'Dedicated primary reading area', 'Lounge reading bays'],
+          features: ['Digital archives access', 'Dedicated primary reading area', 'Quiet lounge seating'],
         },
         {
           icon: Sun,
           name: 'Open-Air Learning Courtyard',
-          desc: 'A landscaped outdoor amphitheatre and courtyard designed for outdoor lessons, poetry readings, debates, and collaborative group discussions.',
+          desc: 'A landscaped outdoor amphitheatre and courtyard designed for outdoor lessons, poetry readings, debates, and collaborative discussions.',
           metric: '250 Seat Capacity',
-          features: ['Green landscaped setting', 'Integrated sound setup', 'Shaded tiered seating'],
+          features: ['Green environment', 'Integrated sound setup', 'Shaded seating tiers'],
         },
       ],
     },
     labs: {
       title: 'Science & Tech Labs',
       description: 'Hands-on discovery spaces where theoretical science and technology principles transform into real creations.',
+      image: '/campus/science-labs.webp',
+      imageAlt: 'Students wearing safety glasses observing specimens through a microscope in the science laboratory',
+      imageCaption: 'Modern Science Laboratories · Dedicated Physics, Chemistry, and Biology workstations',
       items: [
         {
           icon: Cpu,
           name: 'Robotics & STEM Lab',
-          desc: 'A makerspace equipped with 3D printers, electronics workbenches, and robotics modules where students practise design thinking and coding.',
+          desc: 'A makerspace equipped with 3D printers, electronics workbench kits, and robotics modules where students learn design thinking and coding.',
           metric: '25+ Robotics Kits',
-          features: ['Dual-extruder 3D printer', 'Arduino & Raspberry Pi boards', 'Electronics assembly zones'],
+          features: ['Dual-extruder 3D printer', 'Arduino & Raspberry Pi boards', 'Soldering & assembly zones'],
         },
         {
-          icon: FlaskConical,
+          icon: Microscope,
           name: 'Modern Science Laboratories',
-          desc: 'Dedicated, spacious laboratories for Physics, Chemistry, and Biology equipped with professional safety apparatus, microscopes, and ventilation hoods.',
+          desc: 'Dedicated laboratories for Physics, Chemistry, and Biology, each equipped with professional safety apparatus, microscopes, and venting hoods.',
           metric: 'Individual Workstations',
-          features: ['Emergency safety showers', 'High-power optical microscopes', 'Fume ventilation hoods'],
+          features: ['Emergency safety showers', 'High-power optical microscopes', 'Ventilation hoods'],
         },
         {
           icon: Monitor,
           name: 'Junior Computer Lab',
-          desc: 'A high-speed computing studio introducing younger learners to Scratch block coding, typing fluency, digital citizenship, and safe online research.',
+          desc: 'A computing environment where younger learners explore Scratch coding, typing skills, digital citizenship, and guided online research.',
           metric: '1:1 Device Ratio',
-          features: ['Curated educational software', 'Supervised content filters', 'Height-adjustable desks'],
+          features: ['Curated educational software', 'Strict content filters', 'Adjustable height monitors'],
         },
       ],
     },
     studios: {
       title: 'Creative Studios',
-      description: 'Light-filled studios where children explore self-expression, rhythm, composition, and visual storytelling.',
+      description: 'Open studios where children explore self-expression, rhythm, composition, and visual storytelling.',
+      image: '/campus/art-music-studios.webp',
+      imageAlt: 'Students painting watercolours, playing keyboard, and sculpting clay in the Creative Arts Studios',
+      imageCaption: 'Creative Arts Studios · North-lit painting easels, pottery wheels, and music suites',
       items: [
         {
           icon: Palette,
           name: 'Fine Arts Courtyard',
-          desc: 'A sunlit art studio designed for sketching, painting, pottery, and sculpture, complete with individual easels, wash basins, and display walls.',
-          metric: '50+ Easels & Pottery Wheels',
+          desc: 'A sunlit art studio designed for sketching, painting, pottery, and sculpture, complete with individual easels, wash sinks, and gallery panels.',
+          metric: '50+ Easels & Wheels',
           features: ['Natural north-facing light', 'Electric pottery wheels', 'Student gallery walls'],
         },
         {
           icon: Music,
           name: 'Dance Academy Hall',
-          desc: 'A mirrored studio with sprung wooden floors and balanced audio supporting classical Indian, folk, and contemporary choreography.',
-          metric: 'Mirrored & Sprung Floors',
-          features: ['Shock-absorbing wooden flooring', 'Surround sound system', 'Dedicated changing suites'],
+          desc: 'A mirrored dance studio with sprung wooden floors and audio setup, supporting classical Indian dance forms, folk, and contemporary choreography.',
+          metric: 'Sprung Wooden Floors',
+          features: ['Impact-safe sprung flooring', 'Surround sound system', 'Attached changing rooms'],
         },
         {
-          icon: Mic2,
+          icon: Mic,
           name: 'Acoustic Music & Drama Studio',
-          desc: 'Sound-insulated practice suites with pianos, percussion, strings, and recording equipment connected to our black-box rehearsal space.',
-          metric: '15+ Instrument Families',
+          desc: 'Sound-insulated practice suites with pianos, percussion sets, string instruments, and recording gear connected to our black-box rehearsal space.',
+          metric: '15+ Instrument Types',
           features: ['Acoustic sound insulation', 'Digital recording console', 'Choral risers'],
         },
       ],
     },
     sports: {
       title: 'Sports & Fitness Arena',
-      description: 'Physical coordination, endurance, and team spirit built across thoughtfully engineered indoor and outdoor athletic grounds.',
+      description: 'Physical coordination, endurance, and team spirit are built across our indoor and outdoor sports facilities.',
+      image: '/campus/sports-complex.webp',
+      imageAlt: 'Students playing basketball on the outdoor court under coach supervision at the Sports Complex',
+      imageCaption: 'Sports & Fitness Complex · All-weather multi-sport turf and coached court athletics',
       items: [
         {
-          icon: Trophy,
+          icon: Activity,
           name: 'Multi-Sport Turf Arena',
-          desc: 'An all-weather synthetic turf field designed for football, athletics, cricket net practice, and track events with full perimeter netting.',
-          metric: '20,000 Sq. Ft. Arena',
+          desc: 'An all-weather synthetic turf field designed for football, athletics, cricket net practice, and track events, enclosed with safety nets.',
+          metric: '20,000 Sq. Ft. Area',
           features: ['Floodlight illuminated', 'All-weather drainage', 'Spectator seating pavilion'],
         },
         {
-          icon: Dumbbell,
-          name: 'Indoor Basketball & Badminton Complex',
-          desc: 'An indoor sports hall featuring maple wood basketball courts, three badminton courts, table tennis stations, and athletic lockers.',
+          icon: Award,
+          name: 'Indoor Basketball & Badminton',
+          desc: 'An indoor sports centre featuring maple wood basketball courts, three badminton courts, table tennis tables, and athletic gear lockers.',
           metric: 'Maple Wood Courts',
-          features: ['Electronic scoreboards', 'Non-slip athletic finish', 'Ventilated locker suites'],
+          features: ['Electronic scoreboards', 'Non-slip floor sealing', 'Ventilated lockers'],
         },
         {
           icon: Compass,
           name: 'Early Years Play Zone',
-          desc: 'A soft-floored outdoor playground crafted for Playgroup and Kindergarten students, featuring sensory sandboxes, slides, and climbing structures.',
-          metric: 'Impact-Cushioned Flooring',
+          desc: 'A soft-floored outdoor playground designed for playgroup and kindergarten students, with sensory sandboxes, slides, and climbing blocks.',
+          metric: 'Impact-Safe Flooring',
           features: ['Sensory play sandboxes', 'Shaded canopy covers', 'Rounded safety edges'],
         },
       ],
@@ -163,66 +182,43 @@ const Facilities: React.FC = () => {
   };
 
   const safetyStandards = [
-    {
-      icon: <ShieldCheck className="text-teal" size={20} strokeWidth={1.5} aria-hidden="true" />,
-      name: '24/7 CCTV & Guards',
-      desc: 'Continuous surveillance of corridors, playgrounds, and campus gates by verified security personnel.',
-    },
-    {
-      icon: <Heart className="text-teal" size={20} strokeWidth={1.5} aria-hidden="true" />,
-      name: 'Infirmary & Nurse',
-      desc: 'Equipped medical clinic staffed by a full-time registered nurse with rapid emergency hospital tie-ups.',
-    },
-    {
-      icon: <Sparkles className="text-teal" size={20} strokeWidth={1.5} aria-hidden="true" />,
-      name: 'RO Water & Hygiene',
-      desc: 'Multi-stage RO purification stations across floors and twice-daily classroom sanitisation protocols.',
-    },
-    {
-      icon: <School className="text-teal" size={20} strokeWidth={1.5} aria-hidden="true" />,
-      name: 'Eco-Friendly & Safe',
-      desc: 'Solar energy harvesting, low-VOC classroom finishes, and child-safe rounded furniture across all grades.',
-    },
+    { icon: ShieldCheck, name: '24/7 CCTV & Guards', desc: 'Continuous surveillance of corridors, playgrounds, and school gates by trained security staff.' },
+    { icon: Heart, name: 'Infirmary & Nurse', desc: 'Equipped medical room with a registered nurse, first aid, oxygen, and emergency ambulance tie-up.' },
+    { icon: Droplets, name: 'RO Water & Hygiene', desc: 'Multi-stage RO purification plants for drinking water, and classroom sanitisation twice daily.' },
+    { icon: School, name: 'Eco-Friendly & Safe', desc: 'Solar panels, low-VOC wall paint, and rounded child-safe furniture edges across all grades.' },
   ];
 
   const activeCategory = categoryData[activeTab];
 
   return (
-    <div>
+    <div ref={pageRef}>
       <PageHeader
-        breadcrumb="Infrastructure"
         eyebrow="Designed for Growth & Discovery"
-        title={
-          <>
-            Our Campus &amp;<br />
-            <span className="italic text-gold-light font-normal">purpose-built infrastructure</span>
-          </>
-        }
-        subtitle='We believe physical spaces act as the "third teacher". Explore how our campus inspires curiosity, protects wellbeing, and supports human flourishing.'
+        title="Our Campus &"
+        titleAccent="world-class infrastructure"
+        description='Physical spaces serve as the "third teacher." Explore how our campus is built to inspire wonder, protect safety, and support human flourishing.'
       />
 
-      {/* ── INTERACTIVE INFRASTRUCTURE SHOWCASE ── */}
+      {/* ── INTERACTIVE FACILITY SHOWCASE ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-5xl mx-auto">
-          {/* Category Tabs */}
+        <div className="max-w-6xl mx-auto">
           <div
             role="tablist"
-            aria-label="Campus Infrastructure Categories"
-            className="flex gap-2.5 overflow-x-auto scrollbar-none justify-start sm:justify-center mb-12 border-b border-bordercream pb-5 whitespace-nowrap"
+            aria-label="Facility Categories"
+            className="flex gap-2 overflow-x-auto scrollbar-none justify-start sm:justify-center pb-5 mb-12 border-b border-bordercream whitespace-nowrap"
           >
             {tabs.map((tab) => {
-              const selected = activeTab === tab.id;
+              const isSelected = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
-                  type="button"
                   role="tab"
-                  aria-selected={selected}
-                  aria-controls="infrastructure-panel"
+                  aria-selected={isSelected}
+                  type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-5 py-3 text-xs font-semibold uppercase tracking-wider rounded-control transition-colors duration-150 shrink-0 cursor-pointer ${
-                    selected
-                      ? 'bg-navy text-white shadow-card'
+                  className={`h-10 px-5 text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                    isSelected
+                      ? 'bg-navy text-white'
                       : 'bg-white text-navy border border-bordercream hover:bg-cream-light'
                   }`}
                 >
@@ -232,42 +228,65 @@ const Facilities: React.FC = () => {
             })}
           </div>
 
-          <div id="infrastructure-panel" role="tabpanel" aria-live="polite" className="space-y-10">
-            <motion.div
+          <div className="space-y-10">
+            <div
               key={activeTab}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, ease: EASE_EDITORIAL }}
-              className="space-y-3 text-center max-w-2xl mx-auto mb-12"
+              data-gsap="reveal"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
             >
-              <h2 className="font-serif-display text-2.5xl md:text-3xl font-bold text-navy">
-                {activeCategory.title}
-              </h2>
-              <p className="text-muted text-sm leading-relaxed">
-                {activeCategory.description}
-              </p>
-            </motion.div>
+              <div className="lg:col-span-6 space-y-4">
+                <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                  {activeCategory.title}
+                </h2>
+                <p className="text-muted text-[15px] leading-relaxed">
+                  {activeCategory.description}
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {activeCategory.items.map((item) => (
+                    <span
+                      key={item.name}
+                      className="text-xs font-mono text-navy bg-cream border border-bordercream px-2.5 py-1 rounded-md tabular-nums"
+                    >
+                      {item.metric}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="lg:col-span-6">
+                <EditorialPhoto
+                  src={activeCategory.image}
+                  alt={activeCategory.imageAlt}
+                  width={1200}
+                  height={900}
+                  aspectClass="aspect-[4/3]"
+                  objectPosition="object-top"
+                  caption={activeCategory.imageCaption}
+                />
+              </div>
+            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div key={`grid-${activeTab}`} data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {activeCategory.items.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <motion.div
+                  <div
                     key={item.name}
-                    {...fadeInUp}
-                    className="bg-white border border-bordercream p-6 sm:p-7 rounded-card shadow-card hover:border-gold transition-colors duration-200 flex flex-col justify-between"
+                    data-gsap="item"
+                    className="bg-white border border-bordercream p-6 rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:border-gold transition-colors duration-150 flex flex-col justify-between"
                   >
                     <div className="space-y-4">
-                      <div className="w-11 h-11 rounded-control bg-cream flex items-center justify-center text-teal">
-                        <Icon size={22} strokeWidth={1.5} aria-hidden="true" />
-                      </div>
-                      <div>
-                        <h3 className="font-serif-display text-lg font-bold text-navy mb-2">{item.name}</h3>
-                        <span className="inline-block bg-teal-light text-teal-dark text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="w-10 h-10 rounded-lg bg-teal-light/40 text-teal-dark flex items-center justify-center shrink-0">
+                          <Icon size={18} strokeWidth={1.5} />
+                        </div>
+                        <span className="text-xs font-mono text-teal-dark bg-cream border border-bordercream px-2.5 py-1 rounded-md tabular-nums">
                           {item.metric}
                         </span>
                       </div>
-                      <p className="text-muted text-xs leading-relaxed">
+                      <h3 className="font-serif-display text-xl font-medium text-navy">
+                        {item.name}
+                      </h3>
+                      <p className="text-muted text-[13px] leading-relaxed">
                         {item.desc}
                       </p>
                     </div>
@@ -276,13 +295,13 @@ const Facilities: React.FC = () => {
                       <ul className="space-y-2">
                         {item.features.map((feature) => (
                           <li key={feature} className="text-xs text-muted flex items-start gap-2 leading-normal">
-                            <Check size={14} className="text-teal shrink-0 mt-0.5" aria-hidden="true" />
+                            <Check size={14} strokeWidth={1.5} className="text-teal-dark shrink-0 mt-0.5" />
                             <span>{feature}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
@@ -291,40 +310,58 @@ const Facilities: React.FC = () => {
       </section>
 
       {/* ── SAFETY & HYGIENE STANDARDS ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-b border-bordercream">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="Safe & Secure Campus"
-            title="Safety and hygiene standards"
-            subtitle="Before learning can happen, comfort and safety must be absolute. We maintain rigorous protocols to ensure your child remains healthy and protected."
-          />
+      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-bordercream">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
+            <div className="lg:col-span-6 space-y-3">
+              <span className="text-[13px] font-medium text-gold-dark block">Safe &amp; Secure Campus</span>
+              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                Safety and hygiene standards
+              </h2>
+              <p className="text-muted text-[15px] leading-relaxed">
+                Before learning can happen, comfort and safety must be certain. We maintain strict protocols and a dedicated on-campus infirmary so every student remains healthy and protected.
+              </p>
+            </div>
+            <div className="lg:col-span-6">
+              <EditorialPhoto
+                src="/campus/medical-room.webp"
+                alt="School nurse tending carefully to a young student inside the sunlit campus medical room"
+                width={1200}
+                height={900}
+                aspectClass="aspect-[4/3]"
+                objectPosition="object-top"
+                caption="On-campus infirmary staffed by a qualified nurse during all school hours"
+              />
+            </div>
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {safetyStandards.map((std) => (
-              <motion.div
-                key={std.name}
-                {...fadeInUp}
-                className="bg-white p-6 border border-bordercream rounded-card shadow-card space-y-3"
-              >
-                <div className="w-10 h-10 rounded-control bg-teal-light/60 flex items-center justify-center">
-                  {std.icon}
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {safetyStandards.map((std) => {
+              const Icon = std.icon;
+              return (
+                <div
+                  key={std.name}
+                  data-gsap="item"
+                  className="bg-white p-6 border border-bordercream rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] space-y-3"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-teal-light/40 text-teal-dark flex items-center justify-center">
+                    <Icon size={18} strokeWidth={1.5} />
+                  </div>
+                  <h3 className="font-serif-display text-lg font-medium text-navy">{std.name}</h3>
+                  <p className="text-muted text-[13px] leading-relaxed">{std.desc}</p>
                 </div>
-                <h3 className="font-serif-display text-base font-bold text-navy">{std.name}</h3>
-                <p className="text-muted text-xs leading-relaxed">{std.desc}</p>
-              </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ── TOUR CTA ── */}
-      <CTABand
+      <CtaBand
+        surface="offwhite"
         title="Experience our campus in person"
-        description="Schedule a personalised campus visit during a working school day to see inquiry-led learning in action."
-        actions={[
-          { label: 'Book a Campus Tour', to: '/contact', variant: 'primary' },
-          { label: 'Admission Guidelines', to: '/admissions', variant: 'secondary' },
-        ]}
+        description="Pictures only tell half the story. Schedule a guided campus visit during a school day to see learning in action."
+        primaryAction={{ label: 'Book a Campus Tour', to: '/contact' }}
+        secondaryAction={{ label: 'Admission Guidelines', to: '/admissions' }}
       />
     </div>
   );

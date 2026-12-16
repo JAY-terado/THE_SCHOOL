@@ -1,8 +1,23 @@
-import React, { useState } from 'react';
-import { Check, Star, Brain, BookOpen, Cpu, Palette, Medal, Globe, Briefcase, HeartHandshake } from 'lucide-react';
-import PageHeader from '../components/ui/PageHeader';
-import SectionHeading from '../components/ui/SectionHeading';
-import CTABand from '../components/ui/CTABand';
+import React, { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
+import {
+  Check,
+  ArrowRight,
+  BookOpen,
+  Compass,
+  Layers,
+  Cpu,
+  Palette,
+  Trophy,
+  Globe,
+  Briefcase,
+  HeartHandshake,
+} from 'lucide-react';
+import PageHeader from '../components/PageHeader';
+import CtaBand from '../components/CtaBand';
+import EditorialPhoto from '../components/EditorialPhoto';
+import { useGsapReveal } from '../hooks/useGsapReveal';
+import { scrollToTarget } from '../utils/scroll';
 
 type GradeData = {
   badge: string;
@@ -14,32 +29,117 @@ type GradeData = {
   note?: string;
 };
 
-type StagesData = {
-  [key: string]: {
-    [key: string]: GradeData;
-  };
+type StageKey = 'early' | 'primary' | 'middle' | 'secondary';
+
+type StagesData = Record<StageKey, Record<string, GradeData>>;
+
+const defaultGradeByStage: Record<StageKey, string> = {
+  early: 'pg',
+  primary: 'g1',
+  middle: 'g6',
+  secondary: 'g9',
 };
 
 const Academics: React.FC = () => {
-  const [activeStage, setActiveStage] = useState<'early' | 'primary' | 'middle' | 'secondary'>('early');
-  const [activeGrade, setActiveGrade] = useState<string>('pg');
+  const location = useLocation();
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  const roadmapRef = useRef<HTMLElement | null>(null);
 
-  const handleStageChange = (stage: 'early' | 'primary' | 'middle' | 'secondary') => {
-    setActiveStage(stage);
-    if (stage === 'early') setActiveGrade('pg');
-    else if (stage === 'primary') setActiveGrade('g1');
-    else if (stage === 'middle') setActiveGrade('g6');
-    else if (stage === 'secondary') setActiveGrade('g9');
+  const getStageFromHash = (hashStr: string): StageKey | null => {
+    const clean = hashStr.replace('#', '') as StageKey;
+    return clean && clean in defaultGradeByStage ? clean : null;
   };
 
-  const stages = [
+  const initialStage = getStageFromHash(location.hash) ?? 'early';
+  const [prevHash, setPrevHash] = useState(location.hash);
+  const [activeStage, setActiveStage] = useState<StageKey>(initialStage);
+  const [activeGrade, setActiveGrade] = useState<string>(defaultGradeByStage[initialStage]);
+
+  useGsapReveal(pageRef, `${activeStage}-${activeGrade}`);
+
+  if (location.hash !== prevHash) {
+    setPrevHash(location.hash);
+    const nextStage = getStageFromHash(location.hash);
+    if (nextStage) {
+      setActiveStage(nextStage);
+      setActiveGrade(defaultGradeByStage[nextStage]);
+    }
+  }
+
+  useEffect(() => {
+    if (getStageFromHash(location.hash)) {
+      const timer = setTimeout(() => {
+        if (roadmapRef.current) {
+          scrollToTarget(roadmapRef.current, -88);
+        }
+      }, 120);
+      return () => clearTimeout(timer);
+    }
+  }, [location.hash]);
+
+  const handleStageChange = (stage: StageKey, shouldScroll = false) => {
+    setActiveStage(stage);
+    setActiveGrade(defaultGradeByStage[stage]);
+    if (shouldScroll && roadmapRef.current) {
+      scrollToTarget(roadmapRef.current, -88);
+    }
+  };
+
+  const stages: { id: StageKey; name: string }[] = [
     { id: 'early', name: 'Early Years' },
     { id: 'primary', name: 'Primary (1–5)' },
     { id: 'middle', name: 'Middle (6–8)' },
     { id: 'secondary', name: 'Secondary (9–12)' },
-  ] as const;
+  ];
 
-  const gradeTabs = {
+  const stageCards: {
+    id: StageKey;
+    title: string;
+    levels: string;
+    desc: string;
+    accent: string;
+    image: string;
+    imageAlt: string;
+  }[] = [
+    {
+      id: 'early',
+      title: 'Early Years',
+      levels: 'Playgroup – Senior KG',
+      desc: 'Play-based discovery, sensory exploration, and the joy of first questions. Where curiosity takes root.',
+      accent: 'border-t-gold',
+      image: '/academics/early-years.webp',
+      imageAlt: 'Young learners exploring wooden geometric shapes with a guiding teacher in Early Years',
+    },
+    {
+      id: 'primary',
+      title: 'Primary',
+      levels: 'Grades 1–5',
+      desc: 'Strong foundations in literacy, numeracy, and inquiry. Where a love of learning deepens and flourishes.',
+      accent: 'border-t-teal',
+      image: '/academics/primary-school.webp',
+      imageAlt: 'Two primary students reading illustrated storybooks together in the sunlit library',
+    },
+    {
+      id: 'middle',
+      title: 'Middle School',
+      levels: 'Grades 6–8',
+      desc: 'Analytical thinking, project-based work, and leadership development. Where identity and ambition form.',
+      accent: 'border-t-gold-dark',
+      image: '/academics/middle-school.webp',
+      imageAlt: 'Middle school students collaborating around a solar-powered community model',
+    },
+    {
+      id: 'secondary',
+      title: 'Secondary',
+      levels: 'Grades 9–12',
+      desc: 'Academic excellence, career pathways, and university preparation. Where futures are intentionally built.',
+      accent: 'border-t-navy',
+      image: '/academics/secondary-school.webp',
+      imageAlt: 'Secondary students discussing design sketches at an easel in the studio',
+    },
+  ];
+
+  const gradeTabs: Record<StageKey, { id: string; name: string }[]> = {
     early: [
       { id: 'pg', name: 'Playgroup' },
       { id: 'nur', name: 'Nursery' },
@@ -75,8 +175,8 @@ const Academics: React.FC = () => {
         subjects: [
           { name: 'Language & Literacy', desc: 'Oral language, nursery rhymes, picture-book stories, phonemic awareness introduction.' },
           { name: 'Numeracy', desc: 'Counting 1–10, sorting shapes and colours, pattern recognition through play.' },
-          { name: 'Sensory Play', desc: 'Sand, water, clay, texture exploration — developing fine and gross motor skills.' },
-          { name: 'Art & Craft', desc: 'Free drawing, finger painting, tearing and pasting — building creativity and expression.' },
+          { name: 'Sensory Play', desc: 'Sand, water, clay, texture exploration—developing fine and gross motor skills.' },
+          { name: 'Art & Craft', desc: 'Free drawing, finger painting, tearing and pasting—building creativity and expression.' },
           { name: 'Music & Movement', desc: 'Rhymes, rhythm instruments, action songs, and movement games.' },
           { name: 'Social Skills', desc: 'Turn-taking, sharing, following simple instructions, and building peer relationships.' },
         ],
@@ -96,7 +196,7 @@ const Academics: React.FC = () => {
         subjects: [
           { name: 'Language & Phonics', desc: 'Letter recognition (A–Z), beginning phonics, pre-reading activities, vocabulary building.' },
           { name: 'Mathematics', desc: 'Numbers 1–20, addition readiness, shapes in environment, measurement concepts.' },
-          { name: 'Environmental Studies', desc: 'My family, my body, animals, plants, seasons — connecting learning to the real world.' },
+          { name: 'Environmental Studies', desc: 'My family, my body, animals, plants, seasons—connecting learning to the real world.' },
           { name: 'Creative Arts', desc: 'Drawing, colouring within lines, craft projects, introductory storytelling.' },
           { name: 'Physical Education', desc: 'Running games, balancing, catching, basic yoga, and body awareness.' },
           { name: 'Values Education', desc: 'Sharing, kindness, respecting others\' belongings, and saying thank you.' },
@@ -138,9 +238,9 @@ const Academics: React.FC = () => {
         subjects: [
           { name: 'English Language', desc: 'Reading short paragraphs, creative writing, comprehension, oral presentation.' },
           { name: 'Mathematics', desc: 'Numbers to 100, addition/subtraction with regrouping, telling time, basic measurement.' },
-          { name: 'Science Readiness', desc: 'Observation exercises, simple experiments, curiosity journal — the scientific method begins.' },
+          { name: 'Science Readiness', desc: 'Observation exercises, simple experiments, curiosity journal—the scientific method begins.' },
           { name: 'Social Studies', desc: 'My community, India\'s diversity, important landmarks, global awareness introduction.' },
-          { name: 'Second Language', desc: 'Hindi/regional language — reading, writing, and conversation at age-appropriate level.' },
+          { name: 'Second Language', desc: 'Hindi/regional language—reading, writing, and conversation at age-appropriate level.' },
           { name: 'Digital Literacy', desc: 'Typing basics, age-appropriate online safety, educational software.' },
         ],
         milestones: [
@@ -206,7 +306,7 @@ const Academics: React.FC = () => {
           { name: 'Science', desc: 'Chemical changes, electricity, space and the solar system, environmental science.' },
           { name: 'Social Studies', desc: 'Empires and colonialism, Indian freedom movement, constitution basics.' },
           { name: 'Digital Citizenship', desc: 'Responsible internet use, digital footprint, online collaboration tools.' },
-          { name: 'Visual & Performing Arts', desc: 'Art history survey, music theory, drama — integrated with academic content.' },
+          { name: 'Visual & Performing Arts', desc: 'Art history survey, music theory, drama—integrated with academic content.' },
         ],
         skills: ['Research writing', 'Algebraic thinking', 'Media literacy', 'Cultural awareness', 'Presentation skills'],
       },
@@ -235,7 +335,7 @@ const Academics: React.FC = () => {
           { name: 'Mathematics', desc: 'Integers, algebra fundamentals, coordinate geometry, data interpretation.' },
           { name: 'Science', desc: 'Separate sciences begin: Physics (motion), Chemistry (elements), Biology (cells).' },
           { name: 'Social Science', desc: 'Medieval history, India through the ages, political systems, geography of Asia.' },
-          { name: 'Second Language', desc: 'Advanced Hindi/regional language — comprehension, composition, oral fluency.' },
+          { name: 'Second Language', desc: 'Advanced Hindi/regional language—comprehension, composition, oral fluency.' },
           { name: 'Computer Science', desc: 'Python programming, databases introduction, web page basics, cybersecurity awareness.' },
         ],
         skills: ['Analytical writing', 'Abstract reasoning', 'Scientific inquiry', 'Programming logic', 'Historical perspective'],
@@ -250,7 +350,7 @@ const Academics: React.FC = () => {
           { name: 'Physics', desc: 'Speed and velocity, Newton\'s laws, light and optics, thermal energy.' },
           { name: 'Chemistry', desc: 'Periodic table, chemical reactions, acids and bases, laboratory safety.' },
           { name: 'Biology', desc: 'Human body systems in depth, plant biology, reproductive health, ecology.' },
-          { name: 'Project-Based Learning', desc: 'Cross-disciplinary projects — solving real community problems using academic tools.' },
+          { name: 'Project-Based Learning', desc: 'Cross-disciplinary projects—solving real community problems using academic tools.' },
         ],
         skills: ['Persuasive writing', 'Lab skills', 'Data analysis', 'Systems thinking', 'Collaborative research'],
       },
@@ -293,8 +393,8 @@ const Academics: React.FC = () => {
           { name: 'Revision & Test Strategy', desc: 'Mock examinations, past-paper practice, time management, mindset coaching.' },
           { name: 'Stream Exploration', desc: 'Counselling sessions to choose streams (Science/Commerce/Humanities) for Grades 11–12.' },
           { name: 'Career Orientation', desc: 'Aptitude assessments, career counselling, university information sessions begin.' },
-          { name: 'Innovation Project', desc: 'Grade 10 capstone — students design and present a solution to a real-world problem.' },
-          { name: 'Wellbeing Programme', desc: 'Stress management, growth mindset, physical wellness — supporting the whole learner.' },
+          { name: 'Innovation Project', desc: 'Grade 10 capstone—students design and present a solution to a real-world problem.' },
+          { name: 'Wellbeing Programme', desc: 'Stress management, growth mindset, physical wellness—supporting the whole learner.' },
         ],
         skills: ['Exam readiness', 'Self-management', 'Career awareness', 'Project design', 'Stress resilience'],
       },
@@ -303,10 +403,10 @@ const Academics: React.FC = () => {
         title: 'Grade 11',
         subtitle: 'Ages 16–17 · Specialisation and depth',
         subjects: [
-          { name: 'Science Stream', desc: 'Physics, Chemistry, Biology/Maths, English — preparing for JEE, NEET, or international pathways.' },
+          { name: 'Science Stream', desc: 'Physics, Chemistry, Biology/Maths, English—preparing for JEE, NEET, or international pathways.' },
           { name: 'Commerce Stream', desc: 'Accountancy, Business Studies, Economics, Mathematics/Informatics, English.' },
           { name: 'Humanities Stream', desc: 'History, Political Science, Psychology/Geography, Literature, Sociology.' },
-          { name: 'Elective Subjects', desc: 'Physical Education, Fine Arts, Music, Computer Science — personalise your pathway.' },
+          { name: 'Elective Subjects', desc: 'Physical Education, Fine Arts, Music, Computer Science—personalise your pathway.' },
           { name: 'University Preparation', desc: 'IELTS/SAT/CUET prep, personal statement workshops, university fair participation.' },
           { name: 'Entrepreneurship Module', desc: 'Design thinking, business model canvas, social entrepreneurship, pitch competitions.' },
         ],
@@ -320,79 +420,133 @@ const Academics: React.FC = () => {
           { name: 'Board Examination Mastery', desc: 'Intensive subject preparation, revision cycles, mock board series, 1-on-1 mentoring.' },
           { name: 'Competitive Exam Preparation', desc: 'JEE/NEET/CLAT/CUET/SAT coaching integrated into the academic calendar.' },
           { name: 'University Applications', desc: 'Personal statement writing, SOP coaching, scholarship applications, admission strategy.' },
-          { name: 'Senior Capstone Project', desc: 'Original research or innovation project — presented to a panel of faculty and professionals.' },
+          { name: 'Senior Capstone Project', desc: 'Original research or innovation project—presented to a panel of faculty and professionals.' },
           { name: 'Life Skills Programme', desc: 'Financial literacy, communication skills, decision-making, interview preparation.' },
           { name: 'Leadership & Legacy', desc: 'Senior leadership roles, mentoring juniors, graduation ceremony, future-ready mindset.' },
         ],
         skills: ['Board excellence', 'University readiness', 'Original research', 'Financial literacy', 'Leadership', 'Global perspective'],
-        note: 'Every Grade 12 graduate from The School of Excellence leaves as a confident communicator, independent thinker, and empathetic leader — with a strong academic record and the human foundations to thrive in university and beyond.',
+        note: 'Every Grade 12 graduate from The School of Excellence leaves as a confident communicator, independent thinker, and empathetic leader—with a strong academic record and the human foundations to thrive in university and beyond.',
       },
     },
   };
 
-  const framework = [
-    { num: '01', title: 'Inquiry-Based Learning', desc: 'Students ask questions, investigate, and construct understanding — teachers guide, not dictate.' },
-    { num: '02', title: 'Collaborative Classrooms', desc: 'Peer learning, group projects, and communication skills built into the fabric of every lesson.' },
-    { num: '03', title: 'Creative Exploration', desc: 'Art, music, theatre, and storytelling are not extras — they are how children learn to think.' },
-    { num: '04', title: 'Technology Integration', desc: 'Robotics labs, STEM studios, and advanced digital literacy prepare students for a tech-forward world.' },
-    { num: '05', title: 'Values & Leadership', desc: 'Character education, student councils, and service programmes develop responsible citizens.' },
-    { num: '06', title: 'Emotional Wellbeing', desc: 'A happy child learns best. Our counsellors and culture ensure every child feels heard and secure.' },
-  ];
-
   const enrichment = [
     { icon: Cpu, title: 'STEM & Robotics', desc: 'Dedicated robotics lab, coding from Grade 1, science exhibitions, and innovation challenges across all grades.' },
-    { icon: Palette, title: 'Arts Integration', desc: 'Music, visual arts, dance, and drama woven into academics — not treated as extras, but as modes of deep learning.' },
-    { icon: Medal, title: 'Sports & Fitness', desc: 'Structured sports programme across all ages — athletics, team sports, yoga, and physical education with qualified coaches.' },
+    { icon: Palette, title: 'Arts Integration', desc: 'Music, visual arts, dance, and drama woven into academics—not treated as extras, but as modes of deep learning.' },
+    { icon: Trophy, title: 'Sports & Fitness', desc: 'Structured sports programme across all ages—athletics, team sports, yoga, and physical education with qualified coaches.' },
     { icon: Globe, title: 'Global Perspectives', desc: 'MUN, international exchange awareness, global issues curriculum, and multilingual education throughout the journey.' },
     { icon: Briefcase, title: 'Career Readiness', desc: 'Aptitude assessments, career counselling, internship exposure, and alumni mentoring from Grade 9 onwards.' },
-    { icon: HeartHandshake, title: 'Wellbeing', desc: 'Mindfulness sessions, school counsellors, peer support groups, and a culture that celebrates emotional health.' },
+    { icon: HeartHandshake, title: 'Wellbeing', desc: 'Mindfulness sessions, school counsellors, peer support groups, and a culture that supports emotional health.' },
   ];
 
   const selectedData = roadmapData[activeStage][activeGrade];
 
   return (
-    <div>
+    <div ref={pageRef}>
       <PageHeader
-        breadcrumb="Academics"
         eyebrow="Academic Excellence with Purpose"
-        title={
-          <>
-            Learning designed for<br />
-            <span className="italic text-gold-light font-normal">real life</span>
-          </>
-        }
-        subtitle="A comprehensive academic roadmap from early childhood to Grade 12, mapping every milestone with absolute clarity of vision and academic intent."
+        title="Learning designed for"
+        titleAccent="real life"
+        description="A comprehensive academic roadmap from early childhood to Grade 12, mapping every milestone with clarity and academic intent."
       />
 
-      {/* ── ROADMAP SECTION ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-b border-bordercream" id="roadmap">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="Grade-by-Grade Roadmap"
-            align="left"
-            className="!mb-10"
-            title="What your child will learn at every stage"
-            subtitle="Select any stage or grade below to inspect the curriculum areas, skills developed, and learning milestones — giving parents full clarity on every year of school."
-          />
+      {/* ── FOUR STAGES OVERVIEW ── */}
+      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-xl mb-12 space-y-3">
+            <span className="text-[13px] font-medium text-gold-dark block">
+              Four Stages of Learning
+            </span>
+            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+              A complete journey, <span className="text-teal-dark font-normal">thoughtfully sequenced</span>
+            </h2>
+          </div>
 
-          {/* Stage Selector */}
-          <div
-            role="tablist"
-            aria-label="Academic Stages"
-            className="flex gap-2.5 overflow-x-auto scrollbar-none whitespace-nowrap mb-6 border-b border-bordercream pb-5"
-          >
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {stageCards.map((card) => {
+              const isSelected = activeStage === card.id;
+              return (
+                <div
+                  key={card.id}
+                  data-gsap="item"
+                  className={`bg-white border rounded-xl overflow-hidden flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 ${
+                    isSelected ? 'border-navy ring-1 ring-navy/20' : 'border-bordercream hover:border-gold'
+                  }`}
+                >
+                  <div>
+                    <EditorialPhoto
+                      src={card.image}
+                      alt={card.imageAlt}
+                      width={1200}
+                      height={900}
+                      aspectClass="aspect-[4/3]"
+                      objectPosition="object-top"
+                      framed={false}
+                      className="border-b border-bordercream"
+                    />
+                    <div className={`p-6 border-t-[3px] ${card.accent}`}>
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <h3 className="font-serif-display text-xl font-medium text-navy">
+                          {card.title}
+                        </h3>
+                        {isSelected && (
+                          <span className="text-[11px] font-medium text-teal-dark bg-teal-light/40 px-2 py-0.5 rounded-md">
+                            Viewing
+                          </span>
+                        )}
+                      </div>
+                      <span className="block text-xs text-muted font-medium border-b border-bordercream pb-3 mb-4">
+                        {card.levels}
+                      </span>
+                      <p className="text-muted text-[13px] leading-relaxed">{card.desc}</p>
+                    </div>
+                  </div>
+                  <div className="px-6 pb-6">
+                    <button
+                      type="button"
+                      onClick={() => handleStageChange(card.id, true)}
+                      className="text-teal-dark text-[13px] font-medium inline-flex items-center gap-1.5 hover:text-navy text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md"
+                    >
+                      <span>View roadmap</span>
+                      <ArrowRight size={14} strokeWidth={1.5} />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── GRADE-BY-GRADE ROADMAP ── */}
+      <section ref={roadmapRef} className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-b border-bordercream" id="roadmap">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mb-10 space-y-3">
+            <span className="text-[13px] font-medium text-gold-dark block">
+              Grade-by-Grade Roadmap
+            </span>
+            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+              What your child learns at every stage
+            </h2>
+            <p className="text-muted text-sm leading-relaxed">
+              Select a stage and grade below to inspect core subjects, key skills, and developmental milestones.
+            </p>
+          </div>
+
+          {/* Stage selector */}
+          <div role="tablist" aria-label="Academic Stages" className="flex gap-2 overflow-x-auto scrollbar-none whitespace-nowrap pb-4 mb-6 border-b border-bordercream">
             {stages.map((stage) => {
-              const selected = activeStage === stage.id;
+              const isSelected = activeStage === stage.id;
               return (
                 <button
                   key={stage.id}
-                  type="button"
                   role="tab"
-                  aria-selected={selected}
+                  aria-selected={isSelected}
+                  type="button"
                   onClick={() => handleStageChange(stage.id)}
-                  className={`px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-control transition-colors duration-150 shrink-0 cursor-pointer ${
-                    selected
-                      ? 'bg-navy text-white shadow-card'
+                  className={`h-10 px-4 text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                    isSelected
+                      ? 'bg-navy text-white'
                       : 'bg-white text-navy border border-bordercream hover:bg-cream-light'
                   }`}
                 >
@@ -402,25 +556,20 @@ const Academics: React.FC = () => {
             })}
           </div>
 
-          {/* Grade Selector Tabs */}
-          <div
-            role="tablist"
-            aria-label="Grade Levels"
-            className="flex gap-1 overflow-x-auto scrollbar-none whitespace-nowrap border-b-2 border-bordercream mb-8"
-          >
+          {/* Grade tabs */}
+          <div role="tablist" aria-label="Grades" className="flex gap-1 overflow-x-auto scrollbar-none whitespace-nowrap border-b border-bordercream mb-8">
             {gradeTabs[activeStage].map((tab) => {
-              const selected = activeGrade === tab.id;
+              const isSelected = activeGrade === tab.id;
               return (
                 <button
                   key={tab.id}
-                  type="button"
                   role="tab"
-                  aria-selected={selected}
-                  aria-controls="grade-roadmap-panel"
+                  aria-selected={isSelected}
+                  type="button"
                   onClick={() => setActiveGrade(tab.id)}
-                  className={`px-5 py-3 text-xs font-semibold uppercase tracking-wider transition-colors duration-150 border-b-2 -mb-[2px] shrink-0 cursor-pointer ${
-                    selected
-                      ? 'border-gold text-navy font-bold'
+                  className={`h-11 px-5 text-[13px] font-medium transition-colors duration-150 border-b-2 -mb-px shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                    isSelected
+                      ? 'border-gold-dark text-navy font-semibold'
                       : 'border-transparent text-muted hover:text-navy'
                   }`}
                 >
@@ -430,35 +579,32 @@ const Academics: React.FC = () => {
             })}
           </div>
 
-          {/* Dynamic Grade Content Panel */}
-          <div
-            id="grade-roadmap-panel"
-            role="tabpanel"
-            aria-live="polite"
-            className="bg-white p-6 sm:p-8 md:p-10 border border-bordercream rounded-card shadow-card min-h-[380px]"
-          >
-            <div className="flex flex-col sm:flex-row justify-between items-start gap-4 border-b border-bordercream pb-6 mb-8">
+          {/* Selected grade detail panel */}
+          <div className="bg-white p-6 sm:p-8 md:p-10 border border-bordercream rounded-2xl shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-bordercream pb-6 mb-8">
               <div>
-                <h3 className="font-serif-display text-2xl md:text-3.5xl font-bold text-navy leading-none mb-2">
+                <h3 className="font-serif-display text-2xl md:text-3xl font-medium text-navy leading-tight mb-1">
                   {selectedData.title}
                 </h3>
-                <p className="text-muted text-xs md:text-sm">{selectedData.subtitle}</p>
+                <p className="text-muted text-sm">{selectedData.subtitle}</p>
               </div>
-              <div className="bg-navy text-gold-light font-serif-display font-bold text-xl px-5 py-2 rounded-control tabular-figures shrink-0">
+              <div className="bg-navy text-gold-light font-mono font-medium text-sm px-4 py-2 rounded-lg tabular-nums shrink-0">
                 {selectedData.badge}
               </div>
             </div>
 
-            {/* Curriculum Grid */}
-            <div className="mb-10">
-              <h4 className="font-serif-display text-lg font-bold text-navy mb-4 flex items-center gap-2">
-                <Brain size={18} strokeWidth={1.5} className="text-teal" aria-hidden="true" />
+            <div className="mb-8">
+              <h4 className="font-serif-display text-xl font-medium text-navy mb-4 flex items-center gap-2">
+                <Layers size={18} strokeWidth={1.5} className="text-teal-dark" />
                 <span>Core Curriculum Areas</span>
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {selectedData.subjects.map((sub) => (
-                  <div key={sub.name} className="bg-cream/55 p-5 border-l-4 border-teal rounded-card">
-                    <strong className="block text-navy text-xs font-bold mb-1.5 uppercase tracking-wide">
+                  <div
+                    key={sub.name}
+                    className="bg-cream-light p-5 border border-bordercream border-l-[3px] border-l-teal rounded-xl"
+                  >
+                    <strong className="block text-navy text-sm font-medium mb-1.5">
                       {sub.name}
                     </strong>
                     <p className="text-muted text-xs leading-relaxed">{sub.desc}</p>
@@ -467,18 +613,17 @@ const Academics: React.FC = () => {
               </div>
             </div>
 
-            {/* Key Skills */}
             {selectedData.skills && (
-              <div className="mb-6">
-                <h4 className="font-serif-display text-lg font-bold text-navy mb-3 flex items-center gap-2">
-                  <Star size={18} strokeWidth={1.5} className="text-gold-ink" aria-hidden="true" />
+              <div className="mb-4">
+                <h4 className="font-serif-display text-xl font-medium text-navy mb-3 flex items-center gap-2">
+                  <Compass size={18} strokeWidth={1.5} className="text-gold-dark" />
                   <span>Key Skills Developed</span>
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {selectedData.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="bg-teal-light text-teal-dark text-xs font-semibold px-3.5 py-1.5 rounded-full"
+                      className="bg-cream border border-bordercream text-navy text-xs font-medium px-3 py-1.5 rounded-lg"
                     >
                       {skill}
                     </span>
@@ -487,17 +632,16 @@ const Academics: React.FC = () => {
               </div>
             )}
 
-            {/* Key Milestones */}
             {selectedData.milestones && (
-              <div className="mb-6">
-                <h4 className="font-serif-display text-lg font-bold text-navy mb-3 flex items-center gap-2">
-                  <BookOpen size={18} strokeWidth={1.5} className="text-gold-ink" aria-hidden="true" />
+              <div className="mb-4">
+                <h4 className="font-serif-display text-xl font-medium text-navy mb-3 flex items-center gap-2">
+                  <BookOpen size={18} strokeWidth={1.5} className="text-gold-dark" />
                   <span>Key Milestones</span>
                 </h4>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {selectedData.milestones.map((ms) => (
-                    <li key={ms} className="text-muted text-xs flex items-start gap-2 leading-relaxed">
-                      <Check size={14} className="text-teal shrink-0 mt-0.5" aria-hidden="true" />
+                    <li key={ms} className="text-muted text-[13px] flex items-start gap-2.5 leading-normal">
+                      <Check size={15} strokeWidth={1.5} className="text-teal-dark shrink-0 mt-0.5" />
                       <span>{ms}</span>
                     </li>
                   ))}
@@ -505,73 +649,42 @@ const Academics: React.FC = () => {
               </div>
             )}
 
-            {/* Stream Outcome Note */}
             {selectedData.note && (
-              <div className="bg-navy text-white p-6 rounded-card border-l-4 border-gold mt-6">
-                <h4 className="font-serif-display text-gold-light text-base font-bold mb-2">
+              <div className="bg-navy text-white p-6 rounded-xl border-l-4 border-gold mt-6">
+                <h4 className="font-serif-display text-gold-light text-lg font-medium mb-2">
                   Grade Outcome &amp; Readiness
                 </h4>
-                <p className="text-white/80 text-xs leading-relaxed">{selectedData.note}</p>
+                <p className="text-white/80 text-[13px] leading-relaxed">{selectedData.note}</p>
               </div>
             )}
           </div>
         </div>
       </section>
 
-      {/* ── LEARNING FRAMEWORK ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-navy text-white border-b border-gold/15">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="Our Learning Framework"
-            theme="dark"
-            title={
-              <>
-                Learning Beyond <span className="italic text-gold-light font-normal">Textbooks</span>
-              </>
-            }
-            subtitle="Our pedagogical model moves from passive memorisation to authentic mastery — cultivating agile minds, creative courage, and ethical grounding across every grade."
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {framework.map((item) => (
-              <div
-                key={item.num}
-                className="p-7 border border-white/15 bg-white/[0.04] hover:border-gold/50 transition-colors duration-200 rounded-card group"
-              >
-                <span className="block font-serif-display text-3xl text-gold-light/60 group-hover:text-gold-light font-bold mb-3 leading-none transition-colors tabular-figures">
-                  {item.num}
-                </span>
-                <h3 className="font-serif-display text-lg font-bold text-white mb-2.5">
-                  {item.title}
-                </h3>
-                <p className="text-white/75 text-xs leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── BEYOND CORE (CO-CURRICULARS) ── */}
+      {/* ── BEYOND THE CORE ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="Beyond the Core"
-            title="Enrichment that completes the learner"
-          />
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-xl mb-12 space-y-3">
+            <span className="text-[13px] font-medium text-gold-dark block">Beyond the Core</span>
+            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+              Enrichment that completes the learner
+            </h2>
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {enrichment.map((en) => {
               const Icon = en.icon;
               return (
                 <div
                   key={en.title}
-                  className="bg-white border border-bordercream p-7 rounded-card shadow-card hover:border-gold transition-colors duration-200"
+                  data-gsap="item"
+                  className="bg-white border border-bordercream p-6 rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:border-gold transition-colors duration-150"
                 >
-                  <div className="w-10 h-10 rounded-control bg-cream flex items-center justify-center text-teal mb-4">
-                    <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
+                  <div className="w-10 h-10 rounded-lg bg-teal-light/40 text-teal-dark flex items-center justify-center mb-4">
+                    <Icon size={18} strokeWidth={1.5} />
                   </div>
-                  <h3 className="font-serif-display text-lg font-bold text-navy mb-2">{en.title}</h3>
-                  <p className="text-muted text-xs leading-relaxed">{en.desc}</p>
+                  <h3 className="font-serif-display text-xl font-medium text-navy mb-2">{en.title}</h3>
+                  <p className="text-muted text-[13px] leading-relaxed">{en.desc}</p>
                 </div>
               );
             })}
@@ -579,14 +692,12 @@ const Academics: React.FC = () => {
         </div>
       </section>
 
-      {/* ── CTA BAND ── */}
-      <CTABand
+      <CtaBand
+        surface="cream"
         title="Curious about admissions?"
         description="Speak to our admissions team and find the right programme for your child."
-        actions={[
-          { label: 'Admission Guidelines', to: '/admissions', variant: 'primary' },
-          { label: 'Get in Touch', to: '/contact', variant: 'secondary' },
-        ]}
+        primaryAction={{ label: 'Admission Guidelines', to: '/admissions' }}
+        secondaryAction={{ label: 'Get in Touch', to: '/contact' }}
       />
     </div>
   );

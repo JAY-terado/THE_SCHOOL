@@ -1,14 +1,33 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Phone, Mail, MapPin, Clock, Check, ClipboardList, BookOpen, FileText, Building2 } from 'lucide-react';
-import { validateName, validatePhone, validateEmail, validateRequired, validateMessage } from '../utils/validation';
-import PageHeader from '../components/ui/PageHeader';
-import SectionHeading from '../components/ui/SectionHeading';
-import { FormInput, FormSelect, FormTextarea } from '../components/ui/FormControls';
-import { fadeInUp, EASE_EDITORIAL } from '../components/ui/motionTokens';
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  Check,
+  AlertCircle,
+  ArrowRight,
+  FileText,
+  BookOpen,
+  Building2,
+  Users,
+  MessageCircle,
+} from 'lucide-react';
+import {
+  validateName,
+  validatePhone,
+  validateEmail,
+  validateRequired,
+  validateMessage,
+} from '../utils/validation';
+import PageHeader from '../components/PageHeader';
+import { useGsapReveal } from '../hooks/useGsapReveal';
 
 const Contact: React.FC = () => {
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  useGsapReveal(pageRef);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -42,7 +61,10 @@ const Contact: React.FC = () => {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    const cleanValue = name === 'phone' ? value.replace(/\D/g, '').slice(0, 10) : value;
+    let cleanValue = value;
+    if (name === 'phone') {
+      cleanValue = value.replace(/\D/g, '').slice(0, 10);
+    }
     setFormData((prev) => ({ ...prev, [name]: cleanValue }));
 
     const err = validateField(name, cleanValue);
@@ -56,8 +78,22 @@ const Contact: React.FC = () => {
     setErrors((prev) => ({ ...prev, [name]: err || '' }));
   };
 
-  const isFieldValid = (name: string, value: string) =>
-    value.trim().length > 0 && !errors[name] && validateField(name, value) === null;
+  const isFieldValid = (name: string, value: string) => {
+    return value.trim().length > 0 && !errors[name] && validateField(name, value) === null;
+  };
+
+  const getFieldClass = (name: string, value: string) => {
+    const isErr = touched[name] && !!errors[name];
+    const isValid = isFieldValid(name, value);
+
+    if (isErr) {
+      return 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy';
+    }
+    if (isValid) {
+      return 'border-emerald-600 focus:border-emerald-600 bg-emerald-50/15 text-navy';
+    }
+    return 'border-bordercream focus:border-teal bg-white text-navy';
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -79,7 +115,6 @@ const Contact: React.FC = () => {
       return;
     }
 
-    console.log('Contact Message Submitted:', formData);
     setIsSubmitted(true);
     setFormData({
       name: '',
@@ -94,109 +129,99 @@ const Contact: React.FC = () => {
   };
 
   const quickLinks = [
-    { icon: ClipboardList, name: 'Apply Now', path: '/admissions' },
-    { icon: BookOpen, name: 'View Academics', path: '/academics' },
-    { icon: FileText, name: 'Download Brochure', path: '/admissions#apply' },
-    { icon: Building2, name: 'See Infrastructure', path: '/infrastructure' },
+    { icon: FileText, name: 'Admissions Guide', path: '/admissions' },
+    { icon: BookOpen, name: 'Academic Roadmap', path: '/academics' },
+    { icon: Building2, name: 'Campus Facilities', path: '/infrastructure' },
+    { icon: Users, name: 'Parent Partnership', path: '/parents' },
   ];
 
   return (
-    <div>
+    <div ref={pageRef}>
       <PageHeader
-        breadcrumb="Contact Us"
         eyebrow="Get in Touch"
-        title={
-          <>
-            We'd love to<br />
-            <span className="italic text-gold-light font-normal">hear from you</span>
-          </>
-        }
-        subtitle="Whether you have a question about admissions, want to schedule a campus tour, or simply want to learn more — our team is here to help."
+        title="We'd love to"
+        titleAccent="hear from you"
+        description="Whether you have a question about admissions, want to schedule a campus tour, or wish to meet our educators—our team is ready to assist."
       />
 
       {/* ── CONTACT MAIN ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
           {/* Info Column */}
-          <motion.div {...fadeInUp} className="md:col-span-5 space-y-6">
-            <div>
-              <SectionHeading
-                eyebrow="Contact Details"
-                align="left"
-                className="!mb-3"
-                title={
-                  <>
-                    Reach us<br />
-                    <span className="italic text-teal font-normal">any way you like</span>
-                  </>
-                }
-                subtitle="Our admissions and administrative team is available Monday to Saturday during school hours. We respond to all enquiries within one working day."
-              />
+          <div data-gsap="reveal" className="md:col-span-5 space-y-6">
+            <div className="space-y-3">
+              <span className="text-[13px] font-medium text-gold-dark block">Contact Details</span>
+              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                Reach us <span className="text-teal-dark font-normal">any way you like</span>
+              </h2>
+              <p className="text-muted text-sm leading-relaxed">
+                Our admissions and administrative team is available Monday to Saturday during school hours and responds within one working day.
+              </p>
             </div>
 
-            <div className="space-y-4">
-              <div className="bg-cream p-5 border-l-4 border-gold rounded-card">
-                <h3 className="text-xs uppercase tracking-wider text-gold-ink font-bold mb-1.5 flex items-center gap-1.5">
-                  <MapPin size={13} aria-hidden="true" />
+            <div className="space-y-3.5">
+              <div className="bg-cream p-5 border border-bordercream border-l-4 border-l-gold rounded-xl">
+                <h3 className="text-xs text-gold-dark font-medium mb-1.5 flex items-center gap-1.5">
+                  <MapPin size={14} strokeWidth={1.5} />
                   <span>Campus Address</span>
                 </h3>
-                <p className="text-navy font-semibold text-xs leading-relaxed">
+                <p className="text-navy font-medium text-[13px] leading-relaxed">
                   The School of Excellence<br />
-                  RAJHANS DREAMS EMERALD TOPAZ, behind Bishop House,<br />
-                  Suyog Nagar, Vasai West, Vasai-Virar, Maharashtra 401202
+                  Vasai West, Palghar, Maharashtra
                 </p>
               </div>
-              <div className="bg-cream p-5 border-l-4 border-gold rounded-card">
-                <h3 className="text-xs uppercase tracking-wider text-gold-ink font-bold mb-1.5 flex items-center gap-1.5">
-                  <Phone size={13} aria-hidden="true" />
+              <div className="bg-cream p-5 border border-bordercream border-l-4 border-l-teal rounded-xl">
+                <h3 className="text-xs text-teal-dark font-medium mb-1.5 flex items-center gap-1.5">
+                  <Phone size={14} strokeWidth={1.5} />
                   <span>Admissions Office</span>
                 </h3>
-                <p className="text-navy font-semibold text-xs leading-relaxed tabular-figures">
-                  +1 (555) 987-6543<br />
+                <p className="text-navy font-medium text-[13px] leading-relaxed tabular-nums">
+                  +91 98765 43210<br />
                   admissions@schoolofexcellence.edu
                 </p>
               </div>
-              <div className="bg-cream p-5 border-l-4 border-gold rounded-card">
-                <h3 className="text-xs uppercase tracking-wider text-gold-ink font-bold mb-1.5 flex items-center gap-1.5">
-                  <Mail size={13} aria-hidden="true" />
+              <div className="bg-cream p-5 border border-bordercream border-l-4 border-l-navy rounded-xl">
+                <h3 className="text-xs text-navy font-medium mb-1.5 flex items-center gap-1.5">
+                  <Mail size={14} strokeWidth={1.5} />
                   <span>General Enquiries</span>
                 </h3>
-                <p className="text-navy font-semibold text-xs leading-relaxed tabular-figures">
-                  +1 (555) 123-4567<br />
-                  info@schoolofexcellence.edu
+                <p className="text-navy font-medium text-[13px] leading-relaxed">
+                  info@schoolofexcellence.edu<br />
+                  careers@schoolofexcellence.edu
                 </p>
               </div>
-              <div className="bg-cream p-5 border-l-4 border-gold rounded-card">
-                <h3 className="text-xs uppercase tracking-wider text-gold-ink font-bold mb-1.5 flex items-center gap-1.5">
-                  <Clock size={13} aria-hidden="true" />
+              <div className="bg-cream p-5 border border-bordercream border-l-4 border-l-gold-dark rounded-xl">
+                <h3 className="text-xs text-gold-dark font-medium mb-1.5 flex items-center gap-1.5">
+                  <Clock size={14} strokeWidth={1.5} />
                   <span>Office Hours</span>
                 </h3>
-                <p className="text-navy font-semibold text-xs leading-relaxed">
+                <p className="text-navy font-medium text-[13px] leading-relaxed tabular-nums">
                   Monday – Friday: 8:00 AM – 5:00 PM<br />
                   Saturday: 9:00 AM – 1:00 PM
                 </p>
               </div>
             </div>
 
-            <div className="bg-navy text-white p-6 rounded-card border-l-4 border-gold shadow-card space-y-3">
-              <h3 className="text-xs uppercase tracking-widest text-gold-light font-bold">WhatsApp Desk</h3>
-              <p className="text-xs text-white/80 leading-relaxed">
-                For quick queries, campus visit bookings, and admissions enquiries.
+            <div className="bg-navy text-white p-6 rounded-xl border-l-4 border-gold space-y-3">
+              <h3 className="text-xs text-gold-light font-medium">WhatsApp Admissions Desk</h3>
+              <p className="text-[13px] text-white/75 leading-relaxed">
+                For quick queries, campus visit bookings, and admissions guidance.
               </p>
               <a
                 href="https://wa.me/919876543210"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block bg-gold text-navy text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-control hover:bg-gold-light transition-colors duration-150"
+                className="inline-flex items-center gap-2 h-10 bg-gold text-navy text-[13px] font-medium px-4 rounded-lg hover:bg-gold-light transition-colors duration-150"
               >
-                Chat on WhatsApp →
+                <MessageCircle size={15} strokeWidth={1.5} />
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Form Column */}
-          <motion.div {...fadeInUp} className="md:col-span-7 space-y-6">
-            <div className="bg-cream p-6 sm:p-8 md:p-10 border border-bordercream rounded-card shadow-card">
+          <div data-gsap="reveal" className="md:col-span-7 space-y-6">
+            <div className="bg-cream p-6 sm:p-8 md:p-10 border border-bordercream rounded-2xl">
               <AnimatePresence mode="wait">
                 {!isSubmitted ? (
                   <motion.form
@@ -206,228 +231,308 @@ const Contact: React.FC = () => {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
                     className="space-y-4"
                   >
                     <div>
-                      <h3 className="font-serif-display text-2xl font-bold text-navy mb-1">Send Us a Message</h3>
-                      <p className="text-xs text-muted mb-4">
-                        Fill in the form and our team will respond within one working day.
+                      <h3 className="font-serif-display text-2xl font-medium text-navy mb-1">
+                        Send Us a Message
+                      </h3>
+                      <p className="text-[13px] text-muted mb-4">
+                        Fill in the form and we will reply within one working day.
                       </p>
                     </div>
 
-                    <FormInput
-                      id="contact-name"
-                      type="text"
-                      name="name"
-                      label="Full Name"
-                      required
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      onBlur={handleBlur}
-                      error={errors.name}
-                      touched={touched.name}
-                      isValid={isFieldValid('name', formData.name)}
-                      placeholder="Your full name"
-                    />
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <FormInput
-                        id="contact-phone"
-                        type="tel"
-                        name="phone"
-                        label="Phone Number"
-                        required
-                        maxLength={10}
-                        inputMode="numeric"
-                        pattern="[0-9]*"
-                        value={formData.phone}
+                    <div className="space-y-1.5">
+                      <label htmlFor="con-name" className="block text-xs font-medium text-navy">
+                        Full name <span className="text-rose-600">*</span>
+                      </label>
+                      <input
+                        id="con-name"
+                        type="text"
+                        name="name"
+                        value={formData.name}
                         onChange={handleInputChange}
                         onBlur={handleBlur}
-                        error={errors.phone}
-                        touched={touched.phone}
-                        isValid={isFieldValid('phone', formData.phone)}
-                        placeholder="10-digit mobile number"
+                        placeholder="Your full name"
+                        className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                          'name',
+                          formData.name
+                        )}`}
                       />
-                      <FormInput
-                        id="contact-email"
-                        type="email"
-                        name="email"
-                        label="Email Address"
-                        required
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        onBlur={handleBlur}
-                        error={errors.email}
-                        touched={touched.email}
-                        isValid={isFieldValid('email', formData.email)}
-                        placeholder="name@example.com"
-                      />
+                      {touched.name && errors.name && (
+                        <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                          <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
+                          <span>{errors.name}</span>
+                        </p>
+                      )}
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <FormSelect
-                        id="contact-role"
-                        name="role"
-                        label="I am a"
-                        required
-                        value={formData.role}
-                        onChange={handleInputChange}
-                        onBlur={handleBlur}
-                        error={errors.role}
-                        touched={touched.role}
-                        isValid={isFieldValid('role', formData.role)}
-                      >
-                        <option value="">Select</option>
-                        <option>Prospective Parent</option>
-                        <option>Current Parent</option>
-                        <option>Student</option>
-                        <option>Media / Press</option>
-                        <option>Other</option>
-                      </FormSelect>
-
-                      <FormSelect
-                        id="contact-subject"
-                        name="subject"
-                        label="Subject"
-                        required
-                        value={formData.subject}
-                        onChange={handleInputChange}
-                        onBlur={handleBlur}
-                        error={errors.subject}
-                        touched={touched.subject}
-                        isValid={isFieldValid('subject', formData.subject)}
-                      >
-                        <option value="">Select a topic</option>
-                        <option>Admission Enquiry</option>
-                        <option>Campus Tour Request</option>
-                        <option>Academic Query</option>
-                        <option>Transport Information</option>
-                        <option>Fee Structure</option>
-                        <option>General Enquiry</option>
-                      </FormSelect>
+                      <div className="space-y-1.5">
+                        <label htmlFor="con-phone" className="block text-xs font-medium text-navy">
+                          Phone number <span className="text-rose-600">*</span>
+                        </label>
+                        <input
+                          id="con-phone"
+                          type="tel"
+                          name="phone"
+                          maxLength={10}
+                          inputMode="numeric"
+                          pattern="[0-9]*"
+                          value={formData.phone}
+                          onChange={handleInputChange}
+                          onBlur={handleBlur}
+                          placeholder="10-digit mobile number"
+                          className={`w-full h-10 border px-3 text-[13px] rounded-lg tabular-nums focus:outline-none transition-colors duration-150 ${getFieldClass(
+                            'phone',
+                            formData.phone
+                          )}`}
+                        />
+                        {touched.phone && errors.phone && (
+                          <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                            <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
+                            <span>{errors.phone}</span>
+                          </p>
+                        )}
+                      </div>
+                      <div className="space-y-1.5">
+                        <label htmlFor="con-email" className="block text-xs font-medium text-navy">
+                          Email address <span className="text-rose-600">*</span>
+                        </label>
+                        <input
+                          id="con-email"
+                          type="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          onBlur={handleBlur}
+                          placeholder="email@example.com"
+                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                            'email',
+                            formData.email
+                          )}`}
+                        />
+                        {touched.email && errors.email && (
+                          <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                            <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
+                            <span>{errors.email}</span>
+                          </p>
+                        )}
+                      </div>
                     </div>
 
-                    <FormTextarea
-                      id="contact-message"
-                      name="message"
-                      label="Message"
-                      required
-                      maxLength={1000}
-                      rows={5}
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      onBlur={handleBlur}
-                      error={errors.message}
-                      touched={touched.message}
-                      isValid={isFieldValid('message', formData.message)}
-                      rightMeta={
-                        <span className="text-[11px] text-muted tabular-figures">
-                          {formData.message.length}/1000
-                        </span>
-                      }
-                      placeholder="How can our team help you?"
-                    />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label htmlFor="con-role" className="block text-xs font-medium text-navy">
+                          I am a <span className="text-rose-600">*</span>
+                        </label>
+                        <select
+                          id="con-role"
+                          name="role"
+                          value={formData.role}
+                          onChange={handleInputChange}
+                          onBlur={handleBlur}
+                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                            'role',
+                            formData.role
+                          )}`}
+                        >
+                          <option value="">Select role</option>
+                          <option>Prospective Parent</option>
+                          <option>Current Parent</option>
+                          <option>Student</option>
+                          <option>Media / Press</option>
+                          <option>Other</option>
+                        </select>
+                        {touched.role && errors.role && (
+                          <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                            <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
+                            <span>{errors.role}</span>
+                          </p>
+                        )}
+                      </div>
+                      <div className="space-y-1.5">
+                        <label htmlFor="con-subject" className="block text-xs font-medium text-navy">
+                          Subject <span className="text-rose-600">*</span>
+                        </label>
+                        <select
+                          id="con-subject"
+                          name="subject"
+                          value={formData.subject}
+                          onChange={handleInputChange}
+                          onBlur={handleBlur}
+                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                            'subject',
+                            formData.subject
+                          )}`}
+                        >
+                          <option value="">Select a topic</option>
+                          <option>Admission Enquiry</option>
+                          <option>Campus Tour Request</option>
+                          <option>Academic Query</option>
+                          <option>Transport Information</option>
+                          <option>Fee Structure</option>
+                          <option>General Enquiry</option>
+                        </select>
+                        {touched.subject && errors.subject && (
+                          <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                            <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
+                            <span>{errors.subject}</span>
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <div className="flex justify-between items-center">
+                        <label htmlFor="con-message" className="block text-xs font-medium text-navy">
+                          Message <span className="text-rose-600">*</span>
+                        </label>
+                        <span className="text-xs text-muted tabular-nums">{formData.message.length}/1000</span>
+                      </div>
+                      <textarea
+                        id="con-message"
+                        name="message"
+                        value={formData.message}
+                        onChange={handleInputChange}
+                        onBlur={handleBlur}
+                        maxLength={1000}
+                        placeholder="Tell us how we can help you"
+                        className={`w-full border px-3 py-2.5 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 min-h-[120px] resize-y ${
+                          touched.message && errors.message
+                            ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy'
+                            : formData.message.trim().length > 0
+                            ? 'border-emerald-600 focus:border-emerald-600 bg-emerald-50/15 text-navy'
+                            : 'border-bordercream focus:border-teal bg-white text-navy'
+                        }`}
+                      />
+                      {touched.message && errors.message && (
+                        <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                          <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
+                          <span>{errors.message}</span>
+                        </p>
+                      )}
+                    </div>
 
                     <button
                       type="submit"
-                      className="w-full bg-navy text-white font-semibold text-xs uppercase tracking-wider py-3.5 rounded-control hover:bg-navy-dark transition-colors duration-150 mt-2 cursor-pointer shadow-card"
+                      className="w-full h-11 bg-navy text-white font-medium text-sm rounded-lg hover:bg-navy-light transition-colors duration-150 mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                     >
-                      Send Message
+                      Send message
                     </button>
                     <p className="text-xs text-muted text-center pt-1">
-                      We respect your privacy. Your details will never be shared with third parties.
+                      We respect your privacy. Your information is never shared with third parties.
                     </p>
                   </motion.form>
                 ) : (
                   <motion.div
                     key="success"
-                    role="status"
-                    aria-live="polite"
                     initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.3, ease: EASE_EDITORIAL }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                     className="text-center py-12 space-y-4"
                   >
-                    <div className="w-14 h-14 bg-teal-light text-teal-dark rounded-full flex items-center justify-center mx-auto mb-2">
-                      <Check size={28} aria-hidden="true" />
+                    <div className="w-12 h-12 bg-teal-light/50 text-teal-dark rounded-full flex items-center justify-center mx-auto">
+                      <Check size={22} strokeWidth={1.5} />
                     </div>
-                    <h3 className="font-serif-display text-2xl font-bold text-navy">Message Sent Successfully</h3>
+                    <h3 className="font-serif-display text-2xl font-medium text-navy">
+                      Message Sent
+                    </h3>
                     <p className="text-muted text-sm max-w-sm mx-auto leading-relaxed">
-                      Thank you for contacting us. We have received your query and a team member will respond within one working day.
+                      Thank you for contacting us. A representative from our team will email or call you within one working day.
                     </p>
                     <button
                       type="button"
                       onClick={() => setIsSubmitted(false)}
-                      className="border border-navy text-navy font-semibold text-xs uppercase tracking-wider px-6 py-2.5 rounded-control hover:bg-navy hover:text-white transition-colors duration-150 mt-2 cursor-pointer"
+                      className="inline-flex items-center justify-center h-10 border border-bordercream bg-white text-navy font-medium text-[13px] px-5 rounded-lg hover:border-navy/40 transition-colors duration-150"
                     >
-                      Send Another Message
+                      Send another message
                     </button>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
 
-            <div className="bg-navy text-white p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-card rounded-card">
+            <div className="bg-navy text-white p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 rounded-2xl">
               <div>
-                <h3 className="font-serif-display text-lg font-bold text-gold-light mb-1">Schedule a Campus Tour</h3>
-                <p className="text-white/75 text-xs leading-relaxed max-w-sm">
-                  The best way to experience TSE is in person. Book a guided visit and see our campus come alive.
+                <h3 className="font-serif-display text-xl font-medium text-gold-light mb-1">
+                  Begin Your Child's Application
+                </h3>
+                <p className="text-white/75 text-[13px] leading-relaxed max-w-sm">
+                  Review our 5-step admissions pathway, required documents, and 2027–28 enquiry form.
                 </p>
               </div>
               <Link
                 to="/admissions"
-                className="bg-gold text-navy font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-control hover:bg-gold-light transition-colors duration-150 shrink-0"
+                className="inline-flex items-center gap-2 h-10 bg-gold text-navy font-medium text-[13px] px-5 rounded-lg hover:bg-gold-light transition-colors duration-150 shrink-0 self-start sm:self-center"
               >
-                Book a Tour →
+                <span>Admission Guidelines</span>
+                <ArrowRight size={14} strokeWidth={1.5} />
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* ── MAP BLOCK ── */}
-      <section className="bg-cream border-t border-b border-bordercream py-14 px-4">
-        <div className="max-w-xl mx-auto flex flex-col items-center justify-center gap-3 text-center">
-          <div className="w-12 h-12 rounded-full bg-white border border-bordercream flex items-center justify-center text-teal shadow-card mb-1">
-            <MapPin size={22} strokeWidth={1.5} aria-hidden="true" />
+      {/* ── CAMPUS LOCATION CARD ── */}
+      <section className="bg-cream border-t border-b border-bordercream py-14 px-4 md:px-8">
+        <div data-gsap="reveal" className="max-w-6xl mx-auto bg-white border border-bordercream rounded-2xl p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-20 rounded-xl bg-navy border border-gold/30 px-2.5 py-2 flex items-center justify-center shrink-0">
+              <img
+                src="/brand/tse-signature.webp"
+                alt="TSE institutional signature crest"
+                width={542}
+                height={758}
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="space-y-1">
+              <span className="text-xs font-medium text-gold-dark block">Visit Us</span>
+              <h3 className="font-serif-display text-2xl font-medium text-navy">
+                The School of Excellence · Vasai West
+              </h3>
+              <p className="text-muted text-sm">
+                Vasai West, Palghar, Maharashtra · Guided campus tours available Mon–Sat, 9:00 AM – 3:00 PM
+              </p>
+            </div>
           </div>
-          <h3 className="font-serif-display text-2xl font-bold text-navy">The School of Excellence</h3>
-          <p className="text-muted text-xs max-w-md leading-relaxed">
-            RAJHANS DREAMS EMERALD TOPAZ, behind Bishop House, Suyog Nagar, Vasai West, Vasai-Virar, Maharashtra 401202
-          </p>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=RAJHANS+DREAMS+EMERALD+TOPAZ+behind+Bishop+House+Suyog+Nagar+Vasai+West+Maharashtra+401202"
+            href="https://maps.google.com/?q=Vasai+West,+Maharashtra"
             target="_blank"
             rel="noreferrer"
-            className="border border-navy text-navy font-semibold text-xs uppercase tracking-wider px-6 py-3 rounded-control hover:bg-navy hover:text-white transition-colors duration-150 mt-2"
+            className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-navy text-white font-medium text-sm hover:bg-navy-light transition-colors duration-150 shrink-0 self-start md:self-center"
           >
-            Open in Google Maps →
+            <span>Open in Google Maps</span>
+            <ArrowRight size={16} strokeWidth={1.5} />
           </a>
         </div>
       </section>
 
       {/* ── QUICK LINKS GRID ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="Looking for something specific?"
-            title="Quick links for common needs"
-          />
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-xl mb-10 space-y-2">
+            <span className="text-[13px] font-medium text-gold-dark block">Looking for something specific?</span>
+            <h2 className="font-serif-display text-3xl font-medium text-navy leading-[1.15]">
+              Explore key pages
+            </h2>
+          </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {quickLinks.map((link) => {
-              const Icon = link.icon;
+          <div data-gsap="stagger" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {quickLinks.map((item) => {
+              const Icon = item.icon;
               return (
                 <Link
-                  key={link.name}
-                  to={link.path}
-                  className="flex flex-col items-center gap-3 p-7 bg-white border border-bordercream rounded-card text-center text-navy hover:bg-navy hover:text-white hover:border-navy transition-colors duration-200 group shadow-card"
+                  key={item.name}
+                  to={item.path}
+                  data-gsap="item"
+                  className="flex items-center gap-3 p-5 bg-white border border-bordercream rounded-xl text-navy hover:border-gold hover:bg-cream-light transition-colors duration-150 group"
                 >
-                  <div className="w-11 h-11 rounded-control bg-cream group-hover:bg-white/10 flex items-center justify-center text-teal group-hover:text-gold-light transition-colors duration-200">
-                    <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
+                  <div className="w-10 h-10 rounded-lg bg-cream border border-bordercream flex items-center justify-center text-teal-dark shrink-0">
+                    <Icon size={18} strokeWidth={1.5} />
                   </div>
-                  <strong className="text-xs uppercase tracking-wider font-semibold">{link.name}</strong>
+                  <strong className="text-[13px] font-medium text-navy">{item.name}</strong>
                 </Link>
               );
             })}

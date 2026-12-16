@@ -1,56 +1,71 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Users, BarChart3, MessageSquare, Brain, Heart, Group } from 'lucide-react';
-import PageHeader from '../components/ui/PageHeader';
-import SectionHeading from '../components/ui/SectionHeading';
-import CTABand from '../components/ui/CTABand';
-import Accordion from '../components/ui/Accordion';
-import { fadeInUp } from '../components/ui/motionTokens';
+import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  ChevronDown,
+  Users,
+  BarChart3,
+  MessageSquare,
+  Brain,
+  Heart,
+  Calendar,
+  Check,
+} from 'lucide-react';
+import PageHeader from '../components/PageHeader';
+import CtaBand from '../components/CtaBand';
+import { useGsapReveal } from '../hooks/useGsapReveal';
 
 const Parents: React.FC = () => {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  useGsapReveal(pageRef);
+
+  const toggleFaq = (idx: number) => {
+    setOpenFaq(openFaq === idx ? null : idx);
+  };
+
   const supportSystems = [
     {
-      icon: <BarChart3 size={22} strokeWidth={1.5} className="text-teal" aria-hidden="true" />,
+      icon: BarChart3,
       title: 'Digital Progress Tracking',
-      desc: "Access your child's academic progress, attendance record, homework submissions, and teacher remarks through our secure parent portal — anytime, from any device.",
-      benefit: 'Continuous visibility beyond report cards',
+      desc: "Access your child's academic progress, attendance record, homework submissions, and teacher remarks through our parent portal—anytime, from any device.",
+      benefit: 'Stay informed throughout the term, not only at report card time',
     },
     {
-      icon: <Users size={22} strokeWidth={1.5} className="text-teal" aria-hidden="true" />,
+      icon: Users,
       title: 'Parent-Teacher Meetings',
-      desc: 'Scheduled face-to-face PTMs every term, plus the ability to book one-on-one meetings with any educator through our scheduling desk.',
-      benefit: 'Thoughtful conversations around student growth',
+      desc: 'Scheduled face-to-face PTMs every term, plus the ability to book one-on-one meetings with any teacher through our scheduling system.',
+      benefit: 'Meaningful conversations beyond brief grade reviews',
     },
     {
-      icon: <MessageSquare size={22} strokeWidth={1.5} className="text-teal" aria-hidden="true" />,
+      icon: MessageSquare,
       title: 'Real-Time Communication',
       desc: 'Direct messaging with class teachers via our parent app, school-wide announcements, and a dedicated WhatsApp channel for urgent updates.',
-      benefit: 'Prompt same-day responses from faculty',
+      benefit: 'Clear, same-day responses from faculty',
     },
     {
-      icon: <Brain size={22} strokeWidth={1.5} className="text-teal" aria-hidden="true" />,
+      icon: Brain,
       title: 'Parenting Workshops',
-      desc: 'Monthly sessions led by educators and child psychologists covering screen boundaries, exam composure, emotional regulation, and adolescent development.',
-      benefit: 'Practical research-backed guidance for home',
+      desc: 'Monthly sessions led by educators and child psychologists covering screen habits, exam composure, emotional regulation, and adolescent development.',
+      benefit: 'Practical frameworks to support your child at home',
     },
     {
-      icon: <Heart size={22} strokeWidth={1.5} className="text-teal" aria-hidden="true" />,
+      icon: Heart,
       title: 'Family Counselling Support',
-      desc: "Our school counsellors partner with parents as well as students. Whenever you're navigating a milestone or challenge, we collaborate closely together.",
-      benefit: 'Shared pastoral care for every family',
+      desc: "Our school counsellors are available to parents as well as students when navigating learning or emotional transitions.",
+      benefit: 'Guidance whenever a family needs an experienced ear',
     },
     {
-      icon: <Group size={22} strokeWidth={1.5} className="text-teal" aria-hidden="true" />,
+      icon: Calendar,
       title: 'Parent Community Events',
-      desc: 'Annual family gatherings, grade-level parent circles, volunteering opportunities, and school showcases where families connect meaningfully.',
-      benefit: 'Lasting community bonds beyond classrooms',
+      desc: 'Annual family day, grade-level parent socials, volunteering opportunities, and cultural celebrations where our parent community connects.',
+      benefit: 'Build lasting relationships across families',
     },
   ];
 
   const terms = [
     {
       title: 'Term 1 · June – October',
-      color: 'border-teal',
+      accent: 'border-t-teal',
       items: [
         'New academic year orientation',
         'Parent-Teacher Meeting (Term 1)',
@@ -62,7 +77,7 @@ const Parents: React.FC = () => {
     },
     {
       title: 'Term 2 · November – February',
-      color: 'border-gold',
+      accent: 'border-t-gold',
       items: [
         'Parent-Teacher Meeting (Term 2)',
         'Annual Day & Cultural Fest',
@@ -74,7 +89,7 @@ const Parents: React.FC = () => {
     },
     {
       title: 'Term 3 · March – May',
-      color: 'border-navy',
+      accent: 'border-t-navy',
       items: [
         'Final examinations',
         'Board exams (Grades 10 & 12)',
@@ -88,19 +103,19 @@ const Parents: React.FC = () => {
 
   const testimonials = [
     {
-      quote: '"We\'d visited three schools before TSE. The moment we walked in, we felt the difference — the warmth, the calm, the sense that children actually matter here. We enrolled that week."',
+      quote: '"We visited three schools before TSE. The moment we walked in, we felt the difference—the warmth, the calm, the sense that children matter here. We enrolled that week."',
       author: 'Parent of a Grade 3 Student',
       year: 'Enrolled 2022',
       initial: 'A',
     },
     {
-      quote: '"The parent portal is brilliant. I can see my son\'s progress in real time. But what I appreciate most is that teachers actually call me — not just when there\'s a problem, but to share something wonderful he did."',
+      quote: '"The parent portal is clear and helpful. I can see my son\'s progress in real time, and teachers actually call—not just when there is a problem, but to share something wonderful he did."',
       author: 'Parent of a Grade 7 Student',
       year: 'Enrolled 2020',
       initial: 'M',
     },
     {
-      quote: '"My daughter struggled with anxiety in her previous school. TSE\'s counsellor worked with her, and with us, over six months. She is now a confident, happy child. This school genuinely cares."',
+      quote: '"My daughter struggled with anxiety in her previous school. TSE\'s counsellor worked with her and with us over six months. She is now a confident, happy child."',
       author: 'Parent of a Grade 5 Student',
       year: 'Enrolled 2021',
       initial: 'S',
@@ -110,172 +125,181 @@ const Parents: React.FC = () => {
   const faqs = [
     {
       q: "How often will I receive updates on my child's progress?",
-      a: 'Formal updates come through PTMs each term and end-of-term report cards. You can also access real-time updates through our parent portal at any time — attendance, coursework, assessment scores, and teacher observations are updated regularly.',
+      a: 'Formal updates come through PTMs each term and end-of-term report cards. You can also check attendance, homework, assessment scores, and teacher notes through our parent portal anytime, or request a one-on-one meeting with teachers.',
     },
     {
       q: 'What do I do if my child is facing a problem at school?',
-      a: "Contact your child's class teacher directly through the parent portal or our WhatsApp channel. For academic or wellbeing concerns, reach out to our school counsellor or the Principal's office — we operate an open-door policy.",
+      a: "Contact your child's class teacher directly through the parent portal or our WhatsApp channel. For more serious concerns—emotional distress or academic difficulties—reach out to the school counsellor or the Principal's office. We maintain an open-door policy.",
     },
     {
       q: 'Can parents volunteer or be involved in school activities?',
-      a: 'Yes — we actively welcome parent involvement. Parents are invited to speak at career talks, volunteer at exhibitions, join the Parent Advisory Committee, and participate in cultural celebrations.',
+      a: 'Yes—we actively welcome parent involvement. Parents are invited to speak at career talks, volunteer at events, join the Parent Advisory Committee, and participate in cultural celebrations.',
     },
     {
-      q: 'How is homework managed — is there too much?',
-      a: 'We follow a research-informed approach: purposeful, age-appropriate, and balanced. In Early Years and Primary, home tasks are minimal and activity-based; in Middle and Secondary, they reinforce independent consolidation rather than rote repetition.',
+      q: 'How is homework managed—is there too much?',
+      a: 'We follow a research-informed approach to homework: purposeful, age-appropriate, and balanced. For Early Years and Primary, homework is minimal and activity-based; for Middle and Secondary, it consolidates classroom inquiry without rote overload.',
     },
     {
       q: "What is the school's approach to screen time and technology?",
-      a: 'Technology serves clear pedagogical purposes rather than passive entertainment. Devices are used under supervision for structured computational tasks, and personal mobile phones are not permitted during school hours.',
+      a: 'Technology is used as a purposeful learning tool under teacher supervision. We teach digital citizenship and healthy tech habits, and personal mobile phones are not permitted during school hours.',
     },
   ];
 
   return (
-    <div>
+    <div ref={pageRef}>
       <PageHeader
-        breadcrumb="Parents"
         eyebrow="Parent Partnership"
-        title={
-          <>
-            You are not just parents —<br />
-            <span className="italic text-gold-light font-normal">you are partners</span>
-          </>
-        }
-        subtitle="At TSE, the strongest education happens when school and home work together. Everything you need to stay informed, involved, and connected."
+        title="You are not just parents—"
+        titleAccent="you are partners"
+        description="The best education happens when school and home work together. Here is how we keep every family informed, involved, and connected."
       />
 
       {/* ── PARTNERSHIP PHILOSOPHY ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start">
-          <motion.div {...fadeInUp} className="space-y-5">
-            <SectionHeading
-              eyebrow="Our Partnership Philosophy"
-              align="left"
-              className="!mb-4"
-              title="A school that keeps you in the loop"
-            />
-            <p className="text-muted text-sm md:text-[15px] leading-relaxed">
-              Research consistently shows that children thrive when their families are thoughtfully engaged in their education. At The School of Excellence, we build genuine partnerships with every household.
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+          <div data-gsap="reveal" className="md:col-span-7 space-y-5">
+            <span className="text-[13px] font-medium text-gold-dark block">
+              Our Partnership Philosophy
+            </span>
+            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+              A school that keeps you in the loop
+            </h2>
+            <p className="text-muted text-[15px] leading-relaxed">
+              Research consistently shows that children thrive when their parents are actively engaged in their education. At The School of Excellence, we build genuine relationships with every family.
             </p>
-            <p className="text-muted text-sm md:text-[15px] leading-relaxed">
-              From regular parent-teacher meetings to monthly dispatches, digital progress tracking, and family workshops, we ensure you have clarity and support at every developmental stage.
+            <p className="text-muted text-[15px] leading-relaxed">
+              From regular parent-teacher meetings to monthly newsletters, digital progress tracking, and workshops on parenting across developmental stages, we equip you to support your child at home.
             </p>
-            <p className="text-muted text-sm md:text-[15px] leading-relaxed">
-              Our parents are never spectators — they are collaborators in helping each scholar flourish.
+            <p className="text-muted text-[15px] leading-relaxed">
+              Our parents are not spectators. They are partners—and we treat them that way in every interaction.
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div {...fadeInUp} className="space-y-4 md:mt-6">
-            <div className="bg-cream p-6 border-t-4 border-teal rounded-card shadow-card">
-              <strong className="text-xs text-teal uppercase tracking-wider font-bold block mb-1.5">Our Commitment to You</strong>
-              <p className="text-muted text-xs leading-relaxed">Transparent, timely communication about your child's progress, wellbeing, and school life.</p>
+          <div data-gsap="stagger" className="md:col-span-5 space-y-4">
+            <div data-gsap="item" className="bg-cream p-5 border border-bordercream border-t-[3px] border-t-teal rounded-xl">
+              <strong className="text-xs text-teal-dark font-medium block mb-1.5">Our Commitment to You</strong>
+              <p className="text-muted text-[13px] leading-relaxed">
+                Transparent, timely communication about your child's progress, wellbeing, and school life.
+              </p>
             </div>
 
-            <div className="bg-cream p-6 border-t-4 border-gold rounded-card shadow-card">
-              <strong className="text-xs text-gold-ink uppercase tracking-wider font-bold block mb-1.5">Your Role</strong>
-              <p className="text-muted text-xs leading-relaxed">Attend parent-teacher meetings, engage with school communications, and reinforce curiosity and values at home.</p>
+            <div data-gsap="item" className="bg-cream p-5 border border-bordercream border-t-[3px] border-t-gold rounded-xl">
+              <strong className="text-xs text-gold-dark font-medium block mb-1.5">Your Role</strong>
+              <p className="text-muted text-[13px] leading-relaxed">
+                Attend parent-teacher meetings, engage with school communications, and reinforce values at home.
+              </p>
             </div>
 
-            <div className="bg-cream p-6 border-t-4 border-navy rounded-card shadow-card">
-              <strong className="text-xs text-navy uppercase tracking-wider font-bold block mb-1.5">Together</strong>
-              <p className="text-muted text-xs leading-relaxed">When school and home are aligned, children feel secure, motivated, and supported to do their finest work.</p>
+            <div data-gsap="item" className="bg-cream p-5 border border-bordercream border-t-[3px] border-t-navy rounded-xl">
+              <strong className="text-xs text-navy font-medium block mb-1.5">Together</strong>
+              <p className="text-muted text-[13px] leading-relaxed">
+                When school and home are aligned, children feel secure, motivated, and supported to do their best work.
+              </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* ── SUPPORT SYSTEMS ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-b border-bordercream">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="How We Keep You Connected"
-            title="Support systems built for modern families"
-          />
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-xl mb-12 space-y-3">
+            <span className="text-[13px] font-medium text-gold-dark block">How We Keep You Connected</span>
+            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+              Support systems built for modern families
+            </h2>
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {supportSystems.map((item) => (
-              <motion.div
-                key={item.title}
-                {...fadeInUp}
-                className="bg-white p-7 border border-bordercream rounded-card shadow-card flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-10 h-10 rounded-control bg-teal-light/60 flex items-center justify-center mb-4">
-                    {item.icon}
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {supportSystems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  data-gsap="item"
+                  className="bg-white p-6 border border-bordercream rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-10 h-10 rounded-lg bg-teal-light/40 text-teal-dark flex items-center justify-center mb-4">
+                      <Icon size={18} strokeWidth={1.5} />
+                    </div>
+                    <h3 className="font-serif-display text-xl font-medium text-navy mb-2">{item.title}</h3>
+                    <p className="text-muted text-[13px] leading-relaxed mb-5">{item.desc}</p>
                   </div>
-                  <h3 className="font-serif-display text-lg font-bold text-navy mb-2">{item.title}</h3>
-                  <p className="text-muted text-xs leading-relaxed mb-6">{item.desc}</p>
+                  <span className="text-xs text-teal-dark font-medium pt-3 border-t border-bordercream block">
+                    {item.benefit}
+                  </span>
                 </div>
-                <span className="text-xs text-teal-dark font-semibold pt-3 border-t border-bordercream block">
-                  {item.benefit}
-                </span>
-              </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ── ACADEMIC YEAR AT A GLANCE ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="Academic Year at a Glance"
-            title="What to expect through the year"
-          />
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-xl mb-12 space-y-3">
+            <span className="text-[13px] font-medium text-gold-dark block">Academic Year at a Glance</span>
+            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+              What to expect through the year
+            </h2>
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {terms.map((term) => (
-              <motion.div
+              <div
                 key={term.title}
-                {...fadeInUp}
-                className={`p-7 bg-cream rounded-card border-t-4 shadow-card ${term.color}`}
+                data-gsap="item"
+                className={`p-6 bg-cream rounded-xl border border-bordercream border-t-[3px] ${term.accent}`}
               >
-                <h3 className="text-xs font-bold uppercase tracking-wider text-navy border-b border-bordercream pb-4 mb-4">
+                <h3 className="font-serif-display text-xl font-medium text-navy border-b border-bordercream pb-3 mb-4">
                   {term.title}
                 </h3>
-                <ul className="space-y-3">
+                <ul className="space-y-2.5">
                   {term.items.map((item) => (
-                    <li key={item} className="text-muted text-xs flex items-center gap-2.5 leading-relaxed">
-                      <span className="w-1.5 h-1.5 rounded-full bg-gold-ink shrink-0" aria-hidden="true" />
+                    <li key={item} className="text-muted text-[13px] flex items-start gap-2 leading-relaxed">
+                      <Check size={14} strokeWidth={1.5} className="text-teal-dark shrink-0 mt-1" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── TESTIMONIALS (Dark Band) ── */}
+      {/* ── TESTIMONIALS ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-navy text-white">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="Parent Voices"
-            theme="dark"
-            title="In their own words"
-          />
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-xl mb-12 space-y-3">
+            <span className="text-[13px] font-medium text-gold-light block">Parent Voices</span>
+            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-white leading-[1.15]">
+              In their own words
+            </h2>
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {testimonials.map((testi) => (
-              <motion.div
+              <div
                 key={testi.author}
-                {...fadeInUp}
-                className="bg-white/[0.04] border border-white/15 border-t-4 border-t-gold p-7 rounded-card flex flex-col justify-between"
+                data-gsap="item"
+                className="bg-navy-light border border-white/12 p-6 border-t-[3px] border-t-gold rounded-xl flex flex-col justify-between"
               >
                 <p className="text-white/85 text-sm leading-relaxed mb-6">
                   {testi.quote}
                 </p>
-                <div className="flex items-center gap-3 pt-4 border-t border-white/15">
-                  <div className="w-9 h-9 rounded-full bg-gold text-navy font-serif font-bold text-xs flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-3 pt-4 border-t border-white/10">
+                  <div className="w-9 h-9 rounded-full bg-gold text-navy font-serif-display font-medium text-sm flex items-center justify-center shrink-0">
                     {testi.initial}
                   </div>
                   <div>
-                    <strong className="block text-white text-xs font-semibold">{testi.author}</strong>
-                    <span className="text-white/70 text-xs block mt-0.5 tabular-figures">{testi.year}</span>
+                    <strong className="block text-white text-xs font-medium">{testi.author}</strong>
+                    <span className="text-white/60 text-xs block mt-0.5 tabular-nums">{testi.year}</span>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -284,23 +308,63 @@ const Parents: React.FC = () => {
       {/* ── PARENT FAQS ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
         <div className="max-w-3xl mx-auto">
-          <SectionHeading
-            eyebrow="Parent FAQs"
-            title="Common questions from families"
-          />
+          <div className="mb-12 space-y-3">
+            <span className="text-[13px] font-medium text-gold-dark block">Parent FAQs</span>
+            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+              Common questions from families
+            </h2>
+          </div>
 
-          <Accordion items={faqs} idPrefix="parents-faq" />
+          <div className="space-y-3">
+            {faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={faq.q} className="bg-white border border-bordercream rounded-xl px-6 py-4">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => toggleFaq(idx)}
+                    className="w-full flex justify-between items-center gap-4 text-left py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md group"
+                  >
+                    <span className="font-medium text-navy text-[15px] group-hover:text-teal-dark transition-colors duration-150">
+                      {faq.q}
+                    </span>
+                    <ChevronDown
+                      size={18}
+                      strokeWidth={1.5}
+                      className={`text-muted shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-navy' : ''
+                      }`}
+                    />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <p className="text-muted text-[13px] leading-relaxed pt-3 pb-1 border-t border-bordercream/60 mt-3">
+                          {faq.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* ── CTA BAND ── */}
-      <CTABand
+      <CtaBand
+        surface="cream"
         title="Have more questions?"
-        description="Our admissions and parent relations team is always happy to help. Reach out anytime."
-        actions={[
-          { label: 'Contact Us', to: '/contact', variant: 'primary' },
-          { label: 'Apply for Admission', to: '/admissions', variant: 'secondary' },
-        ]}
+        description="Our admissions and parent relations team is glad to help anytime."
+        primaryAction={{ label: 'Contact Us', to: '/contact' }}
+        secondaryAction={{ label: 'Apply for Admission', to: '/admissions' }}
       />
     </div>
   );

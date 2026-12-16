@@ -1,6 +1,5 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
   Star,
   ArrowRight,
@@ -9,21 +8,59 @@ import {
   Award,
   ShieldCheck,
   Heart,
-  FlaskConical,
+  Microscope,
   Cpu,
-  Library,
-  Theater,
-  Dumbbell,
+  Mic,
+  Activity,
   Palette,
+  Building2,
+  HeartPulse,
+  GraduationCap,
   Users,
-  Stethoscope,
+  Trophy,
 } from 'lucide-react';
-import SectionHeading from '../components/ui/SectionHeading';
-import CTABand from '../components/ui/CTABand';
-import { fadeInUp, staggerContainer } from '../components/ui/motionTokens';
+import CtaBand from '../components/CtaBand';
+import HeroCarousel from '../components/HeroCarousel';
+import type { HeroSlide } from '../components/HeroCarousel';
+import FrameworkPanels from '../components/FrameworkPanels';
+import { useGsapReveal } from '../hooks/useGsapReveal';
 
 const Home: React.FC = () => {
-  const stats = [
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  useGsapReveal(pageRef);
+  const heroSlides: HeroSlide[] = [
+    {
+      id: 'excellence',
+      eyebrow: 'Vasai West Colonnade',
+      desktopImage: '/home/hero-desktop.webp',
+      mobileImage: '/home/hero-mobile.webp',
+      imageAlt: 'Students in navy and gold blazers walking through the sunlit colonnade at The School of Excellence',
+      objectPosition: 'object-[center_20%]',
+    },
+    {
+      id: 'academics',
+      eyebrow: 'Cambridge Inquiry & STEM',
+      desktopImage: '/academics/middle-school.webp',
+      imageAlt: 'Middle school students collaborating around a solar-powered sustainable community model',
+      objectPosition: 'object-[center_18%]',
+    },
+    {
+      id: 'spaces',
+      eyebrow: 'Central Library & Lounge',
+      desktopImage: '/campus/library-lounge.webp',
+      imageAlt: 'Students reading in the sunlit Central Library and Reading Lounge',
+      objectPosition: 'object-[center_28%]',
+    },
+    {
+      id: 'community',
+      eyebrow: 'Campus Community',
+      desktopImage: '/pages/campus-life.webp',
+      imageAlt: 'Students smiling together in conversation across the sunlit courtyard',
+      objectPosition: 'object-[center_20%]',
+    },
+  ];
+
+  const heroFacts = [
     { num: '12+', label: 'Years of Learning' },
     { num: '8', label: 'Core Values' },
     { num: '21st', label: 'Century Curriculum' },
@@ -42,77 +79,114 @@ const Home: React.FC = () => {
 
   const pillars = [
     {
-      icon: <Award className="text-teal" size={22} strokeWidth={1.5} aria-hidden="true" />,
+      icon: Award,
       title: 'Holistic Development',
-      desc: 'Deliberate synthesis of advanced scholarship, athletic discipline, the arts, and emotional maturity — cultivating the complete individual.',
+      desc: 'Deliberate synthesis of scholarship, athletic discipline, the arts, and emotional maturity—cultivating the complete individual.',
     },
     {
-      icon: <Compass className="text-teal" size={22} strokeWidth={1.5} aria-hidden="true" />,
+      icon: Compass,
       title: 'Experiential Learning',
       desc: 'Hands-on projects, real-world problem-solving, and discovery-led education that makes learning genuinely meaningful.',
     },
     {
-      icon: <BookOpen className="text-teal" size={22} strokeWidth={1.5} aria-hidden="true" />,
+      icon: BookOpen,
       title: 'Future-Ready Curriculum',
       desc: 'Instilling the intellectual agility, technological command, and collaborative leadership essential for an evolving global landscape.',
     },
     {
-      icon: <Star className="text-teal" size={22} strokeWidth={1.5} aria-hidden="true" />,
+      icon: Star,
       title: 'Passionate Educators',
-      desc: 'Exceptional mentors who do more than instruct — they cultivate ambition, foster resilience, and know the unique measure of every learner.',
+      desc: 'Dedicated mentors who cultivate ambition, foster resilience, and know the unique measure of every learner.',
     },
     {
-      icon: <ShieldCheck className="text-teal" size={22} strokeWidth={1.5} aria-hidden="true" />,
+      icon: ShieldCheck,
       title: 'Safe & Nurturing Campus',
-      desc: 'An inspiring haven built on uncompromising security and emotional reassurance, allowing young minds to explore and excel with confidence.',
+      desc: 'An inspiring haven built on 24/7 security and emotional reassurance, allowing young minds the freedom to explore with confidence.',
     },
     {
-      icon: <Heart className="text-teal" size={22} strokeWidth={1.5} aria-hidden="true" />,
+      icon: Heart,
       title: 'Individual Attention',
-      desc: 'Low student-teacher ratios and personalised learning plans ensure every child is known, mentored, and appropriately challenged.',
+      desc: 'Low student-teacher ratios and personalised learning plans ensure no child is left behind or held back.',
     },
   ];
 
   const programmes = [
     {
+      num: '01',
       stage: 'Early Years',
       levels: 'Playgroup · Nursery · Jr KG · Sr KG',
-      desc: 'Play-based discovery, sensory richness, and joyful beginnings — where curiosity is born.',
-      accent: 'border-b-4 border-orange-500 bg-orange-50/50 hover:bg-orange-50/80',
+      desc: 'Play-based discovery, sensory richness, and joyful beginnings—where curiosity is born.',
+      cardClass: 'bg-white border-bordercream hover:border-gold lg:min-h-[296px]',
+      badgeClass: 'bg-cream text-gold-dark',
+      numClass: 'text-muted/60',
+      titleClass: 'text-navy',
+      descClass: 'text-muted',
+      footerBorderClass: 'border-bordercream',
+      ctaClass: 'text-teal-dark group-hover:text-navy',
       tag: 'early',
     },
     {
+      num: '02',
       stage: 'Primary School',
       levels: 'Grades 1–5',
-      desc: 'Strong foundations in literacy, numeracy, and inquiry — where love of learning deepens.',
-      accent: 'border-b-4 border-teal bg-teal-light/25 hover:bg-teal-light/40',
+      desc: 'Strong foundations in literacy, numeracy, and inquiry—where a love of learning deepens.',
+      cardClass: 'bg-cream border-[#DDD5C7] hover:border-gold lg:min-h-[348px]',
+      badgeClass: 'bg-[#EAE1CE] text-gold-dark',
+      numClass: 'text-muted/60',
+      titleClass: 'text-navy',
+      descClass: 'text-muted',
+      footerBorderClass: 'border-[#DDD5C7]',
+      ctaClass: 'text-teal-dark group-hover:text-navy',
       tag: 'primary',
     },
     {
+      num: '03',
       stage: 'Middle School',
       levels: 'Grades 6–8',
-      desc: 'Analytical thinking, project-based learning, and leadership — where identity and ambition form.',
-      accent: 'border-b-4 border-gold bg-cream/60 hover:bg-cream',
+      desc: 'Analytical thinking, project-based learning, and leadership—where identity and ambition form.',
+      cardClass: 'bg-teal-dark border-teal-dark hover:border-gold/80 lg:min-h-[400px]',
+      badgeClass: 'bg-white/15 text-cream-light',
+      numClass: 'text-white/50',
+      titleClass: 'text-white',
+      descClass: 'text-white/80',
+      footerBorderClass: 'border-white/15',
+      ctaClass: 'text-gold-light group-hover:text-white',
       tag: 'middle',
     },
     {
+      num: '04',
       stage: 'Secondary School',
       levels: 'Grades 9–12',
-      desc: 'Academic excellence, career readiness, and university pathways — where futures are built.',
-      accent: 'border-b-4 border-navy bg-navy/[0.04] hover:bg-navy/[0.08]',
+      desc: 'Academic excellence, career readiness, and university pathways—where futures are built.',
+      cardClass: 'bg-navy border-navy hover:border-gold/80 lg:min-h-[452px]',
+      badgeClass: 'bg-white/15 text-cream-light',
+      numClass: 'text-white/50',
+      titleClass: 'text-white',
+      descClass: 'text-white/80',
+      footerBorderClass: 'border-white/15',
+      ctaClass: 'text-gold-light group-hover:text-white',
       tag: 'secondary',
     },
   ];
 
+  const framework = [
+    { num: '01', title: 'Inquiry-Based Learning', desc: 'Students ask questions, investigate, and construct understanding—teachers guide rather than dictate.' },
+    { num: '02', title: 'Collaborative Classrooms', desc: 'Peer learning, group projects, and communication skills built into the fabric of every lesson.' },
+    { num: '03', title: 'Creative Exploration', desc: 'Art, music, theatre, and storytelling are integrated daily as essential ways children learn to think.' },
+    { num: '04', title: 'Technology Integration', desc: 'Robotics labs, STEM studios, and digital literacy prepare students for a fast-moving technical world.' },
+    { num: '05', title: 'Values & Leadership', desc: 'Character education, student councils, and service programmes develop principled, responsible citizens.' },
+    { num: '06', title: 'Emotional Wellbeing', desc: 'A calm child learns best. Our counsellors and school culture ensure every learner feels heard and secure.' },
+  ];
+
   const facilities = [
-    { icon: FlaskConical, name: 'Science Labs' },
+    { icon: Microscope, name: 'Science Labs' },
     { icon: Cpu, name: 'Robotics & STEM' },
-    { icon: Library, name: 'Library & Lounge' },
-    { icon: Theater, name: 'Auditorium' },
-    { icon: Dumbbell, name: 'Sports Complex' },
+    { icon: BookOpen, name: 'Library & Lounge' },
+    { icon: Mic, name: 'Auditorium' },
+    { icon: Activity, name: 'Sports Complex' },
     { icon: Palette, name: 'Art & Music Studios' },
-    { icon: Users, name: 'Collaborative Studios' },
-    { icon: Stethoscope, name: 'Medical Room' },
+    { icon: Building2, name: 'Collaborative Studios' },
+    { icon: HeartPulse, name: 'Medical Room' },
   ];
 
   const testimonials = [
@@ -123,13 +197,13 @@ const Home: React.FC = () => {
       initial: 'P',
     },
     {
-      quote: '"The teachers here don\'t just teach — they listen. My son\'s confidence has grown in ways I never anticipated when we first enrolled."',
+      quote: '"The teachers here do not just teach—they listen. My son\'s confidence has grown in ways I never anticipated when we first enrolled."',
       author: 'Parent of a Grade 5 Student',
       year: 'Enrolled 2021',
       initial: 'R',
     },
     {
-      quote: '"What sets TSE apart is the balance — academics, sports, arts, values. My child is learning to be a human being, not just a student."',
+      quote: '"What sets TSE apart is the balance—academics, sports, arts, values. My child is learning to be a human being, not just a student."',
       author: 'Parent of a Grade 9 Student',
       year: 'Enrolled 2018',
       initial: 'S',
@@ -137,295 +211,364 @@ const Home: React.FC = () => {
   ];
 
   return (
-    <div className="relative">
-      {/* ── HERO SECTION ── */}
-      <section className="relative bg-navy text-white min-h-[72vh] md:min-h-[78vh] flex flex-col justify-center items-center overflow-hidden py-20 px-4 md:px-8 border-b border-gold/20">
-        <div className="bg-glow-radial absolute inset-0 pointer-events-none" />
-        <div className="max-w-4xl mx-auto text-center relative z-10 py-10 md:py-16">
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="inline-block bg-gold/15 border border-gold/30 text-gold-light text-xs font-semibold uppercase tracking-widest px-4 py-1.5 mb-6 rounded-control"
-          >
-            Admissions Open 2027–28
-          </motion.div>
+    <div ref={pageRef}>
+      {/* ── FIRST SCREEN: FULL-VIEWPORT HERO CAROUSEL + HIGHLIGHTS BAR ── */}
+      <div className="min-h-[calc(100dvh-77px)] flex flex-col">
+        <HeroCarousel slides={heroSlides} facts={heroFacts} />
 
-          <motion.h1
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="font-serif-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight"
-          >
-            Where Potential<br />
-            <span className="italic text-gold-light font-normal">Becomes</span> Excellence
-          </motion.h1>
+        {/* ── HIGHLIGHTS STRIP ── */}
+        <section className="bg-gold py-2.5 border-b border-gold/30 shrink-0" aria-label="School Highlights">
+          <div className="max-w-6xl mx-auto px-4 md:px-8">
+            <div className="flex gap-10 overflow-x-auto scrollbar-none justify-between whitespace-nowrap">
+              {highlights.map((item) => (
+                <div key={item} className="flex items-center gap-2 text-[11px] font-semibold text-navy uppercase tracking-[0.08em] shrink-0">
+                  <span className="text-navy/50" aria-hidden="true">✦</span>
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* ── PHILOSOPHY ── */}
+      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite overflow-hidden">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div data-gsap="reveal" className="lg:col-span-6 space-y-6">
+            <div className="inline-flex items-center gap-3">
+              <span className="w-8 h-[1.5px] bg-gold" aria-hidden="true" />
+              <span className="text-sm font-medium text-gold-dark">
+                Our Philosophy
+              </span>
+            </div>
+
+            <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+              Education that goes<br />
+              <span className="italic text-gold font-normal">beyond</span> the classroom
+            </h2>
+
+            <p className="text-muted text-[15px] leading-relaxed max-w-md">
+              At The School of Excellence, we do not view education as a passive pursuit. We view it as the cultivation of intellect, character, and vision.
+            </p>
+
+            {/* Three Mini Feature Cards */}
+            <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg pt-1">
+              <div className="bg-cream rounded-xl p-4 text-center flex flex-col items-center justify-center gap-2.5 border border-bordercream/60">
+                <GraduationCap size={24} strokeWidth={1.5} className="text-navy" />
+                <span className="text-xs font-medium text-navy leading-snug">
+                  Holistic<br />Development
+                </span>
+              </div>
+              <div className="bg-cream rounded-xl p-4 text-center flex flex-col items-center justify-center gap-2.5 border border-bordercream/60">
+                <Users size={24} strokeWidth={1.5} className="text-navy" />
+                <span className="text-xs font-medium text-navy leading-snug">
+                  Expert<br />Faculty
+                </span>
+              </div>
+              <div className="bg-cream rounded-xl p-4 text-center flex flex-col items-center justify-center gap-2.5 border border-bordercream/60">
+                <Trophy size={24} strokeWidth={1.5} className="text-navy" />
+                <span className="text-xs font-medium text-navy leading-snug">
+                  Future-Ready<br />Skills
+                </span>
+              </div>
+            </div>
+
+            <div className="pt-1">
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-2.5 h-11 px-6 rounded-full bg-navy text-white font-medium text-[13px] hover:bg-navy-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+              >
+                <span>Our Story &amp; Philosophy</span>
+                <ArrowRight size={15} strokeWidth={1.5} />
+              </Link>
+            </div>
+          </div>
+
+          <div data-gsap="reveal" className="lg:col-span-6">
+            <div className="relative pt-8 pr-14 sm:pt-10 sm:pr-20 pb-6 sm:pb-8">
+              {/* Architectural Navy Backplate with Crest */}
+              <div
+                className="absolute top-0 right-0 bottom-0 left-20 sm:left-28 bg-navy rounded-tl-2xl"
+                style={{
+                  clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%)',
+                }}
+              >
+                <img
+                  src="/Artboard%201100.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute top-4 right-3 sm:top-5 sm:right-5 w-10 h-10 sm:w-12 sm:h-12 object-contain"
+                />
+              </div>
+
+              {/* White-Framed Philosophy Photography */}
+              <div className="relative z-10 bg-white p-2 sm:p-2.5 rounded-2xl shadow-[0_16px_40px_rgba(11,31,58,0.14)]">
+                <div className="aspect-[4/3] w-full rounded-xl overflow-hidden">
+                  <img
+                    src="/home/our-philosophy.webp"
+                    alt="An educator mentoring two students as they discuss a structural bridge model in class"
+                    width={1448}
+                    height={1086}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ── HIGHLIGHTS TICKER ── */}
-      <section aria-label="Institutional Highlights" className="bg-gold py-3.5 overflow-hidden border-b border-gold-dark/25">
-        <div className="max-w-6xl mx-auto px-4 md:px-8">
-          <div className="flex gap-8 md:gap-10 overflow-x-auto scrollbar-none justify-between whitespace-nowrap">
-            {highlights.map((item) => (
-              <div
-                key={item}
-                className="flex items-center gap-2 text-xs font-semibold text-navy uppercase tracking-wider shrink-0"
+      {/* ── PILLARS ── */}
+      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-12 bg-cream border-t border-b border-bordercream">
+        <div className="w-full">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="max-w-2xl space-y-3">
+              <div className="inline-flex items-center gap-3">
+                <span className="w-8 h-[1.5px] bg-gold" aria-hidden="true" />
+                <span className="text-sm font-medium text-gold-dark">
+                  Why Families Entrust Us
+                </span>
+              </div>
+              <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+                Six hallmarks of<br />
+                <span className="italic text-gold font-normal">enduring excellence</span>
+              </h2>
+            </div>
+
+            <Link
+              to="/about"
+              className="group inline-flex items-center gap-2 border-b border-gold pb-1.5 text-sm font-medium text-navy hover:text-gold-dark hover:border-navy transition-colors duration-200 self-start md:self-auto shrink-0 motion-reduce:transition-none"
+            >
+              <span>Our Heritage &amp; Values</span>
+              <ArrowRight
+                size={16}
+                strokeWidth={1.5}
+                className="transition-transform duration-200 ease-smooth group-hover:translate-x-1 motion-reduce:transition-none"
+              />
+            </Link>
+          </div>
+
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t-2 border-navy">
+            {pillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  data-gsap="item"
+                  className="group px-[30px] lg:px-10 pt-[34px] pb-[42px] border-b border-[#D9D2C4] transition-colors duration-300 hover:bg-cream-light focus-within:bg-cream-light motion-reduce:transition-none sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0"
+                >
+                  <span className="block w-7 h-0.5 bg-gold mb-[18px] transition-[width] duration-300 group-hover:w-14 motion-reduce:transition-none" />
+                  <Icon size={30} strokeWidth={1.25} className="text-gold-dark mb-[26px]" />
+                  <h3 className="font-serif-display text-[27px] leading-[1.15] font-medium text-navy mb-3">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-muted text-sm leading-[1.75] max-w-[42ch]">{pillar.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── PROGRAMMES OVERVIEW ── */}
+      <section className="relative overflow-hidden py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+        {/* Smooth layered cream contour planes rising subtly behind the staircase */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 720"
+          fill="none"
+          preserveAspectRatio="none"
+          className="pointer-events-none select-none absolute inset-0 w-full h-full"
+        >
+          <path
+            d="M 0 430 C 420 430, 820 225, 1440 195 L 1440 720 L 0 720 Z"
+            fill="#F4EFE6"
+          />
+          <path
+            d="M 0 555 C 480 545, 920 345, 1440 295 L 1440 720 L 0 720 Z"
+            fill="#EDE5D6"
+            fillOpacity="0.6"
+          />
+        </svg>
+
+        <div className="relative z-10 max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="max-w-xl space-y-3">
+              <div className="inline-flex items-center gap-3">
+                <span className="w-8 h-[1.5px] bg-gold" aria-hidden="true" />
+                <span className="text-sm font-medium text-gold-dark">
+                  From First Steps to Final Year
+                </span>
+              </div>
+              <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+                A complete journey,<br />
+                <span className="italic text-gold font-normal">thoughtfully designed</span>
+              </h2>
+              <p className="text-muted text-[15px] leading-relaxed pt-1 max-w-md">
+                Four progressive stages tailored to how students think, question, and mature—from Playgroup foundations to Grade 12 university readiness.
+              </p>
+            </div>
+            <Link
+              to="/academics"
+              className="group inline-flex items-center gap-2 border-b border-gold pb-1.5 text-sm font-medium text-navy hover:text-gold-dark hover:border-navy transition-colors duration-200 self-start md:self-auto shrink-0 motion-reduce:transition-none"
+            >
+              <span>View Grade-by-Grade Roadmap</span>
+              <ArrowRight
+                size={16}
+                strokeWidth={1.5}
+                className="transition-transform duration-200 ease-smooth group-hover:translate-x-1 motion-reduce:transition-none"
+              />
+            </Link>
+          </div>
+
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:items-end">
+            {programmes.map((prog) => (
+              <Link
+                key={prog.tag}
+                to={`/academics#${prog.tag}`}
+                data-gsap="item"
+                className={`group p-6 border rounded-2xl flex flex-col justify-between min-h-[248px] transition-[transform,border-color,box-shadow] duration-200 ease-smooth hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(11,31,58,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold motion-reduce:transition-none ${prog.cardClass}`}
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-navy/50" aria-hidden="true" />
-                <span>{item}</span>
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-5">
+                    <span className={`inline-block rounded-full px-3 py-1 text-xs font-medium leading-snug ${prog.badgeClass}`}>
+                      {prog.levels}
+                    </span>
+                    <span className={`font-mono text-xs tabular-nums shrink-0 pt-1 ${prog.numClass}`}>
+                      {prog.num}
+                    </span>
+                  </div>
+                  <h3 className={`font-serif-display text-2xl font-medium leading-[1.15] mb-3 ${prog.titleClass}`}>
+                    {prog.stage}
+                  </h3>
+                  <p className={`text-sm leading-relaxed ${prog.descClass}`}>
+                    {prog.desc}
+                  </p>
+                </div>
+
+                <div className={`mt-6 pt-4 border-t flex items-center justify-between text-[13px] font-medium transition-colors duration-200 motion-reduce:transition-none ${prog.footerBorderClass} ${prog.ctaClass}`}>
+                  <span>Explore stage</span>
+                  <ArrowRight
+                    size={15}
+                    strokeWidth={1.5}
+                    className="transition-transform duration-200 ease-smooth group-hover:translate-x-1 motion-reduce:transition-none"
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── LEARNING FRAMEWORK ── */}
+      <section className="relative overflow-hidden py-16 md:py-24 px-4 md:px-8 bg-navy text-white">
+        <img
+          src="/campus/library-lounge.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/45 to-navy/75"
+        />
+        <div className="relative z-10 max-w-6xl mx-auto">
+          <div className="max-w-xl mb-11">
+            <span className="text-[13px] font-medium text-gold-light block mb-2.5">Our Learning Framework</span>
+            <h2 className="font-serif-display text-3xl md:text-[44px] font-medium text-white leading-[1.12]">Learning Beyond Textbooks</h2>
+          </div>
+          <FrameworkPanels items={framework} />
+        </div>
+      </section>
+
+      {/* ── FACILITIES GLIMPSE ── */}
+      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="max-w-xl space-y-3">
+              <span className="text-[13px] font-medium text-gold-dark block">
+                Campus &amp; Facilities
+              </span>
+              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                A campus designed <span className="text-teal-dark font-normal">for growth</span>
+              </h2>
+            </div>
+            <Link
+              to="/infrastructure"
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-white border border-bordercream text-navy font-medium text-sm hover:border-navy/40 hover:bg-cream-light transition-colors duration-150 self-start md:self-auto shrink-0"
+            >
+              <span>Tour Our Facilities</span>
+              <ArrowRight size={16} strokeWidth={1.5} />
+            </Link>
+          </div>
+
+          <div data-gsap="stagger" className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {facilities.map((fac) => {
+              const Icon = fac.icon;
+              return (
+                <Link
+                  key={fac.name}
+                  to="/infrastructure"
+                  data-gsap="item"
+                  className="bg-cream border border-bordercream p-5 rounded-xl flex items-center gap-3 hover:border-gold hover:bg-cream-light transition-colors duration-150"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-white border border-bordercream flex items-center justify-center shrink-0 text-teal-dark">
+                    <Icon size={18} strokeWidth={1.5} />
+                  </div>
+                  <span className="font-medium text-[13px] text-navy leading-snug">{fac.name}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── TESTIMONIALS ── */}
+      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-bordercream">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-xl mb-12 space-y-3">
+            <span className="text-[13px] font-medium text-gold-dark block">
+              Parent Voices
+            </span>
+            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+              What families say <span className="text-teal-dark font-normal">about us</span>
+            </h2>
+          </div>
+
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {testimonials.map((testi) => (
+              <div
+                key={testi.author}
+                data-gsap="item"
+                className="bg-white p-6 border border-bordercream rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex flex-col justify-between"
+              >
+                <p className="text-charcoal text-sm leading-relaxed mb-6">
+                  {testi.quote}
+                </p>
+                <div className="flex items-center gap-3 pt-4 border-t border-bordercream/70">
+                  <div className="w-9 h-9 rounded-full bg-cream border border-bordercream text-navy font-serif-display font-medium text-sm flex items-center justify-center shrink-0">
+                    {testi.initial}
+                  </div>
+                  <div className="text-xs">
+                    <strong className="block text-navy font-medium">{testi.author}</strong>
+                    <span className="text-muted block mt-0.5 tabular-nums">{testi.year}</span>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── PHILOSOPHY ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
-          <motion.div {...fadeInUp} className="space-y-5">
-            <SectionHeading
-              eyebrow="Our Philosophy"
-              align="left"
-              className="!mb-4"
-              title={
-                <>
-                  Education that goes<br />
-                  <span className="italic text-teal font-normal">beyond the classroom</span>
-                </>
-              }
-            />
-            <p className="text-muted text-sm md:text-[15px] leading-relaxed">
-              At The School of Excellence, we do not view education as a passive pursuit. We view it as the cultivation of intellect, character, and vision.
-            </p>
-            <p className="text-muted text-sm md:text-[15px] leading-relaxed">
-              Here, rigorous academic enquiry meets creative daring and emotional composure. We develop agile thinkers who move effortlessly between analytical complexity and human empathy — scholars prepared not merely to navigate the modern world, but to shape it.
-            </p>
-            <div className="pt-2">
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2 border border-navy text-navy font-semibold text-xs uppercase tracking-wider px-6 py-3 rounded-control hover:bg-navy hover:text-white transition-colors duration-200"
-              >
-                <span>Our Story &amp; Philosophy</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-            </div>
-          </motion.div>
-
-          <motion.div {...fadeInUp}>
-            <div className="bg-navy text-white p-8 md:p-10 border-l-4 border-gold rounded-card relative shadow-elevated">
-              <span
-                aria-hidden="true"
-                className="absolute top-3 right-6 text-5xl text-gold/20 font-serif select-none pointer-events-none"
-              >
-                “
-              </span>
-              <blockquote className="font-serif-display text-lg md:text-xl text-white/95 leading-relaxed mb-5 relative z-10">
-                "Every child learns differently. We personalise experiences to support individual growth — not just academic achievement, but human flourishing."
-              </blockquote>
-              <cite className="not-italic text-xs text-gold-light font-semibold uppercase tracking-wider block">
-                — The School of Excellence Learning Framework
-              </cite>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── PILLARS ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-b border-bordercream">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="Why Leading Families Entrust Us"
-            title={
-              <>
-                The six hallmarks of<br />
-                <span className="italic text-teal font-normal">enduring excellence</span>
-              </>
-            }
-          />
-
-          <motion.div
-            variants={staggerContainer}
-            initial="initial"
-            whileInView="whileInView"
-            viewport={{ once: true, margin: '-60px' }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            {pillars.map((pillar) => (
-              <motion.div
-                key={pillar.title}
-                variants={fadeInUp}
-                className="bg-offwhite border border-bordercream p-6 sm:p-7 rounded-card shadow-card hover:border-gold transition-colors duration-200 flex flex-col"
-              >
-                <div className="w-10 h-10 rounded-control bg-teal-light/60 flex items-center justify-center mb-4 shrink-0">
-                  {pillar.icon}
-                </div>
-                <h3 className="font-serif-display text-lg font-bold text-navy mb-2">{pillar.title}</h3>
-                <p className="text-muted text-sm leading-relaxed">{pillar.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── PROGRAMMES OVERVIEW ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="From First Steps to Final Year"
-            title={
-              <>
-                A complete journey,<br />
-                <span className="italic text-teal font-normal">thoughtfully designed</span>
-              </>
-            }
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {programmes.map((prog) => (
-              <motion.div
-                key={prog.tag}
-                {...fadeInUp}
-                className={`p-6 rounded-card flex flex-col justify-between min-h-[248px] border border-bordercream/70 shadow-card transition-colors duration-200 ${prog.accent}`}
-              >
-                <div>
-                  <h3 className="font-serif-display text-xl font-bold text-navy mb-1.5">{prog.stage}</h3>
-                  <span className="block text-xs text-muted font-medium border-b border-bordercream pb-3 mb-3.5">
-                    {prog.levels}
-                  </span>
-                  <p className="text-muted text-xs leading-relaxed">{prog.desc}</p>
-                </div>
-                <Link
-                  to={`/academics#${prog.tag}`}
-                  className="text-teal hover:text-teal-dark text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 mt-5 transition-colors"
-                >
-                  <span>Explore</span>
-                  <ArrowRight size={13} aria-hidden="true" />
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="text-center mt-10">
-            <Link
-              to="/academics"
-              className="inline-block bg-gold text-navy font-semibold text-xs uppercase tracking-wider px-7 py-3.5 rounded-control hover:bg-gold-light shadow-card transition-colors duration-200"
-            >
-              View Grade-by-Grade Roadmap
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── FACILITIES GLIMPSE ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-b border-bordercream">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="Campus & Infrastructure"
-            title={
-              <>
-                A campus designed<br />
-                <span className="italic text-teal font-normal">for growth</span>
-              </>
-            }
-          />
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
-            {facilities.map((fac) => {
-              const Icon = fac.icon;
-              return (
-                <motion.div
-                  key={fac.name}
-                  {...fadeInUp}
-                  className="bg-white border border-bordercream py-6 px-4 rounded-card text-center flex flex-col items-center gap-3 shadow-card hover:border-gold transition-colors duration-200"
-                >
-                  <div className="w-10 h-10 rounded-control bg-cream flex items-center justify-center text-teal">
-                    <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
-                  </div>
-                  <span className="font-semibold text-xs text-navy tracking-wide">{fac.name}</span>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          <div className="text-center">
-            <Link
-              to="/infrastructure"
-              className="inline-flex items-center gap-2 border border-navy text-navy font-semibold text-xs uppercase tracking-wider px-6 py-3 rounded-control hover:bg-navy hover:text-white transition-colors duration-200"
-            >
-              <span>Tour Our Infrastructure</span>
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── TESTIMONIALS ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="Parent Voices"
-            title={
-              <>
-                What families say<br />
-                <span className="italic text-teal font-normal">about us</span>
-              </>
-            }
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {testimonials.map((testi) => (
-              <motion.div
-                key={testi.author}
-                {...fadeInUp}
-                className="bg-white p-6 sm:p-7 border border-bordercream rounded-card shadow-card flex flex-col justify-between"
-              >
-                <p className="text-charcoal/85 text-sm leading-relaxed mb-6">
-                  {testi.quote}
-                </p>
-                <div className="flex items-center gap-3 pt-4 border-t border-bordercream/70">
-                  <div className="w-9 h-9 rounded-full bg-gold text-navy font-serif font-bold text-xs flex items-center justify-center shrink-0">
-                    {testi.initial}
-                  </div>
-                  <div className="text-xs">
-                    <strong className="block text-navy font-semibold">{testi.author}</strong>
-                    <span className="text-muted block mt-0.5 tabular-figures">{testi.year}</span>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── STATS STRIP (Placed directly above Admissions Open for 2027–28) ── */}
-      <section className="bg-navy py-12 md:py-16 px-4 md:px-8 border-t border-gold/20">
-        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
-          {stats.map((stat, idx) => (
-            <motion.div key={stat.label} {...fadeInUp} className="text-center relative px-2">
-              <span className="block font-serif-display text-3xl md:text-4.5xl font-bold text-gold-light mb-1 tabular-figures">
-                {stat.num}
-              </span>
-              <span className="text-xs text-white/75 uppercase tracking-wider font-medium">
-                {stat.label}
-              </span>
-              {idx < stats.length - 1 && (
-                <div className="hidden md:block absolute right-0 top-1/4 h-8 w-px bg-white/15" aria-hidden="true" />
-              )}
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
       {/* ── ADMISSIONS CTA ── */}
-      <CTABand
+      <CtaBand
+        surface="offwhite"
         title="Admissions Open for 2027–28"
         description="Join a learning community where every child is known, valued, and challenged to become the best version of themselves."
-        actions={[
-          { label: 'Apply Now', to: '/admissions', variant: 'primary' },
-          { label: 'Schedule a Visit', to: '/contact', variant: 'secondary' },
-          { label: 'Download Brochure', to: '/admissions#apply', variant: 'ghost' },
-        ]}
+        primaryAction={{ label: 'Apply Now', to: '/admissions' }}
+        secondaryAction={{ label: 'Schedule a Visit', to: '/contact' }}
       />
     </div>
   );

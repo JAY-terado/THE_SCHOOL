@@ -1,15 +1,61 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Briefcase, Send, CheckCircle, GraduationCap, HeartHandshake, Sparkles } from 'lucide-react';
-import { validateName, validatePhone, validateEmail, validateRequired, validateMessage } from '../utils/validation';
-import PageHeader from '../components/ui/PageHeader';
-import SectionHeading from '../components/ui/SectionHeading';
-import { FormInput, FormTextarea } from '../components/ui/FormControls';
-import { fadeInUp } from '../components/ui/motionTokens';
+import React, { useState, useRef } from 'react';
+import {
+  Briefcase,
+  Send,
+  Check,
+  GraduationCap,
+  HeartHandshake,
+  Compass,
+  AlertCircle,
+} from 'lucide-react';
+import {
+  validateName,
+  validatePhone,
+  validateEmail,
+  validateRequired,
+  validateMessage,
+} from '../utils/validation';
+import PageHeader from '../components/PageHeader';
+import { useGsapReveal } from '../hooks/useGsapReveal';
 
 const Careers: React.FC = () => {
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  useGsapReveal(pageRef);
+  const openings = [
+    {
+      title: 'Cambridge IGCSE Educator — Sciences & Mathematics',
+      dept: 'Secondary & High School',
+      type: 'Full-time',
+      experience: '3+ years with Cambridge / IB curriculum',
+    },
+    {
+      title: 'Primary Stage Facilitator (Grades 1–5)',
+      dept: 'Primary Section',
+      type: 'Full-time',
+      experience: '2+ years in experiential / inquiry-led learning',
+    },
+    {
+      title: 'Head of Robotics, AI & Computational Inquiry',
+      dept: 'STEM & Innovation Lab',
+      type: 'Full-time',
+      experience: 'B.Tech / M.Sc with hands-on STEM coaching experience',
+    },
+    {
+      title: 'Performing Arts & Visual Expression Mentor',
+      dept: 'Creative Arts Academy',
+      type: 'Full-time / Part-time',
+      experience: 'Demonstrated portfolio in classical / contemporary arts',
+    },
+    {
+      title: 'Licensed Student Counsellor & Pastoral Guide',
+      dept: 'Student Wellbeing Centre',
+      type: 'Full-time',
+      experience: "Master's in Clinical / Educational Psychology",
+    },
+  ];
+
   const [submitted, setSubmitted] = useState(false);
-  const [selectedRole, setSelectedRole] = useState('Cambridge IGCSE Educator — Sciences & Mathematics');
+  const [selectedRole, setSelectedRole] = useState(openings[0].title);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -41,7 +87,10 @@ const Careers: React.FC = () => {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    const cleanValue = name === 'phone' ? value.replace(/\D/g, '').slice(0, 10) : value;
+    let cleanValue = value;
+    if (name === 'phone') {
+      cleanValue = value.replace(/\D/g, '').slice(0, 10);
+    }
     setFormData((prev) => ({ ...prev, [name]: cleanValue }));
 
     const err = validateField(name, cleanValue);
@@ -55,57 +104,38 @@ const Careers: React.FC = () => {
     setErrors((prev) => ({ ...prev, [name]: err || '' }));
   };
 
-  const isFieldValid = (name: string, value: string) =>
-    value.trim().length > 0 && !errors[name] && validateField(name, value) === null;
+  const isFieldValid = (name: string, value: string) => {
+    return value.trim().length > 0 && !errors[name] && validateField(name, value) === null;
+  };
+
+  const getFieldClass = (name: string, value: string) => {
+    const isErr = touched[name] && !!errors[name];
+    const isValid = isFieldValid(name, value);
+
+    if (isErr) {
+      return 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy';
+    }
+    if (isValid) {
+      return 'border-emerald-600 focus:border-emerald-600 bg-emerald-50/15 text-navy';
+    }
+    return 'border-bordercream focus:border-teal bg-white text-navy';
+  };
 
   const benefits = [
     {
-      icon: <GraduationCap className="text-teal" size={22} strokeWidth={1.5} aria-hidden="true" />,
+      icon: GraduationCap,
       title: 'Cambridge Professional Development',
-      desc: 'Access world-class Cambridge International training programmes, pedagogical workshops, and recognised certifications.',
+      desc: 'Access Cambridge International training programmes, pedagogical workshops, and recognised certifications.',
     },
     {
-      icon: <Sparkles className="text-gold-ink" size={22} strokeWidth={1.5} aria-hidden="true" />,
+      icon: Compass,
       title: 'Culture of Academic Freedom',
-      desc: 'Work in an inquiry-led sanctuary where innovative lesson design, mentorship, and creative daring are celebrated.',
+      desc: 'Work in an inquiry-led environment where thoughtful lesson design, mentorship, and creative teaching are valued.',
     },
     {
-      icon: <HeartHandshake className="text-teal" size={22} strokeWidth={1.5} aria-hidden="true" />,
+      icon: HeartHandshake,
       title: 'Competitive Compensation & Growth',
-      desc: 'Industry-leading remuneration, comprehensive health benefits, and merit-based institutional leadership advancement.',
-    },
-  ];
-
-  const openings = [
-    {
-      title: 'Cambridge IGCSE Educator — Sciences & Mathematics',
-      dept: 'Secondary & High School',
-      type: 'Full-time',
-      experience: '3+ Years with Cambridge / IB Curriculum',
-    },
-    {
-      title: 'Primary Stage Facilitator (Grades 1–5)',
-      dept: 'Primary Section',
-      type: 'Full-time',
-      experience: '2+ Years in Experiential / Inquiry-led Learning',
-    },
-    {
-      title: 'Head of Robotics, AI & Computational Inquiry',
-      dept: 'STEM & Innovation Lab',
-      type: 'Full-time',
-      experience: 'B.Tech / M.Sc with hands-on STEM coaching experience',
-    },
-    {
-      title: 'Performing Arts & Visual Expression Mentor',
-      dept: 'Creative Arts Academy',
-      type: 'Full-time / Part-time',
-      experience: 'Demonstrated portfolio in classical / contemporary arts',
-    },
-    {
-      title: 'Licensed Student Counsellor & Pastoral Guide',
-      dept: 'Student Wellbeing Center',
-      type: 'Full-time',
-      experience: "Master's in Clinical / Educational Psychology",
+      desc: 'Competitive remuneration, health benefits, and merit-based pathways into academic leadership.',
     },
   ];
 
@@ -138,95 +168,96 @@ const Careers: React.FC = () => {
     }
 
     setSubmitted(true);
+    setFormData({
+      name: '',
+      phone: '',
+      email: '',
+      experience: '',
+      philosophy: '',
+    });
+    setTouched({});
+    setErrors({});
   };
 
   return (
-    <div>
+    <div ref={pageRef}>
       <PageHeader
-        breadcrumb="Careers"
         eyebrow="Careers at TSE"
-        title={
-          <>
-            Shape minds that will<br />
-            <span className="italic text-gold-light font-normal">shape the future</span>
-          </>
-        }
-        subtitle="Join a community of distinguished scholars, mentors, and innovators at Vasai West's premier Cambridge International school."
+        title="Shape minds that will"
+        titleAccent="shape the future"
+        description="Join a community of dedicated scholars, mentors, and educators at our Cambridge International campus in Vasai West."
       />
 
       {/* ── WHY JOIN ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="Faculty Experience"
-            title="Why Teach & Lead at TSE"
-            subtitle="We empower educators with the autonomy, resources, and institutional backing to practice teaching at its highest level."
-          />
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-xl mb-12 space-y-3">
+            <span className="text-[13px] font-medium text-gold-dark block">Faculty Experience</span>
+            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+              Why Teach &amp; Lead at TSE
+            </h2>
+            <p className="text-muted text-sm leading-relaxed">
+              We equip educators with the autonomy, resources, and institutional support to practise teaching at its highest level.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {benefits.map((b) => (
-              <motion.div
-                key={b.title}
-                {...fadeInUp}
-                className="bg-cream p-7 border-t-4 border-gold rounded-card shadow-card flex flex-col"
-              >
-                <div className="w-10 h-10 rounded-control bg-white flex items-center justify-center mb-4">
-                  {b.icon}
+          <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {benefits.map((b) => {
+              const Icon = b.icon;
+              return (
+                <div
+                  key={b.title}
+                  data-gsap="item"
+                  className="bg-white p-6 border border-bordercream border-t-[3px] border-t-gold rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-teal-light/40 text-teal-dark flex items-center justify-center mb-4">
+                    <Icon size={18} strokeWidth={1.5} />
+                  </div>
+                  <h3 className="font-serif-display text-xl font-medium text-navy mb-2">{b.title}</h3>
+                  <p className="text-muted text-[13px] leading-relaxed">{b.desc}</p>
                 </div>
-                <h3 className="font-serif-display text-lg font-bold text-navy mb-2">{b.title}</h3>
-                <p className="text-muted text-xs leading-relaxed">{b.desc}</p>
-              </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ── OPEN POSITIONS ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-b border-bordercream" id="openings">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="Current Opportunities"
-            title="Open Positions for Academic Year 2027–28"
-          />
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-xl mb-12 space-y-3">
+            <span className="text-[13px] font-medium text-gold-dark block">Current Opportunities</span>
+            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+              Open Positions for 2027–28
+            </h2>
+          </div>
 
-          <div className="space-y-4">
-            {openings.map((job) => {
-              const isSelected = selectedRole === job.title;
-              return (
-                <motion.div
-                  key={job.title}
-                  {...fadeInUp}
-                  className={`bg-white p-6 border rounded-card shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-200 ${
-                    isSelected ? 'border-gold' : 'border-bordercream hover:border-gold'
-                  }`}
+          <div data-gsap="stagger" className="space-y-4">
+            {openings.map((job) => (
+              <div
+                key={job.title}
+                data-gsap="item"
+                className="bg-white p-6 border border-bordercream rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-gold transition-colors duration-150"
+              >
+                <div className="space-y-1.5">
+                  <span className="text-xs font-medium text-teal-dark block">
+                    {job.dept} · {job.type}
+                  </span>
+                  <h3 className="font-serif-display text-xl font-medium text-navy">{job.title}</h3>
+                  <p className="text-muted text-[13px] flex items-center gap-2">
+                    <Briefcase size={14} strokeWidth={1.5} className="text-gold-dark shrink-0" />
+                    <span>{job.experience}</span>
+                  </p>
+                </div>
+                <a
+                  href="#apply-faculty"
+                  onClick={() => setSelectedRole(job.title)}
+                  className="inline-flex items-center justify-center h-10 bg-navy text-white text-[13px] font-medium px-5 rounded-lg hover:bg-navy-light transition-colors duration-150 self-start sm:self-center shrink-0"
                 >
-                  <div className="space-y-1.5">
-                    <span className="text-xs font-semibold text-teal block">
-                      {job.dept} · {job.type}
-                    </span>
-                    <h3 className="font-serif-display text-lg font-bold text-navy">{job.title}</h3>
-                    <p className="text-muted text-xs flex items-center gap-2">
-                      <Briefcase size={14} strokeWidth={1.5} className="text-gold-ink shrink-0" aria-hidden="true" />
-                      <span>{job.experience}</span>
-                    </p>
-                  </div>
-                  <a
-                    href="#apply-faculty"
-                    onClick={() => {
-                      setSelectedRole(job.title);
-                      setSubmitted(false);
-                    }}
-                    className={`text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-control transition-colors duration-150 self-start sm:self-center shrink-0 ${
-                      isSelected
-                        ? 'bg-teal text-white'
-                        : 'bg-navy text-white hover:bg-teal'
-                    }`}
-                  >
-                    {isSelected ? 'Selected Below' : 'Apply for Role'}
-                  </a>
-                </motion.div>
-              );
-            })}
+                  Apply for role
+                </a>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -234,16 +265,14 @@ const Careers: React.FC = () => {
       {/* ── APPLICATION FORM ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite" id="apply-faculty">
         <div className="max-w-3xl mx-auto">
-          <div className="bg-white p-6 sm:p-8 md:p-12 border border-bordercream rounded-card shadow-card">
-            <span className="text-xs font-semibold text-gold-ink uppercase tracking-widest block mb-2">
-              Faculty Application
-            </span>
-            <h2 className="font-serif-display text-2xl md:text-3xl font-bold text-navy mb-3">
+          <div className="bg-cream p-6 sm:p-8 md:p-10 border border-bordercream rounded-2xl">
+            <span className="text-[13px] font-medium text-gold-dark block mb-2">Faculty Application</span>
+            <h2 className="font-serif-display text-2xl md:text-3xl font-medium text-navy mb-3">
               Submit Your Candidacy
             </h2>
-            <p className="text-muted text-xs sm:text-sm leading-relaxed mb-8">
-              Even if your specialisation is not listed above, we invite dedicated educators to submit their profile. Direct enquiries may also be sent to{' '}
-              <a href="mailto:careers@schoolofexcellence.edu" className="text-navy font-semibold underline hover:text-teal">
+            <p className="text-muted text-[13px] leading-relaxed mb-8">
+              Even if your specialisation is not listed above, we welcome applications from thoughtful educators. Direct enquiries can be emailed to{' '}
+              <a href="mailto:careers@schoolofexcellence.edu" className="text-navy font-medium underline decoration-bordercream hover:decoration-navy">
                 careers@schoolofexcellence.edu
               </a>
               .
@@ -252,140 +281,200 @@ const Careers: React.FC = () => {
             {!submitted ? (
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <FormInput
-                    id="career-name"
-                    type="text"
-                    name="name"
-                    label="Full Name"
-                    required
-                    surface="cream"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    onBlur={handleBlur}
-                    error={errors.name}
-                    touched={touched.name}
-                    isValid={isFieldValid('name', formData.name)}
-                    placeholder="Dr. / Mr. / Ms. Full Name"
-                  />
-                  <FormInput
-                    id="career-phone"
-                    type="tel"
-                    name="phone"
-                    label="Contact Number"
-                    required
-                    surface="cream"
-                    maxLength={10}
-                    inputMode="numeric"
-                    pattern="[0-9]*"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    onBlur={handleBlur}
-                    error={errors.phone}
-                    touched={touched.phone}
-                    isValid={isFieldValid('phone', formData.phone)}
-                    placeholder="10-digit mobile number"
-                  />
+                  <div className="space-y-1.5">
+                    <label htmlFor="car-name" className="block text-xs font-medium text-navy">
+                      Full name <span className="text-rose-600">*</span>
+                    </label>
+                    <input
+                      id="car-name"
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      onBlur={handleBlur}
+                      placeholder="Dr. / Mr. / Ms. Full name"
+                      className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                        'name',
+                        formData.name
+                      )}`}
+                    />
+                    {touched.name && errors.name && (
+                      <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                        <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
+                        <span>{errors.name}</span>
+                      </p>
+                    )}
+                  </div>
+                  <div className="space-y-1.5">
+                    <label htmlFor="car-phone" className="block text-xs font-medium text-navy">
+                      Contact number <span className="text-rose-600">*</span>
+                    </label>
+                    <input
+                      id="car-phone"
+                      type="tel"
+                      name="phone"
+                      maxLength={10}
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      onBlur={handleBlur}
+                      placeholder="10-digit mobile number"
+                      className={`w-full h-10 border px-3 text-[13px] rounded-lg tabular-nums focus:outline-none transition-colors duration-150 ${getFieldClass(
+                        'phone',
+                        formData.phone
+                      )}`}
+                    />
+                    {touched.phone && errors.phone && (
+                      <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                        <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
+                        <span>{errors.phone}</span>
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <FormInput
-                    id="career-email"
-                    type="email"
-                    name="email"
-                    label="Email Address"
-                    required
-                    surface="cream"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    onBlur={handleBlur}
-                    error={errors.email}
-                    touched={touched.email}
-                    isValid={isFieldValid('email', formData.email)}
-                    placeholder="name@example.com"
-                  />
-                  <FormInput
-                    id="career-role"
-                    type="text"
-                    name="selectedRole"
-                    label="Applying For Position"
-                    required
-                    surface="cream"
-                    value={selectedRole}
-                    onChange={(e) => {
-                      setSelectedRole(e.target.value);
-                      const err = validateField('selectedRole', e.target.value);
-                      setErrors((prev) => ({ ...prev, selectedRole: err || '' }));
-                    }}
-                    onBlur={() => {
-                      setTouched((prev) => ({ ...prev, selectedRole: true }));
-                      const err = validateField('selectedRole', selectedRole);
-                      setErrors((prev) => ({ ...prev, selectedRole: err || '' }));
-                    }}
-                    error={errors.selectedRole}
-                    touched={touched.selectedRole}
-                    isValid={isFieldValid('selectedRole', selectedRole)}
-                  />
+                  <div className="space-y-1.5">
+                    <label htmlFor="car-email" className="block text-xs font-medium text-navy">
+                      Email address <span className="text-rose-600">*</span>
+                    </label>
+                    <input
+                      id="car-email"
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      onBlur={handleBlur}
+                      placeholder="name@example.com"
+                      className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                        'email',
+                        formData.email
+                      )}`}
+                    />
+                    {touched.email && errors.email && (
+                      <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                        <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
+                        <span>{errors.email}</span>
+                      </p>
+                    )}
+                  </div>
+                  <div className="space-y-1.5">
+                    <label htmlFor="car-role" className="block text-xs font-medium text-navy">
+                      Applying for position <span className="text-rose-600">*</span>
+                    </label>
+                    <input
+                      id="car-role"
+                      type="text"
+                      value={selectedRole}
+                      onChange={(e) => {
+                        setSelectedRole(e.target.value);
+                        if (touched.selectedRole) {
+                          const err = validateField('selectedRole', e.target.value);
+                          setErrors((prev) => ({ ...prev, selectedRole: err || '' }));
+                        }
+                      }}
+                      onBlur={() => {
+                        setTouched((prev) => ({ ...prev, selectedRole: true }));
+                        const err = validateField('selectedRole', selectedRole);
+                        setErrors((prev) => ({ ...prev, selectedRole: err || '' }));
+                      }}
+                      className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                        'selectedRole',
+                        selectedRole
+                      )}`}
+                    />
+                    {touched.selectedRole && errors.selectedRole && (
+                      <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                        <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
+                        <span>{errors.selectedRole}</span>
+                      </p>
+                    )}
+                  </div>
                 </div>
 
-                <FormInput
-                  id="career-experience"
-                  type="text"
-                  name="experience"
-                  label="Years of Teaching Experience"
-                  required
-                  surface="cream"
-                  value={formData.experience}
-                  onChange={handleInputChange}
-                  onBlur={handleBlur}
-                  error={errors.experience}
-                  touched={touched.experience}
-                  isValid={isFieldValid('experience', formData.experience)}
-                  placeholder="e.g., 5 years in Cambridge IGCSE / ICSE"
-                />
+                <div className="space-y-1.5">
+                  <label htmlFor="car-experience" className="block text-xs font-medium text-navy">
+                    Years of teaching experience <span className="text-rose-600">*</span>
+                  </label>
+                  <input
+                    id="car-experience"
+                    type="text"
+                    name="experience"
+                    value={formData.experience}
+                    onChange={handleInputChange}
+                    onBlur={handleBlur}
+                    placeholder="e.g., 5 years in Cambridge IGCSE / ICSE"
+                    className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
+                      'experience',
+                      formData.experience
+                    )}`}
+                  />
+                  {touched.experience && errors.experience && (
+                    <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                      <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
+                      <span>{errors.experience}</span>
+                    </p>
+                  )}
+                </div>
 
-                <FormTextarea
-                  id="career-philosophy"
-                  rows={4}
-                  name="philosophy"
-                  label="Summary of Pedagogical Philosophy"
-                  optionalHint="Optional"
-                  surface="cream"
-                  maxLength={1000}
-                  value={formData.philosophy}
-                  onChange={handleInputChange}
-                  onBlur={handleBlur}
-                  error={errors.philosophy}
-                  touched={touched.philosophy}
-                  isValid={isFieldValid('philosophy', formData.philosophy)}
-                  rightMeta={
-                    <span className="text-[11px] text-muted tabular-figures">
-                      {formData.philosophy.length}/1000
-                    </span>
-                  }
-                  placeholder="Share how you cultivate curiosity and academic excellence in your classroom"
-                />
+                <div className="space-y-1.5">
+                  <div className="flex justify-between items-center">
+                    <label htmlFor="car-philosophy" className="block text-xs font-medium text-navy">
+                      Summary of pedagogical philosophy
+                    </label>
+                    <span className="text-xs text-muted tabular-nums">{formData.philosophy.length}/1000</span>
+                  </div>
+                  <textarea
+                    id="car-philosophy"
+                    rows={4}
+                    name="philosophy"
+                    value={formData.philosophy}
+                    onChange={handleInputChange}
+                    onBlur={handleBlur}
+                    maxLength={1000}
+                    placeholder="Tell us how you cultivate curiosity and academic excellence in your classroom"
+                    className={`w-full border px-3 py-2.5 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 resize-y ${
+                      touched.philosophy && errors.philosophy
+                        ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy'
+                        : formData.philosophy.trim().length > 0
+                        ? 'border-emerald-600 focus:border-emerald-600 bg-emerald-50/15 text-navy'
+                        : 'border-bordercream focus:border-teal bg-white text-navy'
+                    }`}
+                  />
+                  {touched.philosophy && errors.philosophy && (
+                    <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                      <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
+                      <span>{errors.philosophy}</span>
+                    </p>
+                  )}
+                </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-navy text-white font-semibold text-xs uppercase tracking-wider py-3.5 rounded-control hover:bg-navy-dark transition-colors duration-150 flex items-center justify-center gap-2 mt-2 cursor-pointer shadow-card"
+                  className="w-full h-11 bg-navy text-white font-medium text-sm rounded-lg hover:bg-navy-light transition-colors duration-150 flex items-center justify-center gap-2 mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                 >
-                  <Send size={14} aria-hidden="true" />
-                  <span>Submit Application</span>
+                  <Send size={15} strokeWidth={1.5} />
+                  <span>Submit application</span>
                 </button>
               </form>
             ) : (
-              <div role="status" aria-live="polite" className="text-center py-10 space-y-3">
-                <CheckCircle size={40} className="text-teal mx-auto" aria-hidden="true" />
-                <h3 className="font-serif-display text-2xl font-bold text-navy">Application Received</h3>
+              <div className="text-center py-10 space-y-4">
+                <div className="w-12 h-12 bg-teal-light/50 text-teal-dark rounded-full flex items-center justify-center mx-auto">
+                  <Check size={22} strokeWidth={1.5} />
+                </div>
+                <h3 className="font-serif-display text-2xl font-medium text-navy">
+                  Application Received
+                </h3>
                 <p className="text-muted text-sm max-w-md mx-auto leading-relaxed">
-                  Thank you for your interest in joining The School of Excellence. Our Academic Selection Committee reviews applications on a rolling basis and will contact shortlisted candidates.
+                  Thank you for applying to The School of Excellence. Our Academic Selection Committee reviews applications on a rolling basis and contacts shortlisted candidates.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="border border-navy text-navy font-semibold text-xs uppercase tracking-wider px-5 py-2.5 rounded-control hover:bg-navy hover:text-white transition-colors duration-150 mt-3 cursor-pointer"
+                  className="inline-flex items-center justify-center h-10 border border-bordercream bg-white text-navy font-medium text-[13px] px-5 rounded-lg hover:border-navy/40 transition-colors duration-150"
                 >
-                  Submit Another Application
+                  Submit another application
                 </button>
               </div>
             )}

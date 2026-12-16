@@ -1,58 +1,94 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import AdmissionModal from './AdmissionModal';
 import RightActionTabs from './RightActionTabs';
-import { EASE_EDITORIAL } from './ui/motionTokens';
+import {
+  initLenis,
+  destroyLenis,
+  scrollToTop,
+  scrollToTarget,
+  prefersReducedMotion,
+} from '../utils/scroll';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Layout: React.FC = () => {
   const location = useLocation();
+  const mainRef = useRef<HTMLDivElement | null>(null);
 
-  // Reset scroll position smoothly on route change unless navigating to a hash anchor
+  // Initialize Lenis smooth scrolling globally and handle anchor links
   useEffect(() => {
-    if (location.hash) {
-      const target = document.getElementById(location.hash.slice(1));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-        return;
+    initLenis();
+
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+
+      const id = href.slice(1);
+      const element = document.getElementById(id);
+      if (element) {
+        e.preventDefault();
+        scrollToTarget(element, -88);
       }
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+    return () => {
+      document.removeEventListener('click', handleAnchorClick);
+      destroyLenis();
+    };
+  }, []);
+
+  // Scroll to top via Lenis and trigger crisp GSAP page entrance on route change
+  useEffect(() => {
+    if (!location.hash) {
+      scrollToTop(true);
     }
-    window.scrollTo(0, 0);
+
+    const container = mainRef.current;
+    if (container && !prefersReducedMotion()) {
+      gsap.fromTo(
+        container,
+        { opacity: 0, y: 6 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.25,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        }
+      );
+    }
+
+    const id = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 80);
+
+    return () => window.clearTimeout(id);
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="flex flex-col min-h-screen bg-offwhite text-charcoal">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:bg-gold focus:text-navy focus:font-semibold focus:text-xs focus:px-4 focus:py-2.5 focus:rounded-control focus:shadow-elevated"
-      >
-        Skip to main content
-      </a>
-
+    <div className="flex flex-col min-h-screen bg-offwhite">
       <Navbar />
 
-      <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
-          >
-            <Outlet />
-          </motion.div>
-        </AnimatePresence>
+      <main id="main-content" className="flex-grow">
+        <div ref={mainRef}>
+          <Outlet />
+        </div>
       </main>
 
       <Footer />
 
-      {/* 20-Second / Event-Triggered Admission Enquiry Modal */}
       <AdmissionModal />
 
-      {/* Floating Right-Edge Action Tabs */}
       <RightActionTabs />
     </div>
   );
