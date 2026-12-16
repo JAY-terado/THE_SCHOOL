@@ -15,7 +15,7 @@ export default {
         gold: {
           DEFAULT: '#C9A84C',
           light: '#E8C96A',
-          dark: '#A38434',
+          dark: '#7E5F16',
         },
         cream: {
           DEFAULT: '#F5F0E8',
@@ -28,21 +28,17 @@ export default {
           dark: '#1D5A5A',
         },
         charcoal: '#1A1A2E',
-        muted: '#6B7080',
+        muted: '#595E6C',
         bordercream: '#E2DDD5',
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'serif'],
-        sans: ['Inter', 'sans-serif'],
-        display: ['"Cormorant Garamond"', 'serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
       },
-      letterSpacing: {
-        widest: '0.18em',
-        wider: '0.08em',
+      transitionTimingFunction: {
+        smooth: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
-      borderRadius: {
-        'xs': '2px',
-      }
     },
   },
   plugins: [],

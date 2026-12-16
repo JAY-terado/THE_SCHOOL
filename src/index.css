@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+@import 'lenis/dist/lenis.css';
 
 @tailwind base;
 @tailwind components;
@@ -8,43 +9,39 @@
   :root {
     --navy: #0B1F3A;
     --gold: #C9A84C;
+    --gold-ink: #8A6A1C;
     --cream: #F5F0E8;
     --offwhite: #FAFAF7;
     --teal: #2A7B7B;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  
-  html {
-    @apply scroll-smooth;
-  }
-  
+
   body {
     @apply font-sans bg-offwhite text-charcoal antialiased leading-relaxed;
   }
-  
-  /* Selection styling */
+
   ::selection {
-    @apply bg-gold/30 text-navy;
+    @apply bg-gold/25 text-navy;
   }
-  
+
   /* Custom scrollbars */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-cream/30;
+    @apply bg-cream/40;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-gold/50 rounded-full hover:bg-gold/80;
+    @apply bg-navy/20 rounded-full hover:bg-navy/35;
   }
 }
 
 @layer utilities {
   .font-serif-display {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Cormorant Garamond', Georgia, serif;
   }
-  
-  /* Scrollbar hiding utility */
+
   .scrollbar-none::-webkit-scrollbar {
     display: none;
   }
@@ -52,29 +49,8 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-  
-  /* Custom glassmorphism details */
-  .glass {
-    @apply bg-navy/80 backdrop-blur-md border border-gold/10;
-  }
-  
-  /* Premium radial background glow */
-  .bg-glow-radial {
-    background-image: radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.15) 0%, transparent 60%);
-  }
 
-  /* Animated background gradient */
-  .animate-gradient-x {
-    background-size: 200% 200%;
-    animation: gradient-x 15s ease infinite;
-  }
-}
-
-@keyframes gradient-x {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }

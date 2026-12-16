@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Check, ArrowRight, ShieldCheck, Sparkles, AlertCircle } from 'lucide-react';
+import { X, Check, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
 import { validateName, validatePhone, validateEmail, validateRequired, validateMessage } from '../utils/validation';
+import { stopLenis, startLenis } from '../utils/scroll';
 
 const AdmissionModal: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -44,14 +45,21 @@ const AdmissionModal: React.FC = () => {
     sessionStorage.setItem('tse_admission_modal_dismissed', 'true');
   };
 
-  // Listen for open modal event from RightActionTabs or elsewhere
   useEffect(() => {
     const handleOpen = () => setIsOpen(true);
     window.addEventListener('open-admission-modal', handleOpen);
     return () => window.removeEventListener('open-admission-modal', handleOpen);
   }, []);
 
-  // Close on Escape key press
+  useEffect(() => {
+    if (isOpen) {
+      stopLenis();
+    } else {
+      startLenis();
+    }
+    return () => startLenis();
+  }, [isOpen]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
@@ -63,12 +71,14 @@ const AdmissionModal: React.FC = () => {
   }, [isOpen]);
 
   useEffect(() => {
-    // Check if dismissed in this session
     const isDismissed = sessionStorage.getItem('tse_admission_modal_dismissed');
     if (isDismissed) return;
 
-    // Trigger after 20 seconds
     const timer = setTimeout(() => {
+      const activeTag = document.activeElement?.tagName;
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') {
+        return;
+      }
       setIsOpen(true);
     }, 20000);
 
@@ -80,13 +90,11 @@ const AdmissionModal: React.FC = () => {
     let cleanValue = value;
 
     if (name === 'phone') {
-      // Disallow any non-numeric characters and strictly limit to 10 digits max
       cleanValue = value.replace(/\D/g, '').slice(0, 10);
     }
 
     setFormData((prev) => ({ ...prev, [name]: cleanValue }));
 
-    // Re-validate field on the fly
     const error = validateField(name, cleanValue);
     setErrors((prev) => ({ ...prev, [name]: error || '' }));
   };
@@ -107,12 +115,12 @@ const AdmissionModal: React.FC = () => {
     const isValid = isFieldValid(name, value);
 
     if (isError) {
-      return 'border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 bg-rose-50/20 text-navy';
+      return 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy';
     }
     if (isValid) {
-      return 'border-emerald-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-emerald-50/15 text-navy';
+      return 'border-emerald-600 focus:border-emerald-600 bg-emerald-50/15 text-navy';
     }
-    return 'border-stone-200 focus:border-gold focus:ring-2 focus:ring-gold/15 bg-white text-navy';
+    return 'border-bordercream focus:border-teal bg-white text-navy';
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -137,7 +145,6 @@ const AdmissionModal: React.FC = () => {
       return;
     }
 
-    console.log('Admission Enquiry Submitted:', formData);
     setIsSubmitted(true);
     sessionStorage.setItem('tse_admission_modal_dismissed', 'true');
   };
@@ -145,87 +152,88 @@ const AdmissionModal: React.FC = () => {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-          {/* Neutral Frosted Glass Backdrop (Clean dark blur, NOT blue) */}
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="admission-modal-title"
+          data-lenis-prevent
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+        >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             onClick={handleClose}
-            className="fixed inset-0 bg-stone-950/60 backdrop-blur-md"
+            className="fixed inset-0 bg-navy-dark/65 backdrop-blur-sm"
           />
 
-          {/* Minimalist Luxury Modal Container */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 16 }}
+            initial={{ opacity: 0, scale: 0.98, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 16 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative bg-[#FCFAF7] w-full max-w-xl rounded-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] border border-stone-200/80 overflow-hidden z-10 my-auto"
+            exit={{ opacity: 0, scale: 0.98, y: 10 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="relative bg-offwhite w-full max-w-xl rounded-2xl shadow-[0_16px_48px_rgba(11,31,58,0.22)] border border-bordercream overflow-hidden z-10 my-auto"
           >
-            {/* Top Gold Accent Line */}
-            <div className="h-1 w-full bg-gradient-to-r from-gold/20 via-gold to-gold/20" />
+            <div className="h-1 w-full bg-gold" />
 
-            {/* Close Button */}
             <button
+              type="button"
               onClick={handleClose}
-              className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 hover:text-stone-800 flex items-center justify-center transition-colors focus:outline-none"
-              aria-label="Close modal"
+              className="absolute top-4 right-4 z-20 w-8 h-8 rounded-lg bg-cream hover:bg-bordercream/70 text-muted hover:text-navy flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              aria-label="Close admission enquiry dialog"
             >
-              <X size={16} />
+              <X size={16} strokeWidth={1.5} />
             </button>
 
             <div className="p-6 sm:p-8">
               {!isSubmitted ? (
                 <div>
-                  {/* Header */}
-                  <div className="text-center max-w-md mx-auto mb-6 space-y-2">
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/10 text-gold-dark text-[10px] font-semibold tracking-wider uppercase">
-                      <Sparkles size={11} className="text-gold" />
-                      <span>Admissions Open 2027–28</span>
-                    </div>
-                    <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-navy tracking-tight">
+                  <div className="max-w-md mb-6 space-y-2 pr-8">
+                    <span className="inline-block text-xs font-medium text-gold-dark">
+                      Admissions Open 2027–28 · Vasai West
+                    </span>
+                    <h3 id="admission-modal-title" className="font-serif-display text-2xl sm:text-3xl font-medium text-navy leading-tight">
                       Enquire for Admission
                     </h3>
-                    <p className="text-stone-500 text-xs leading-relaxed">
-                      Experience Cambridge International excellence at Vasai West. Our admissions desk will connect with you within 24 hours.
+                    <p className="text-muted text-[13px] leading-relaxed">
+                      Cambridge International education from Playgroup to Grade 12. Our admissions desk responds within one working day.
                     </p>
                   </div>
 
-                  {/* Form with Real-time & Submit Validation */}
-                  <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
-                    {/* Row 1: Parent Name & Phone */}
+                  <form onSubmit={handleSubmit} noValidate className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div className="space-y-1">
-                        <label className="block text-[11px] font-semibold text-stone-700">
-                          Parent's Name <span className="text-rose-500">*</span>
+                      <div className="space-y-1.5">
+                        <label htmlFor="modal-parentName" className="block text-xs font-medium text-navy">
+                          Parent's name <span className="text-rose-600">*</span>
                         </label>
                         <input
+                          id="modal-parentName"
                           type="text"
                           name="parentName"
                           value={formData.parentName}
                           onChange={handleInputChange}
                           onBlur={handleBlur}
-                          placeholder="Full Name"
-                          className={`w-full bg-white border px-3.5 py-2.5 text-xs text-navy rounded-lg focus:outline-none transition-all placeholder:text-stone-400 ${getFieldClass(
+                          placeholder="Full name"
+                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${getFieldClass(
                             'parentName',
                             formData.parentName
                           )}`}
                         />
                         {touched.parentName && errors.parentName && (
-                          <p className="text-[11px] text-rose-600 font-medium flex items-center gap-1 mt-1">
-                            <AlertCircle size={12} className="shrink-0" />
+                          <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                            <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
                             <span>{errors.parentName}</span>
                           </p>
                         )}
                       </div>
 
-                      <div className="space-y-1">
-                        <label className="block text-[11px] font-semibold text-stone-700">
-                          Mobile Number <span className="text-rose-500">*</span>
+                      <div className="space-y-1.5">
+                        <label htmlFor="modal-phone" className="block text-xs font-medium text-navy">
+                          Mobile number <span className="text-rose-600">*</span>
                         </label>
                         <input
+                          id="modal-phone"
                           type="tel"
                           name="phone"
                           maxLength={10}
@@ -235,86 +243,87 @@ const AdmissionModal: React.FC = () => {
                           onChange={handleInputChange}
                           onBlur={handleBlur}
                           placeholder="10-digit mobile number"
-                          className={`w-full bg-white border px-3.5 py-2.5 text-xs text-navy rounded-lg focus:outline-none transition-all placeholder:text-stone-400 ${getFieldClass(
+                          className={`w-full h-10 border px-3 text-[13px] rounded-lg tabular-nums focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${getFieldClass(
                             'phone',
                             formData.phone
                           )}`}
                         />
                         {touched.phone && errors.phone && (
-                          <p className="text-[11px] text-rose-600 font-medium flex items-center gap-1 mt-1">
-                            <AlertCircle size={12} className="shrink-0" />
+                          <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                            <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
                             <span>{errors.phone}</span>
                           </p>
                         )}
                       </div>
                     </div>
 
-                    {/* Row 2: Email Address */}
-                    <div className="space-y-1">
-                      <label className="block text-[11px] font-semibold text-stone-700">
-                        Email Address <span className="text-rose-500">*</span>
+                    <div className="space-y-1.5">
+                      <label htmlFor="modal-email" className="block text-xs font-medium text-navy">
+                        Email address <span className="text-rose-600">*</span>
                       </label>
                       <input
+                        id="modal-email"
                         type="email"
                         name="email"
                         value={formData.email}
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         placeholder="parent@example.com"
-                        className={`w-full bg-white border px-3.5 py-2.5 text-xs text-navy rounded-lg focus:outline-none transition-all placeholder:text-stone-400 ${getFieldClass(
+                        className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${getFieldClass(
                           'email',
                           formData.email
                         )}`}
                       />
                       {touched.email && errors.email && (
-                        <p className="text-[11px] text-rose-600 font-medium flex items-center gap-1 mt-1">
-                          <AlertCircle size={12} className="shrink-0" />
+                        <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                          <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
                           <span>{errors.email}</span>
                         </p>
                       )}
                     </div>
 
-                    {/* Row 3: Child's Name & Grade */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div className="space-y-1">
-                        <label className="block text-[11px] font-semibold text-stone-700">
-                          Child's Name <span className="text-rose-500">*</span>
+                      <div className="space-y-1.5">
+                        <label htmlFor="modal-childName" className="block text-xs font-medium text-navy">
+                          Child's name <span className="text-rose-600">*</span>
                         </label>
                         <input
+                          id="modal-childName"
                           type="text"
                           name="childName"
                           value={formData.childName}
                           onChange={handleInputChange}
                           onBlur={handleBlur}
-                          placeholder="Child's Full Name"
-                          className={`w-full bg-white border px-3.5 py-2.5 text-xs text-navy rounded-lg focus:outline-none transition-all placeholder:text-stone-400 ${getFieldClass(
+                          placeholder="Child's full name"
+                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${getFieldClass(
                             'childName',
                             formData.childName
                           )}`}
                         />
                         {touched.childName && errors.childName && (
-                          <p className="text-[11px] text-rose-600 font-medium flex items-center gap-1 mt-1">
-                            <AlertCircle size={12} className="shrink-0" />
+                          <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                            <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
                             <span>{errors.childName}</span>
                           </p>
                         )}
                       </div>
 
-                      <div className="space-y-1">
-                        <label className="block text-[11px] font-semibold text-stone-700">
-                          Applying For Grade <span className="text-rose-500">*</span>
+                      <div className="space-y-1.5">
+                        <label htmlFor="modal-grade" className="block text-xs font-medium text-navy">
+                          Applying for grade <span className="text-rose-600">*</span>
                         </label>
                         <select
+                          id="modal-grade"
                           name="grade"
                           value={formData.grade}
                           onChange={handleInputChange}
                           onBlur={handleBlur}
-                          className={`w-full bg-white border px-3.5 py-2.5 text-xs text-navy rounded-lg focus:outline-none transition-all cursor-pointer ${getFieldClass(
+                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 cursor-pointer ${getFieldClass(
                             'grade',
                             formData.grade
                           )}`}
                         >
-                          <option value="">Select Grade</option>
+                          <option value="">Select grade</option>
                           <option>Playgroup (Age 2+)</option>
                           <option>Nursery (Age 3+)</option>
                           <option>Junior KG (Age 4+)</option>
@@ -324,86 +333,87 @@ const AdmissionModal: React.FC = () => {
                           ))}
                         </select>
                         {touched.grade && errors.grade && (
-                          <p className="text-[11px] text-rose-600 font-medium flex items-center gap-1 mt-1">
-                            <AlertCircle size={12} className="shrink-0" />
+                          <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                            <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
                             <span>{errors.grade}</span>
                           </p>
                         )}
                       </div>
                     </div>
 
-                    {/* Row 4: Optional Remarks */}
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       <div className="flex justify-between items-center">
-                        <label className="block text-[11px] font-semibold text-stone-700">
-                          Questions or Remarks <span className="text-stone-400 font-normal">(Optional)</span>
+                        <label htmlFor="modal-message" className="block text-xs font-medium text-navy">
+                          Questions or remarks <span className="text-muted font-normal">(optional)</span>
                         </label>
-                        <span className="text-[10px] text-stone-400">
+                        <span className="text-xs text-muted tabular-nums">
                           {formData.message.length}/500
                         </span>
                       </div>
                       <input
+                        id="modal-message"
                         type="text"
                         name="message"
                         maxLength={500}
                         value={formData.message}
                         onChange={handleInputChange}
                         onBlur={handleBlur}
-                        placeholder="Any queries regarding curriculum, transport, or campus visits..."
-                        className={`w-full bg-white border px-3.5 py-2.5 text-xs text-navy rounded-lg focus:outline-none transition-all placeholder:text-stone-400 ${
+                        placeholder="Curriculum, transport, or campus visit questions"
+                        className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 placeholder:text-muted/60 ${
                           touched.message && errors.message
-                            ? 'border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 bg-rose-50/20'
+                            ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy'
                             : formData.message.trim().length > 0
-                            ? 'border-emerald-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-emerald-50/15'
-                            : 'border-stone-200 focus:border-gold focus:ring-2 focus:ring-gold/15'
+                            ? 'border-emerald-600 focus:border-emerald-600 bg-emerald-50/15 text-navy'
+                            : 'border-bordercream focus:border-teal bg-white text-navy'
                         }`}
                       />
                       {touched.message && errors.message && (
-                        <p className="text-[11px] text-rose-600 font-medium flex items-center gap-1 mt-1">
-                          <AlertCircle size={12} className="shrink-0" />
+                        <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                          <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
                           <span>{errors.message}</span>
                         </p>
                       )}
                     </div>
 
-                    {/* Submit Button */}
                     <button
                       type="submit"
-                      className="w-full bg-navy hover:bg-navy-dark text-white font-semibold text-xs tracking-wider uppercase py-3.5 rounded-lg shadow-sm hover:shadow transition-all duration-200 flex items-center justify-center gap-2 mt-4 group"
+                      className="w-full h-11 bg-navy hover:bg-navy-light text-white font-medium text-sm rounded-lg transition-colors duration-150 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                     >
-                      <span>Submit Admission Enquiry</span>
-                      <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                      <span>Submit admission enquiry</span>
+                      <ArrowRight size={16} strokeWidth={1.5} />
                     </button>
 
-                    {/* Trust Footnote */}
-                    <div className="pt-2 flex items-center justify-center gap-3 text-[11px] text-stone-500">
-                      <span className="flex items-center gap-1">
-                        <ShieldCheck size={12} className="text-teal" /> Confidential
+                    <div className="pt-1 flex items-center justify-center gap-3 text-xs text-muted">
+                      <span className="inline-flex items-center gap-1.5">
+                        <ShieldCheck size={14} strokeWidth={1.5} className="text-teal" />
+                        <span>Confidential</span>
                       </span>
-                      <span>•</span>
-                      <span>No Obligation</span>
-                      <span>•</span>
-                      <span>Priority 2027–28</span>
+                      <span aria-hidden="true">·</span>
+                      <span>No obligation</span>
+                      <span aria-hidden="true">·</span>
+                      <span>2027–28 Admissions</span>
                     </div>
                   </form>
                 </div>
               ) : (
-                /* Success State */
                 <div className="text-center py-8 space-y-4 max-w-sm mx-auto">
-                  <div className="w-12 h-12 bg-teal/10 text-teal rounded-full flex items-center justify-center mx-auto">
-                    <Check size={24} />
+                  <div className="w-12 h-12 bg-teal-light/50 text-teal-dark rounded-full flex items-center justify-center mx-auto">
+                    <Check size={20} strokeWidth={1.5} />
                   </div>
-                  <h3 className="font-serif-display text-2xl font-bold text-navy">
+                  <h3 className="font-serif-display text-2xl font-medium text-navy">
                     Enquiry Received
                   </h3>
-                  <p className="text-stone-500 text-xs leading-relaxed">
-                    Thank you for your interest in The School of Excellence. Our admissions team will review your enquiry for <strong className="text-navy">{formData.childName}</strong> and contact you at <strong className="text-navy">{formData.phone}</strong> within 24 hours.
+                  <p className="text-muted text-[13px] leading-relaxed">
+                    Thank you for your interest in The School of Excellence. Our admissions team will review your enquiry for{' '}
+                    <span className="font-medium text-navy">{formData.childName}</span> and contact you at{' '}
+                    <span className="font-medium text-navy tabular-nums">{formData.phone}</span> within 24 hours.
                   </p>
                   <button
+                    type="button"
                     onClick={handleClose}
-                    className="inline-block bg-cream border border-stone-200 text-navy font-semibold text-xs px-6 py-2.5 rounded-lg hover:bg-stone-100 transition-colors mt-2"
+                    className="inline-flex items-center justify-center h-10 bg-cream border border-bordercream text-navy font-medium text-[13px] px-6 rounded-lg hover:bg-bordercream/40 transition-colors duration-150"
                   >
-                    Close Window
+                    Close window
                   </button>
                 </div>
               )}

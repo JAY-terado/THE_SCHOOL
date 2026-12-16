@@ -1,10 +1,33 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Phone, Mail, MapPin, Clock, Check, AlertCircle } from 'lucide-react';
-import { validateName, validatePhone, validateEmail, validateRequired, validateMessage } from '../utils/validation';
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  Check,
+  AlertCircle,
+  ArrowRight,
+  FileText,
+  BookOpen,
+  Building2,
+  Users,
+  MessageCircle,
+} from 'lucide-react';
+import {
+  validateName,
+  validatePhone,
+  validateEmail,
+  validateRequired,
+  validateMessage,
+} from '../utils/validation';
+import PageHeader from '../components/PageHeader';
+import { useGsapReveal } from '../hooks/useGsapReveal';
 
 const Contact: React.FC = () => {
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  useGsapReveal(pageRef);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -64,12 +87,12 @@ const Contact: React.FC = () => {
     const isValid = isFieldValid(name, value);
 
     if (isErr) {
-      return 'border-rose-400 focus:border-rose-500 bg-rose-50/20';
+      return 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy';
     }
     if (isValid) {
-      return 'border-emerald-500 focus:border-emerald-500 bg-emerald-50/15';
+      return 'border-emerald-600 focus:border-emerald-600 bg-emerald-50/15 text-navy';
     }
-    return 'border-bordercream focus:border-teal';
+    return 'border-bordercream focus:border-teal bg-white text-navy';
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -92,7 +115,6 @@ const Contact: React.FC = () => {
       return;
     }
 
-    console.log('Contact Message Submitted:', formData);
     setIsSubmitted(true);
     setFormData({
       name: '',
@@ -102,130 +124,104 @@ const Contact: React.FC = () => {
       subject: '',
       message: '',
     });
+    setTouched({});
+    setErrors({});
   };
 
   const quickLinks = [
-    { icon: '📋', name: 'Apply Now', path: '/admissions' },
-    { icon: '📚', name: 'View Academics', path: '/academics' },
-    { icon: '📄', name: 'Download Brochure', path: '#' },
-    { icon: '🏫', name: 'See Facilities', path: '/facilities' },
+    { icon: FileText, name: 'Admissions Guide', path: '/admissions' },
+    { icon: BookOpen, name: 'Academic Roadmap', path: '/academics' },
+    { icon: Building2, name: 'Campus Facilities', path: '/infrastructure' },
+    { icon: Users, name: 'Parent Partnership', path: '/parents' },
   ];
 
-  const fadeInUp = {
-    initial: { opacity: 0, y: 30 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-100px' },
-    transition: { duration: 0.6, ease: 'easeOut' as const },
-  };
-
   return (
-    <div>
-      {/* ── BREADCRUMB ── */}
-      <div className="bg-cream border-b border-bordercream/60 py-3 px-4 md:px-8 text-xs text-muted">
-        <div className="max-w-5xl mx-auto flex items-center gap-1.5">
-          <Link to="/" className="text-teal hover:underline font-medium">Home</Link>
-          <span className="text-muted/60">/</span>
-          <span>Contact Us</span>
-        </div>
-      </div>
-
-      {/* ── PAGE HEADER ── */}
-      <section className="relative bg-navy text-white py-20 px-4 md:px-8 text-center overflow-hidden border-b border-gold/10">
-        <div className="absolute inset-0 bg-glow-radial opacity-30 pointer-events-none" />
-        <div className="max-w-4xl mx-auto relative z-10 space-y-4">
-          <span className="text-xs font-semibold text-gold uppercase tracking-widest block">
-            Get in Touch
-          </span>
-          <h1 className="font-serif-display text-4xl md:text-6xl font-bold leading-tight">
-            We'd love to<br />
-            <span className="italic text-gold-light font-normal">hear from you</span>
-          </h1>
-          <p className="text-white/60 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-            Whether you have a question about admissions, want to schedule a campus tour, or simply want to learn more — our team is here and happy to help.
-          </p>
-        </div>
-      </section>
+    <div ref={pageRef}>
+      <PageHeader
+        eyebrow="Get in Touch"
+        title="We'd love to"
+        titleAccent="hear from you"
+        description="Whether you have a question about admissions, want to schedule a campus tour, or wish to meet our educators—our team is ready to assist."
+      />
 
       {/* ── CONTACT MAIN ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-start">
-          
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
           {/* Info Column */}
-          <motion.div {...fadeInUp} className="md:col-span-5 space-y-6">
-            <div>
-              <span className="text-xs font-semibold text-gold uppercase tracking-widest block mb-2">Contact Details</span>
-              <h2 className="font-serif-display text-2xl md:text-3.5xl font-bold text-navy leading-tight">
-                Reach us<br />
-                <span className="italic text-teal font-normal">any way you like</span>
+          <div data-gsap="reveal" className="md:col-span-5 space-y-6">
+            <div className="space-y-3">
+              <span className="text-[13px] font-medium text-gold-dark block">Contact Details</span>
+              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                Reach us <span className="text-teal-dark font-normal">any way you like</span>
               </h2>
-              <p className="text-muted text-xs md:text-sm mt-3 leading-relaxed">
-                Our admissions and administrative team is available Monday to Saturday during school hours. We aim to respond to all enquiries within one working day.
+              <p className="text-muted text-sm leading-relaxed">
+                Our admissions and administrative team is available Monday to Saturday during school hours and responds within one working day.
               </p>
             </div>
 
-            <div className="space-y-4">
-              <div className="bg-cream p-5 border-l-3 border-gold rounded-[2px]">
-                <h4 className="text-[10px] uppercase tracking-wider text-gold font-bold mb-1 flex items-center gap-1.5"><MapPin size={12} /> Campus Address</h4>
-                <p className="text-navy font-semibold text-xs leading-relaxed">
-                  12 Excellence Way, Sector 4, City Centre<br />
-                  New Delhi, Delhi – 110001
+            <div className="space-y-3.5">
+              <div className="bg-cream p-5 border border-bordercream border-l-4 border-l-gold rounded-xl">
+                <h3 className="text-xs text-gold-dark font-medium mb-1.5 flex items-center gap-1.5">
+                  <MapPin size={14} strokeWidth={1.5} />
+                  <span>Campus Address</span>
+                </h3>
+                <p className="text-navy font-medium text-[13px] leading-relaxed">
+                  The School of Excellence<br />
+                  Vasai West, Palghar, Maharashtra
                 </p>
               </div>
-              <div className="bg-cream p-5 border-l-3 border-gold rounded-[2px]">
-                <h4 className="text-[10px] uppercase tracking-wider text-gold font-bold mb-1 flex items-center gap-1.5"><Phone size={12} /> Admissions Office</h4>
-                <p className="text-navy font-semibold text-xs leading-relaxed">
-                  +1 (555) 987-6543<br />
+              <div className="bg-cream p-5 border border-bordercream border-l-4 border-l-teal rounded-xl">
+                <h3 className="text-xs text-teal-dark font-medium mb-1.5 flex items-center gap-1.5">
+                  <Phone size={14} strokeWidth={1.5} />
+                  <span>Admissions Office</span>
+                </h3>
+                <p className="text-navy font-medium text-[13px] leading-relaxed tabular-nums">
+                  +91 98765 43210<br />
                   admissions@schoolofexcellence.edu
                 </p>
               </div>
-              <div className="bg-cream p-5 border-l-3 border-gold rounded-[2px]">
-                <h4 className="text-[10px] uppercase tracking-wider text-gold font-bold mb-1 flex items-center gap-1.5"><Mail size={12} /> General Enquiries</h4>
-                <p className="text-navy font-semibold text-xs leading-relaxed">
-                  +1 (555) 123-4567<br />
-                  info@schoolofexcellence.edu
+              <div className="bg-cream p-5 border border-bordercream border-l-4 border-l-navy rounded-xl">
+                <h3 className="text-xs text-navy font-medium mb-1.5 flex items-center gap-1.5">
+                  <Mail size={14} strokeWidth={1.5} />
+                  <span>General Enquiries</span>
+                </h3>
+                <p className="text-navy font-medium text-[13px] leading-relaxed">
+                  info@schoolofexcellence.edu<br />
+                  careers@schoolofexcellence.edu
                 </p>
               </div>
-              <div className="bg-cream p-5 border-l-3 border-gold rounded-[2px]">
-                <h4 className="text-[10px] uppercase tracking-wider text-gold font-bold mb-1 flex items-center gap-1.5"><Clock size={12} /> Office Hours</h4>
-                <p className="text-navy font-semibold text-xs leading-relaxed">
+              <div className="bg-cream p-5 border border-bordercream border-l-4 border-l-gold-dark rounded-xl">
+                <h3 className="text-xs text-gold-dark font-medium mb-1.5 flex items-center gap-1.5">
+                  <Clock size={14} strokeWidth={1.5} />
+                  <span>Office Hours</span>
+                </h3>
+                <p className="text-navy font-medium text-[13px] leading-relaxed tabular-nums">
                   Monday – Friday: 8:00 AM – 5:00 PM<br />
                   Saturday: 9:00 AM – 1:00 PM
                 </p>
               </div>
             </div>
 
-            <div className="bg-navy text-white p-6 rounded-[2px] border-l-4 border-gold shadow-sm space-y-3">
-              <h4 className="text-[10px] uppercase tracking-widest text-gold font-bold">WhatsApp Us</h4>
-              <p className="text-[12px] text-white/70 leading-relaxed">
-                For quick queries, campus visit bookings, and admissions enquiries.
+            <div className="bg-navy text-white p-6 rounded-xl border-l-4 border-gold space-y-3">
+              <h3 className="text-xs text-gold-light font-medium">WhatsApp Admissions Desk</h3>
+              <p className="text-[13px] text-white/75 leading-relaxed">
+                For quick queries, campus visit bookings, and admissions guidance.
               </p>
               <a
                 href="https://wa.me/919876543210"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block bg-[#25D366] text-white text-xs font-bold px-4 py-2.5 rounded-[2px] hover:bg-[#20ba59] transition-colors"
+                className="inline-flex items-center gap-2 h-10 bg-gold text-navy text-[13px] font-medium px-4 rounded-lg hover:bg-gold-light transition-colors duration-150"
               >
-                Chat on WhatsApp →
+                <MessageCircle size={15} strokeWidth={1.5} />
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
-
-            {/* Social handles */}
-            <div className="flex gap-2">
-              <a href="#" className="bg-cream border border-bordercream px-4 py-2 text-xs font-semibold text-navy rounded-[2px] hover:bg-navy hover:text-white transition-colors duration-200">
-                FB
-              </a>
-              <a href="#" className="bg-cream border border-bordercream px-4 py-2 text-xs font-semibold text-navy rounded-[2px] hover:bg-navy hover:text-white transition-colors duration-200">
-                IG
-              </a>
-              <a href="#" className="bg-cream border border-bordercream px-4 py-2 text-xs font-semibold text-navy rounded-[2px] hover:bg-navy hover:text-white transition-colors duration-200">
-                YT
-              </a>
-            </div>
-          </motion.div>
+          </div>
 
           {/* Form Column */}
-          <motion.div {...fadeInUp} className="md:col-span-7 space-y-6">
-            <div className="bg-cream p-8 md:p-10 border border-bordercream rounded-[2px] shadow-sm">
+          <div data-gsap="reveal" className="md:col-span-7 space-y-6">
+            <div className="bg-cream p-6 sm:p-8 md:p-10 border border-bordercream rounded-2xl">
               <AnimatePresence mode="wait">
                 {!isSubmitted ? (
                   <motion.form
@@ -238,36 +234,46 @@ const Contact: React.FC = () => {
                     className="space-y-4"
                   >
                     <div>
-                      <h3 className="font-serif-display text-xl font-bold text-navy mb-1">Send Us a Message</h3>
-                      <p className="text-[12px] text-muted mb-4">Fill in the form and we'll get back to you within one working day.</p>
+                      <h3 className="font-serif-display text-2xl font-medium text-navy mb-1">
+                        Send Us a Message
+                      </h3>
+                      <p className="text-[13px] text-muted mb-4">
+                        Fill in the form and we will reply within one working day.
+                      </p>
                     </div>
 
-                    <div className="space-y-1">
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-navy">Full Name *</label>
+                    <div className="space-y-1.5">
+                      <label htmlFor="con-name" className="block text-xs font-medium text-navy">
+                        Full name <span className="text-rose-600">*</span>
+                      </label>
                       <input
+                        id="con-name"
                         type="text"
                         name="name"
                         value={formData.name}
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         placeholder="Your full name"
-                        className={`w-full bg-white border px-3 py-2 text-xs rounded-[2px] focus:outline-none transition-colors ${getFieldClass(
+                        className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                           'name',
                           formData.name
                         )}`}
                       />
                       {touched.name && errors.name && (
-                        <p className="text-[11px] text-rose-600 font-medium flex items-center gap-1 mt-1">
-                          <AlertCircle size={12} className="shrink-0" />
+                        <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                          <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
                           <span>{errors.name}</span>
                         </p>
                       )}
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1">
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-navy">Phone Number *</label>
+                      <div className="space-y-1.5">
+                        <label htmlFor="con-phone" className="block text-xs font-medium text-navy">
+                          Phone number <span className="text-rose-600">*</span>
+                        </label>
                         <input
+                          id="con-phone"
                           type="tel"
                           name="phone"
                           maxLength={10}
@@ -277,35 +283,38 @@ const Contact: React.FC = () => {
                           onChange={handleInputChange}
                           onBlur={handleBlur}
                           placeholder="10-digit mobile number"
-                          className={`w-full bg-white border px-3 py-2 text-xs rounded-[2px] focus:outline-none transition-colors ${getFieldClass(
+                          className={`w-full h-10 border px-3 text-[13px] rounded-lg tabular-nums focus:outline-none transition-colors duration-150 ${getFieldClass(
                             'phone',
                             formData.phone
                           )}`}
                         />
                         {touched.phone && errors.phone && (
-                          <p className="text-[11px] text-rose-600 font-medium flex items-center gap-1 mt-1">
-                            <AlertCircle size={12} className="shrink-0" />
+                          <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                            <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
                             <span>{errors.phone}</span>
                           </p>
                         )}
                       </div>
-                      <div className="space-y-1">
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-navy">Email Address *</label>
+                      <div className="space-y-1.5">
+                        <label htmlFor="con-email" className="block text-xs font-medium text-navy">
+                          Email address <span className="text-rose-600">*</span>
+                        </label>
                         <input
+                          id="con-email"
                           type="email"
                           name="email"
                           value={formData.email}
                           onChange={handleInputChange}
                           onBlur={handleBlur}
                           placeholder="email@example.com"
-                          className={`w-full bg-white border px-3 py-2 text-xs rounded-[2px] focus:outline-none transition-colors ${getFieldClass(
+                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                             'email',
                             formData.email
                           )}`}
                         />
                         {touched.email && errors.email && (
-                          <p className="text-[11px] text-rose-600 font-medium flex items-center gap-1 mt-1">
-                            <AlertCircle size={12} className="shrink-0" />
+                          <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                            <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
                             <span>{errors.email}</span>
                           </p>
                         )}
@@ -313,19 +322,22 @@ const Contact: React.FC = () => {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1">
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-navy">I am a *</label>
+                      <div className="space-y-1.5">
+                        <label htmlFor="con-role" className="block text-xs font-medium text-navy">
+                          I am a <span className="text-rose-600">*</span>
+                        </label>
                         <select
+                          id="con-role"
                           name="role"
                           value={formData.role}
                           onChange={handleInputChange}
                           onBlur={handleBlur}
-                          className={`w-full bg-white border px-3 py-2 text-xs rounded-[2px] focus:outline-none transition-colors ${getFieldClass(
+                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                             'role',
                             formData.role
                           )}`}
                         >
-                          <option value="">Select</option>
+                          <option value="">Select role</option>
                           <option>Prospective Parent</option>
                           <option>Current Parent</option>
                           <option>Student</option>
@@ -333,20 +345,23 @@ const Contact: React.FC = () => {
                           <option>Other</option>
                         </select>
                         {touched.role && errors.role && (
-                          <p className="text-[11px] text-rose-600 font-medium flex items-center gap-1 mt-1">
-                            <AlertCircle size={12} className="shrink-0" />
+                          <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                            <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
                             <span>{errors.role}</span>
                           </p>
                         )}
                       </div>
-                      <div className="space-y-1">
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-navy">Subject *</label>
+                      <div className="space-y-1.5">
+                        <label htmlFor="con-subject" className="block text-xs font-medium text-navy">
+                          Subject <span className="text-rose-600">*</span>
+                        </label>
                         <select
+                          id="con-subject"
                           name="subject"
                           value={formData.subject}
                           onChange={handleInputChange}
                           onBlur={handleBlur}
-                          className={`w-full bg-white border px-3 py-2 text-xs rounded-[2px] focus:outline-none transition-colors ${getFieldClass(
+                          className={`w-full h-10 border px-3 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 ${getFieldClass(
                             'subject',
                             formData.subject
                           )}`}
@@ -360,37 +375,40 @@ const Contact: React.FC = () => {
                           <option>General Enquiry</option>
                         </select>
                         {touched.subject && errors.subject && (
-                          <p className="text-[11px] text-rose-600 font-medium flex items-center gap-1 mt-1">
-                            <AlertCircle size={12} className="shrink-0" />
+                          <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                            <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
                             <span>{errors.subject}</span>
                           </p>
                         )}
                       </div>
                     </div>
 
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       <div className="flex justify-between items-center">
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-navy">Message *</label>
-                        <span className="text-[10px] text-muted">{formData.message.length}/1000</span>
+                        <label htmlFor="con-message" className="block text-xs font-medium text-navy">
+                          Message <span className="text-rose-600">*</span>
+                        </label>
+                        <span className="text-xs text-muted tabular-nums">{formData.message.length}/1000</span>
                       </div>
                       <textarea
+                        id="con-message"
                         name="message"
                         value={formData.message}
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         maxLength={1000}
-                        placeholder="Tell us how we can help you..."
-                        className={`w-full bg-white border px-3 py-2 text-xs rounded-[2px] focus:outline-none transition-colors min-h-[120px] resize-y ${
+                        placeholder="Tell us how we can help you"
+                        className={`w-full border px-3 py-2.5 text-[13px] rounded-lg focus:outline-none transition-colors duration-150 min-h-[120px] resize-y ${
                           touched.message && errors.message
-                            ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20'
+                            ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy'
                             : formData.message.trim().length > 0
-                            ? 'border-emerald-500 focus:border-emerald-500 bg-emerald-50/15'
-                            : 'border-bordercream focus:border-teal'
+                            ? 'border-emerald-600 focus:border-emerald-600 bg-emerald-50/15 text-navy'
+                            : 'border-bordercream focus:border-teal bg-white text-navy'
                         }`}
                       />
                       {touched.message && errors.message && (
-                        <p className="text-[11px] text-rose-600 font-medium flex items-center gap-1 mt-1">
-                          <AlertCircle size={12} className="shrink-0" />
+                        <p className="text-xs text-rose-600 flex items-center gap-1.5">
+                          <AlertCircle size={13} strokeWidth={1.5} className="shrink-0" />
                           <span>{errors.message}</span>
                         </p>
                       )}
@@ -398,98 +416,126 @@ const Contact: React.FC = () => {
 
                     <button
                       type="submit"
-                      className="w-full bg-navy text-white font-semibold text-xs uppercase tracking-wider py-3.5 rounded-[2px] hover:bg-navy-dark transition-all duration-200 mt-2"
+                      className="w-full h-11 bg-navy text-white font-medium text-sm rounded-lg hover:bg-navy-light transition-colors duration-150 mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                     >
-                      Send Message
+                      Send message
                     </button>
-                    <p className="text-[10px] text-muted text-center mt-2.5">
-                      We respect your privacy. Your information will never be shared with third parties.
+                    <p className="text-xs text-muted text-center pt-1">
+                      We respect your privacy. Your information is never shared with third parties.
                     </p>
                   </motion.form>
                 ) : (
                   <motion.div
                     key="success"
-                    initial={{ opacity: 0, scale: 0.95 }}
+                    initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.4 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                     className="text-center py-12 space-y-4"
                   >
-                    <div className="w-16 h-16 bg-teal-light/20 text-teal rounded-full flex items-center justify-center mx-auto mb-2 shadow-sm">
-                      <Check size={32} />
+                    <div className="w-12 h-12 bg-teal-light/50 text-teal-dark rounded-full flex items-center justify-center mx-auto">
+                      <Check size={22} strokeWidth={1.5} />
                     </div>
-                    <h3 className="font-serif-display text-2xl font-bold text-navy">Message Sent Successfully</h3>
+                    <h3 className="font-serif-display text-2xl font-medium text-navy">
+                      Message Sent
+                    </h3>
                     <p className="text-muted text-sm max-w-sm mx-auto leading-relaxed">
-                      Thank you for contacting us. We have received your query and a representative from our team will email or call you within one working day.
+                      Thank you for contacting us. A representative from our team will email or call you within one working day.
                     </p>
                     <button
+                      type="button"
                       onClick={() => setIsSubmitted(false)}
-                      className="border border-navy text-navy font-semibold text-xs px-6 py-2.5 rounded-[2px] hover:bg-navy hover:text-white transition-all duration-200 mt-4"
+                      className="inline-flex items-center justify-center h-10 border border-bordercream bg-white text-navy font-medium text-[13px] px-5 rounded-lg hover:border-navy/40 transition-colors duration-150"
                     >
-                      Send Another Message
+                      Send another message
                     </button>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
 
-            <div className="bg-navy text-white p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm rounded-[2px]">
+            <div className="bg-navy text-white p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 rounded-2xl">
               <div>
-                <h3 className="font-serif-display text-lg font-bold text-gold-light mb-1">Schedule a Campus Tour</h3>
-                <p className="text-white/60 text-xs leading-relaxed max-w-sm">
-                  The best way to experience TSE is in person. Book a guided visit and see our campus come alive.
+                <h3 className="font-serif-display text-xl font-medium text-gold-light mb-1">
+                  Begin Your Child's Application
+                </h3>
+                <p className="text-white/75 text-[13px] leading-relaxed max-w-sm">
+                  Review our 5-step admissions pathway, required documents, and 2027–28 enquiry form.
                 </p>
               </div>
               <Link
                 to="/admissions"
-                className="bg-gold text-navy font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-[2px] hover:bg-gold-light transition-colors shrink-0"
+                className="inline-flex items-center gap-2 h-10 bg-gold text-navy font-medium text-[13px] px-5 rounded-lg hover:bg-gold-light transition-colors duration-150 shrink-0 self-start sm:self-center"
               >
-                Book a Tour →
+                <span>Admission Guidelines</span>
+                <ArrowRight size={14} strokeWidth={1.5} />
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* ── MAP BLOCK ── */}
-      <section className="bg-cream border-t border-b border-bordercream/40 py-0 overflow-hidden">
-        <div className="w-full h-[380px] bg-cream-light flex flex-col items-center justify-center gap-4 text-center px-4">
-          <span className="text-4xl animate-bounce">📍</span>
-          <h3 className="font-serif-display text-xl font-bold text-navy">The School of Excellence</h3>
-          <p className="text-muted text-xs max-w-sm leading-relaxed">
-            12 Excellence Way, Sector 4, City Centre, New Delhi, Delhi – 110001
-          </p>
+      {/* ── CAMPUS LOCATION CARD ── */}
+      <section className="bg-cream border-t border-b border-bordercream py-14 px-4 md:px-8">
+        <div data-gsap="reveal" className="max-w-6xl mx-auto bg-white border border-bordercream rounded-2xl p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-20 rounded-xl bg-navy border border-gold/30 px-2.5 py-2 flex items-center justify-center shrink-0">
+              <img
+                src="/brand/tse-signature.webp"
+                alt="TSE institutional signature crest"
+                width={542}
+                height={758}
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="space-y-1">
+              <span className="text-xs font-medium text-gold-dark block">Visit Us</span>
+              <h3 className="font-serif-display text-2xl font-medium text-navy">
+                The School of Excellence · Vasai West
+              </h3>
+              <p className="text-muted text-sm">
+                Vasai West, Palghar, Maharashtra · Guided campus tours available Mon–Sat, 9:00 AM – 3:00 PM
+              </p>
+            </div>
+          </div>
           <a
-            href="https://maps.google.com"
+            href="https://maps.google.com/?q=Vasai+West,+Maharashtra"
             target="_blank"
             rel="noreferrer"
-            className="border-2 border-navy text-navy font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-[2px] hover:bg-navy hover:text-white transition-all duration-200 mt-2"
+            className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-navy text-white font-medium text-sm hover:bg-navy-light transition-colors duration-150 shrink-0 self-start md:self-center"
           >
-            Open in Google Maps →
+            <span>Open in Google Maps</span>
+            <ArrowRight size={16} strokeWidth={1.5} />
           </a>
         </div>
       </section>
 
       {/* ── QUICK LINKS GRID ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center max-w-xl mx-auto mb-16 space-y-3">
-            <span className="text-xs font-semibold text-gold uppercase tracking-widest block">Looking for something specific?</span>
-            <h2 className="font-serif-display text-3xl font-bold text-navy leading-tight">
-              Quick links for common needs
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-xl mb-10 space-y-2">
+            <span className="text-[13px] font-medium text-gold-dark block">Looking for something specific?</span>
+            <h2 className="font-serif-display text-3xl font-medium text-navy leading-[1.15]">
+              Explore key pages
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {quickLinks.map((link, idx) => (
-              <Link
-                key={idx}
-                to={link.path}
-                className="flex flex-col items-center gap-3 p-8 bg-cream/50 border border-bordercream rounded-[2px] text-center text-navy hover:bg-navy hover:text-white hover:border-navy transition-all duration-300 group shadow-sm hover:shadow-md"
-              >
-                <span className="text-3.5xl group-hover:scale-110 transition-transform duration-200">{link.icon}</span>
-                <strong className="text-xs uppercase tracking-wider font-bold">{link.name}</strong>
-              </Link>
-            ))}
+          <div data-gsap="stagger" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {quickLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  data-gsap="item"
+                  className="flex items-center gap-3 p-5 bg-white border border-bordercream rounded-xl text-navy hover:border-gold hover:bg-cream-light transition-colors duration-150 group"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-cream border border-bordercream flex items-center justify-center text-teal-dark shrink-0">
+                    <Icon size={18} strokeWidth={1.5} />
+                  </div>
+                  <strong className="text-[13px] font-medium text-navy">{item.name}</strong>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

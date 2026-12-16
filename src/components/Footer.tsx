@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Clock, ArrowRight, Check, AlertCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, ArrowRight, Check, AlertCircle, MessageCircle } from 'lucide-react';
 import { validateEmail } from '../utils/validation';
 
 const Footer: React.FC = () => {
@@ -23,178 +23,162 @@ const Footer: React.FC = () => {
 
   const currentYear = new Date().getFullYear();
 
-  return (
-    <footer className="bg-navy text-white pt-16 pb-8 border-t border-gold/20 relative overflow-hidden">
-      {/* Subtle background glow */}
-      <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-gold/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -top-24 -right-24 w-96 h-96 bg-teal/5 rounded-full blur-3xl pointer-events-none" />
+  const quickLinks = [
+    { label: 'About Our Vision', to: '/about' },
+    { label: 'Academics & Curriculum', to: '/academics' },
+    { label: 'Admissions Guidelines', to: '/admissions' },
+    { label: 'Campus Infrastructure', to: '/infrastructure' },
+    { label: 'Student Activities', to: '/campus-life' },
+    { label: 'News & Events', to: '/news' },
+    { label: 'Careers at TSE', to: '/careers' },
+    { label: 'Parents Portal Info', to: '/parents' },
+  ];
 
+  return (
+    <footer className="bg-navy text-white pt-16 pb-20 md:pb-8 border-t border-white/10">
       <div className="max-w-6xl mx-auto px-4 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 mb-12">
-          {/* Brand Column */}
           <div className="md:col-span-5">
-            <Link to="/" className="inline-block mb-6 group" aria-label="The School of Excellence Home">
+            <Link
+              to="/"
+              className="inline-block mb-5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              aria-label="The School of Excellence Home"
+            >
               <img
-                src="/Artboard%204100.png"
+                src="/brand/tse-stacked.webp"
                 alt="The School of Excellence"
-                className="h-20 sm:h-24 md:h-28 lg:h-32 w-auto object-contain transition-all duration-300 group-hover:scale-105 drop-shadow-[0_4px_12px_rgba(201,168,76,0.2)]"
+                width={144}
+                height={181}
+                className="h-24 sm:h-28 w-auto object-contain"
               />
             </Link>
-            <p className="text-white/60 text-sm mb-6 max-w-sm leading-relaxed">
-              Nurturing character, academic brilliance, and creative minds from Playgroup to Grade 12. Providing a holistic platform where every child's potential becomes excellence.
+            <p className="text-white/70 text-sm mb-4 max-w-sm leading-relaxed">
+              Nurturing character, academic brilliance, and creative minds from Playgroup to Grade 12 at our Cambridge International campus in Vasai West.
             </p>
-            <p className="font-serif italic text-gold-light text-sm">
-              "Where Potential Becomes Excellence"
+            <p className="font-serif-display text-gold-light text-base">
+              Where Potential Becomes Excellence
             </p>
           </div>
 
-          {/* Quick Links Column */}
           <div className="md:col-span-3">
-            <h4 className="font-serif text-gold-light text-base font-medium mb-4 tracking-wide">
+            <h4 className="font-serif-display text-gold-light text-lg font-medium mb-4">
               Quick Links
             </h4>
-            <ul className="space-y-2.5 text-[13px]">
-              <li>
-                <Link to="/about" className="text-white/60 hover:text-white transition-colors">
-                  About Our Vision
-                </Link>
-              </li>
-              <li>
-                <Link to="/academics" className="text-white/60 hover:text-white transition-colors">
-                  Academics &amp; Curriculum
-                </Link>
-              </li>
-              <li>
-                <Link to="/admissions" className="text-white/60 hover:text-white transition-colors">
-                  Admissions Guidelines
-                </Link>
-              </li>
-              <li>
-                <Link to="/infrastructure" className="text-white/60 hover:text-white transition-colors">
-                  Campus Infrastructure
-                </Link>
-              </li>
-              <li>
-                <Link to="/campus-life" className="text-white/60 hover:text-white transition-colors">
-                  Student Activities
-                </Link>
-              </li>
-              <li>
-                <Link to="/news" className="text-white/60 hover:text-white transition-colors">
-                  News &amp; Events
-                </Link>
-              </li>
-              <li>
-                <Link to="/careers" className="text-white/60 hover:text-white transition-colors">
-                  Careers at TSE
-                </Link>
-              </li>
-              <li>
-                <Link to="/parents" className="text-white/60 hover:text-white transition-colors">
-                  Parents Portal Info
-                </Link>
-              </li>
+            <ul className="space-y-2 text-sm">
+              {quickLinks.map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    className="text-white/70 hover:text-white transition-colors duration-150 inline-block py-0.5"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact & Address Column */}
           <div className="md:col-span-4">
-            <h4 className="font-serif text-gold-light text-base font-medium mb-4 tracking-wide">
+            <h4 className="font-serif-display text-gold-light text-lg font-medium mb-4">
               Newsletter
             </h4>
-            <p className="text-white/60 text-xs mb-4">
-              Receive school event updates, admission reminders, and educational resources directly in your inbox.
+            <p className="text-white/70 text-[13px] mb-4 leading-relaxed">
+              Receive school event updates, admission reminders, and academic notices in your inbox.
             </p>
-            <form onSubmit={handleSubscribe} noValidate className="relative mb-6">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (error) setError('');
-                }}
-                placeholder="Your email address"
-                className={`w-full bg-navy-light border rounded-[2px] px-4 py-2.5 text-xs text-white placeholder-white/40 focus:outline-none pr-12 transition-colors ${
-                  error ? 'border-rose-400 focus:border-rose-400' : 'border-gold/25 focus:border-gold'
-                }`}
-              />
-              <button
-                type="submit"
-                className="absolute right-1 top-1 bottom-1 bg-gold text-navy px-3 flex items-center justify-center hover:bg-gold-light transition-colors"
-                aria-label="Subscribe to newsletter"
-              >
-                {subscribed ? <Check size={14} className="text-green-800" /> : <ArrowRight size={14} />}
-              </button>
+            <form onSubmit={handleSubscribe} noValidate className="mb-4">
+              <div className="flex gap-2">
+                <label htmlFor="footer-newsletter-email" className="sr-only">
+                  Email address
+                </label>
+                <input
+                  id="footer-newsletter-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (error) setError('');
+                  }}
+                  placeholder="Your email address"
+                  className={`flex-1 min-w-0 h-10 bg-navy-light border rounded-lg px-3.5 text-[13px] text-white placeholder-white/45 focus:outline-none transition-colors duration-150 ${
+                    error ? 'border-rose-400 focus:border-rose-400' : 'border-white/15 focus:border-gold'
+                  }`}
+                />
+                <button
+                  type="submit"
+                  className="h-10 w-10 shrink-0 rounded-lg bg-gold text-navy flex items-center justify-center hover:bg-gold-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  aria-label="Subscribe to newsletter"
+                >
+                  {subscribed ? <Check size={16} strokeWidth={1.5} /> : <ArrowRight size={16} strokeWidth={1.5} />}
+                </button>
+              </div>
+              {error && (
+                <p role="alert" className="text-xs text-rose-300 flex items-center gap-1.5 mt-2">
+                  <AlertCircle size={14} strokeWidth={1.5} className="shrink-0" />
+                  <span>{error}</span>
+                </p>
+              )}
+              {subscribed && (
+                <p role="status" className="text-xs text-emerald-300 mt-2">
+                  Subscribed. You will receive our next school circular.
+                </p>
+              )}
             </form>
-            {error && (
-              <span className="text-[11px] text-rose-400 flex items-center gap-1 -mt-4 mb-4">
-                <AlertCircle size={12} className="shrink-0" /> {error}
-              </span>
-            )}
-            {subscribed && (
-              <span className="text-[10px] text-green-400 block -mt-4 mb-4">
-                Thank you! You have successfully subscribed.
-              </span>
-            )}
-            
-            {/* Social Icons */}
-            <div className="flex gap-4">
-              <a href="#" className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-white/60 hover:text-gold hover:border-gold transition-all duration-200 text-xs">
-                FB
+
+            <div className="flex flex-wrap gap-2 pt-2">
+              <a
+                href="https://wa.me/919876543210"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-white/15 text-white/80 hover:text-white hover:border-gold/50 transition-colors duration-150 text-xs font-medium"
+              >
+                <MessageCircle size={15} strokeWidth={1.5} />
+                <span>WhatsApp Desk</span>
               </a>
-              <a href="#" className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-white/60 hover:text-gold hover:border-gold transition-all duration-200 text-xs">
-                IG
-              </a>
-              <a href="#" className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-white/60 hover:text-gold hover:border-gold transition-all duration-200 text-xs">
-                YT
-              </a>
-              <a href="#" className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-white/60 hover:text-gold hover:border-gold transition-all duration-200 text-xs">
-                WA
+              <a
+                href="mailto:admissions@schoolofexcellence.edu"
+                className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-white/15 text-white/80 hover:text-white hover:border-gold/50 transition-colors duration-150 text-xs font-medium"
+              >
+                <Mail size={15} strokeWidth={1.5} />
+                <span>Email Admissions</span>
               </a>
             </div>
           </div>
         </div>
 
-        {/* Bottom Contact Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 py-6 border-t border-b border-gold/10 text-xs text-white/75 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 py-6 border-t border-b border-white/10 text-[13px] text-white/80 mb-6">
           <div className="flex items-start gap-3">
-            <MapPin size={16} className="text-gold shrink-0 mt-0.5" />
+            <MapPin size={16} strokeWidth={1.5} className="text-gold-light shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold text-white">Main Campus</p>
-              <p className="text-white/60 mt-0.5">12 Excellence Way, Sector 4, City Centre</p>
+              <p className="font-medium text-white">Campus Location</p>
+              <p className="text-white/65 mt-0.5">Vasai West, Palghar, Maharashtra</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <Phone size={16} className="text-gold shrink-0 mt-0.5" />
+            <Phone size={16} strokeWidth={1.5} className="text-gold-light shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold text-white">General Enquiries</p>
-              <p className="text-white/60 mt-0.5">+1 (555) 987-6543</p>
+              <p className="font-medium text-white">Admissions Helpline</p>
+              <p className="text-white/65 mt-0.5 tabular-nums">+91 98765 43210</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <Mail size={16} className="text-gold shrink-0 mt-0.5" />
+            <Mail size={16} strokeWidth={1.5} className="text-gold-light shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold text-white">Admissions Office</p>
-              <p className="text-white/60 mt-0.5">admissions@schoolofexcellence.edu</p>
+              <p className="font-medium text-white">Admissions Office</p>
+              <p className="text-white/65 mt-0.5 break-all">admissions@schoolofexcellence.edu</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <Clock size={16} className="text-gold shrink-0 mt-0.5" />
+            <Clock size={16} strokeWidth={1.5} className="text-gold-light shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold text-white">Office Hours</p>
-              <p className="text-white/60 mt-0.5">Mon – Sat, 8:00 AM – 4:00 PM</p>
+              <p className="font-medium text-white">Office Hours</p>
+              <p className="text-white/65 mt-0.5">Mon – Sat, 8:00 AM – 4:00 PM</p>
             </div>
           </div>
         </div>
 
-        {/* Copyright */}
-        <div className="flex flex-col sm:flex-row items-center justify-between text-[11px] text-white/45">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/55">
           <p>&copy; {currentYear} The School of Excellence. All rights reserved.</p>
-          <div className="flex gap-4 mt-2 sm:mt-0">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Use</a>
-            <a href="#" className="hover:text-white transition-colors">Sitemap</a>
-          </div>
+          <p>Cambridge International (IGCSE) Pathway · Vasai West</p>
         </div>
       </div>
     </footer>

@@ -1,178 +1,202 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Cpu, Speech, Palette, Music, Terminal, Leaf, Camera, BookOpen, Heart } from 'lucide-react';
+import React, { useRef } from 'react';
+import {
+  Cpu,
+  Speech,
+  Palette,
+  Music,
+  Terminal,
+  Leaf,
+  Camera,
+  BookOpen,
+  Heart,
+} from 'lucide-react';
+import PageHeader from '../components/PageHeader';
+import CtaBand from '../components/CtaBand';
+import EditorialPhoto from '../components/EditorialPhoto';
+import { useGsapReveal } from '../hooks/useGsapReveal';
 
 const CampusLife: React.FC = () => {
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  useGsapReveal(pageRef);
   const clubs = [
     {
-      icon: <Cpu size={24} className="text-gold" />,
+      icon: Cpu,
       title: 'Robotics & STEM Club',
-      desc: 'Build, code, and compete. Students design robots, participate in inter-school challenges, and explore engineering principles through hands-on making.',
+      desc: 'Build, code, and compete. Students design robots, participate in inter-school challenges, and explore engineering through hands-on making.',
     },
     {
-      icon: <Speech size={24} className="text-gold" />,
+      icon: Speech,
       title: 'Debate & MUN',
-      desc: 'Public speaking, argumentation, and global perspective. Our debaters regularly compete at district and national level Model United Nations conferences.',
+      desc: 'Public speaking, argumentation, and global perspective. Our debaters compete at district and national Model United Nations conferences.',
     },
     {
-      icon: <Palette size={24} className="text-gold" />,
+      icon: Palette,
       title: 'Visual Arts Club',
-      desc: 'Painting, sculpture, photography, and digital art. Students exhibit their work at our annual Art Showcase attended by parents and community members.',
+      desc: 'Painting, sculpture, photography, and digital art. Students exhibit their work at our annual Art Showcase attended by parents and guests.',
     },
     {
-      icon: <Music size={24} className="text-gold" />,
+      icon: Music,
       title: 'Dance Academy',
-      desc: 'Classical, folk, and contemporary forms. Our dance troupe performs at school events and inter-school competitions across the city.',
+      desc: 'Classical, folk, and contemporary forms. Our dance troupe performs at school celebrations and inter-school competitions.',
     },
     {
-      icon: <Terminal size={24} className="text-gold" />,
+      icon: Terminal,
       title: 'Coding & Innovation Club',
-      desc: 'App development, game design, and AI projects. Students learn Python, JavaScript, and build real digital products they\'re proud to share.',
+      desc: 'App development, game design, and AI projects. Students learn Python and JavaScript and build working digital projects.',
     },
     {
-      icon: <Leaf size={24} className="text-gold" />,
+      icon: Leaf,
       title: 'Eco & Sustainability Club',
-      desc: 'Environmental stewardship, composting, waste reduction, and green campus initiatives. Our eco leaders make TSE a genuinely sustainable community.',
+      desc: 'Environmental stewardship, composting, waste reduction, and green campus initiatives led by student eco ambassadors.',
     },
     {
-      icon: <Camera size={24} className="text-gold" />,
+      icon: Camera,
       title: 'Photography & Media Club',
-      desc: 'Storytelling through images, video editing, and school journalism. Club members produce the TSE newsletter and social content.',
+      desc: 'Storytelling through images, video editing, and school journalism. Members produce the TSE newsletter and campus chronicles.',
     },
     {
-      icon: <BookOpen size={24} className="text-gold" />,
+      icon: BookOpen,
       title: 'Literature & Creative Writing',
-      desc: 'Poetry slams, short story writing, and a student-published literary magazine. For children who find their voice through words.',
+      desc: 'Poetry readings, short fiction, and a student-published literary magazine for learners who find their voice through words.',
     },
     {
-      icon: <Heart size={24} className="text-gold" />,
+      icon: Heart,
       title: 'Community Service',
-      desc: 'Outreach programmes, elderly care visits, environmental clean-ups, and charity drives — building empathy and social responsibility into action.',
+      desc: 'Outreach programmes, elderly care visits, environmental clean-ups, and community drives that turn empathy into action.',
     },
   ];
 
   const events = [
     {
       title: 'Annual Day & Cultural Fest',
-      desc: 'Our grandest celebration of the year — performances, exhibitions, awards, and the spirit of our entire school community on full display. A moment every family looks forward to.',
-      color: 'border-gold',
+      desc: 'Our grandest celebration of the year—performances, exhibitions, awards, and the spirit of our entire school community on display.',
+      accent: 'border-l-gold',
     },
     {
       title: 'Science & Innovation Exhibition',
-      desc: 'Students present original experiments, inventions, and research projects to parents, educators, and invited industry guests. A showcase of scientific thinking at its best.',
-      color: 'border-teal',
+      desc: 'Students present original experiments, inventions, and research projects to parents, educators, and invited guests.',
+      accent: 'border-l-teal',
     },
     {
       title: 'Sports Day',
-      desc: 'A full-day celebration of athletic achievement, house spirit, and healthy competition — from track events to team relays, with medals, trophies, and memories for life.',
-      color: 'border-navy',
+      desc: 'A full-day celebration of athletic achievement, house spirit, and healthy competition—from track events to team relays.',
+      accent: 'border-l-navy',
     },
     {
       title: 'Early Years Celebration Day',
-      desc: 'A magical day for our youngest learners — theme-based activities, parent participation, storytelling, and a showcase of Early Years creativity and confidence.',
-      color: 'border-orange-400',
+      desc: 'A warm day for our youngest learners—theme-based activities, parent participation, storytelling, and creative showcases.',
+      accent: 'border-l-gold-dark',
     },
     {
       title: 'Leadership Camp & Retreat',
-      desc: 'Outbound leadership experiences for Middle and Secondary students — team-building, self-discovery, resilience challenges, and building bonds that last years.',
-      color: 'border-gold',
+      desc: 'Outbound leadership experiences for Middle and Secondary students—team-building, resilience challenges, and lasting camaraderie.',
+      accent: 'border-l-gold',
     },
     {
       title: 'Graduation Ceremony',
-      desc: 'A dignified, heartfelt send-off for our Grade 12 graduates — celebrating their journey and launching them confidently into their next chapter.',
-      color: 'border-teal',
+      desc: 'A dignified send-off for our Grade 12 graduates—honouring their growth and launching them confidently into their next chapter.',
+      accent: 'border-l-teal',
     },
   ];
 
-  const fadeInUp = {
-    initial: { opacity: 0, y: 30 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-100px' },
-    transition: { duration: 0.6, ease: 'easeOut' as const },
-  };
-
   return (
-    <div>
-      {/* ── BREADCRUMB ── */}
-      <div className="bg-cream border-b border-bordercream/60 py-3 px-4 md:px-8 text-xs text-muted">
-        <div className="max-w-5xl mx-auto flex items-center gap-1.5">
-          <Link to="/" className="text-teal hover:underline font-medium">Home</Link>
-          <span className="text-muted/60">/</span>
-          <span>Campus Life</span>
-        </div>
-      </div>
-
-      {/* ── PAGE HEADER ── */}
-      <section className="relative bg-navy text-white py-20 px-4 md:px-8 text-center overflow-hidden border-b border-gold/10">
-        <div className="absolute inset-0 bg-glow-radial opacity-30 pointer-events-none" />
-        <div className="max-w-4xl mx-auto relative z-10 space-y-4">
-          <span className="text-xs font-semibold text-gold uppercase tracking-widest block">
-            Life at TSE
-          </span>
-          <h1 className="font-serif-display text-4xl md:text-6xl font-bold leading-tight">
-            Where every day is<br />
-            <span className="italic text-gold-light font-normal">an adventure in learning</span>
-          </h1>
-          <p className="text-white/60 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-            From robotics clubs to annual celebrations, campus life at The School of Excellence is vibrant, purposeful, and full of joy.
-          </p>
-        </div>
-      </section>
+    <div ref={pageRef}>
+      <PageHeader
+        eyebrow="Life at TSE"
+        title="Where every day is"
+        titleAccent="an adventure in learning"
+        description="From robotics clubs to annual celebrations, campus life at The School of Excellence is vibrant, purposeful, and full of joy."
+      />
 
       {/* ── CO-CURRICULAR CLUBS ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center max-w-xl mx-auto mb-16 space-y-3">
-            <span className="text-xs font-semibold text-gold uppercase tracking-widest block">Beyond the Classroom</span>
-            <h2 className="font-serif-display text-3xl font-bold text-navy leading-tight">
-              Activities that shape the whole child
-            </h2>
-            <p className="text-muted text-xs md:text-sm max-w-md mx-auto leading-relaxed">
-              At TSE, co-curricular activities are not extras — they are integral to how we develop confident, well-rounded human beings. Every club, event, and programme is designed with a developmental purpose.
-            </p>
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-14">
+            <div className="lg:col-span-6 space-y-3">
+              <span className="text-[13px] font-medium text-gold-dark block">Beyond the Classroom</span>
+              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                Activities that shape the whole child
+              </h2>
+              <p className="text-muted text-[15px] leading-relaxed">
+                At TSE, co-curricular activities are integral to how we develop confident, well-rounded human beings. Every club and programme is designed with developmental purpose.
+              </p>
+            </div>
+            <div className="lg:col-span-6">
+              <EditorialPhoto
+                src="/pages/campus-life.webp"
+                alt="Students smiling and conversing together outdoors on sunlit campus steps"
+                width={1536}
+                height={1024}
+                aspectClass="aspect-[3/2]"
+                objectPosition="object-top"
+                caption="Student community across houses, clubs, and peer mentoring cohorts"
+              />
+            </div>
           </div>
 
-          <h3 className="font-serif-display text-xl font-bold text-navy mb-8">Student Clubs &amp; Programmes</h3>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {clubs.map((club, idx) => (
-              <motion.div
-                key={idx}
-                {...fadeInUp}
-                className="bg-navy text-white p-7 border-b-[3px] border-gold rounded-[2px] hover:-translate-y-1 transition-all duration-200 shadow-sm"
-              >
-                <div className="mb-4 w-10 h-10 rounded-[2px] bg-white/10 flex items-center justify-center">
-                  {club.icon}
+          <h3 className="font-serif-display text-2xl font-medium text-navy mb-6">
+            Student Clubs &amp; Programmes
+          </h3>
+
+          <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {clubs.map((club) => {
+              const Icon = club.icon;
+              return (
+                <div
+                  key={club.title}
+                  data-gsap="item"
+                  className="bg-navy text-white p-6 border border-white/10 border-b-[3px] border-b-gold rounded-xl hover:border-gold/50 transition-colors duration-150"
+                >
+                  <div className="mb-4 w-10 h-10 rounded-lg bg-white/10 text-gold-light flex items-center justify-center">
+                    <Icon size={18} strokeWidth={1.5} />
+                  </div>
+                  <h4 className="font-serif-display text-xl font-medium text-white mb-2">
+                    {club.title}
+                  </h4>
+                  <p className="text-white/70 text-[13px] leading-relaxed">{club.desc}</p>
                 </div>
-                <h4 className="font-serif-display text-base font-bold text-white mb-2">{club.title}</h4>
-                <p className="text-white/60 text-[12px] leading-relaxed">{club.desc}</p>
-              </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ── DAILY ROUTINE ── */}
-      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-b border-bordercream/40" id="events">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center max-w-xl mx-auto mb-16 space-y-3">
-            <span className="text-xs font-semibold text-gold uppercase tracking-widest block">Annual Events Calendar</span>
-            <h2 className="font-serif-display text-3xl font-bold text-navy leading-tight">
-              Celebrations that build community
-            </h2>
+      {/* ── ANNUAL EVENTS CALENDAR ── */}
+      <section className="py-16 md:py-24 px-4 md:px-8 bg-cream border-t border-b border-bordercream" id="events">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
+            <div className="lg:col-span-6 space-y-3">
+              <span className="text-[13px] font-medium text-gold-dark block">Annual Events Calendar</span>
+              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                Celebrations that build community
+              </h2>
+              <p className="text-muted text-[15px] leading-relaxed">
+                From cultural performances in our acoustic auditorium to inter-house sports and exhibitions, school traditions unite learners, faculty, and families throughout the year.
+              </p>
+            </div>
+            <div className="lg:col-span-6">
+              <EditorialPhoto
+                src="/campus/auditorium.webp"
+                alt="Students performing a classical music concert before peers in the campus auditorium"
+                width={1200}
+                height={900}
+                aspectClass="aspect-[4/3]"
+                objectPosition="object-center"
+                caption="Classical music ensemble performing at the TSE Auditorium"
+              />
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {events.map((evt, idx) => (
-              <motion.div
-                key={idx}
-                {...fadeInUp}
-                className={`bg-white p-6 md:p-8 border-l-4 rounded-[2px] shadow-sm flex flex-col justify-center ${evt.color}`}
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {events.map((evt) => (
+              <div
+                key={evt.title}
+                data-gsap="item"
+                className={`bg-white p-6 md:p-7 border border-bordercream border-l-4 ${evt.accent} rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)]`}
               >
-                <h3 className="font-serif-display text-lg font-bold text-navy mb-2">{evt.title}</h3>
-                <p className="text-muted text-xs md:text-[13px] leading-relaxed">{evt.desc}</p>
-              </motion.div>
+                <h3 className="font-serif-display text-xl font-medium text-navy mb-2">{evt.title}</h3>
+                <p className="text-muted text-[13px] leading-relaxed">{evt.desc}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -180,68 +204,61 @@ const CampusLife: React.FC = () => {
 
       {/* ── STUDENT LEADERSHIP ── */}
       <section className="py-16 md:py-24 px-4 md:px-8 bg-offwhite">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
-          <motion.div {...fadeInUp} className="space-y-6">
-            <span className="text-xs font-semibold text-gold uppercase tracking-widest block">Student Leadership</span>
-            <h2 className="font-serif-display text-3xl md:text-4.5xl font-bold text-navy leading-tight">
-              We develop leaders,<br />
-              <span className="italic text-teal font-normal">not just achievers</span>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+          <div data-gsap="reveal" className="md:col-span-6 space-y-5">
+            <span className="text-[13px] font-medium text-gold-dark block">Student Leadership</span>
+            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+              We develop leaders, <span className="text-teal-dark font-normal">not just achievers</span>
             </h2>
-            <p className="text-muted text-sm md:text-[15px] leading-relaxed">
-              Leadership at TSE isn't reserved for the top of the class — it's cultivated in every child through opportunities to serve, speak, decide, and inspire others.
+            <p className="text-muted text-[15px] leading-relaxed">
+              Leadership at TSE isn't reserved for the top of the class—it is cultivated in every child through opportunities to serve, speak, decide, and inspire others.
             </p>
-            <p className="text-muted text-sm md:text-[15px] leading-relaxed">
+            <p className="text-muted text-[15px] leading-relaxed">
               Our Student Council, elected by peers from Grades 5–12, governs student affairs, organises events, and acts as the voice of the student body in school decision-making.
             </p>
-            <p className="text-muted text-sm md:text-[15px] leading-relaxed">
-              Public speaking programmes, debate competitions, community service projects, and peer mentoring roles give every student a pathway to grow as a leader — in their own unique way.
-            </p>
-          </motion.div>
-
-          <motion.div {...fadeInUp} className="space-y-4 md:mt-12">
-            <div className="bg-navy text-white p-6 border-l-4 border-gold rounded-[2px] shadow-sm">
-              <h3 className="font-serif-display text-base font-bold text-gold-light mb-1">Student Council</h3>
-              <p className="text-white/70 text-xs leading-relaxed">
-                Elected leadership body representing all grades — organising events, voicing student concerns, and developing real governance skills.
-              </p>
-            </div>
-            
-            <div className="bg-teal text-white p-6 border-l-4 border-white/40 rounded-[2px] shadow-sm">
-              <h3 className="font-serif-display text-base font-bold text-teal-light mb-1">House System</h3>
-              <p className="text-white/80 text-xs leading-relaxed">
-                Four houses (Tagore, Ashoka, Radhakrishnan, Raman) foster team spirit, healthy competition, and a sense of belonging that transcends classroom boundaries.
-              </p>
-            </div>
-            
-            <div className="bg-cream p-6 border-l-4 border-navy rounded-[2px] shadow-sm border border-bordercream/40">
-              <h3 className="font-serif-display text-base font-bold text-navy mb-1">Peer Mentoring</h3>
-              <p className="text-muted text-xs leading-relaxed">
-                Senior students mentor juniors in academics, campus navigation, and emotional adjustment — building empathy and responsibility.
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── CTA BAND ── */}
-      <section className="py-16 px-4 md:px-8 bg-gradient-to-r from-gold to-gold-light text-navy relative overflow-hidden">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
-          <div className="max-w-xl text-center md:text-left space-y-3">
-            <h2 className="font-serif-display text-3xl font-bold leading-tight">Ready to be part of this community?</h2>
-            <p className="text-sm text-navy/80 leading-relaxed font-medium">
-              Bring your child into a campus where every day has meaning and every child matters.
+            <p className="text-muted text-[15px] leading-relaxed">
+              Public speaking programmes, debate competitions, community service projects, and peer mentoring roles give every student a pathway to grow as a leader.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3 justify-center shrink-0">
-            <Link to="/admissions" className="bg-navy text-white font-semibold text-[13px] px-6 py-3.5 rounded-[2px] hover:bg-navy-dark transition-all duration-200">
-              Apply for Admission
-            </Link>
-            <Link to="/contact" className="border border-navy text-navy font-semibold text-[13px] px-6 py-3.5 rounded-[2px] hover:bg-navy hover:text-white transition-all duration-200">
-              Book a Campus Tour
-            </Link>
+
+          <div data-gsap="stagger" className="md:col-span-6 space-y-4">
+            <div data-gsap="item" className="bg-navy text-white p-6 border-l-4 border-gold rounded-xl">
+              <h3 className="font-serif-display text-xl font-medium text-gold-light mb-1.5">
+                Student Council
+              </h3>
+              <p className="text-white/75 text-[13px] leading-relaxed">
+                Elected leadership body representing all grades—organising events, voicing student concerns, and developing governance skills.
+              </p>
+            </div>
+
+            <div data-gsap="item" className="bg-teal-dark text-white p-6 border-l-4 border-teal-light rounded-xl">
+              <h3 className="font-serif-display text-xl font-medium text-white mb-1.5">
+                House System
+              </h3>
+              <p className="text-white/85 text-[13px] leading-relaxed">
+                Four houses (Tagore, Ashoka, Radhakrishnan, Raman) foster team spirit, healthy competition, and belonging across grade boundaries.
+              </p>
+            </div>
+
+            <div data-gsap="item" className="bg-cream p-6 border border-bordercream border-l-4 border-l-navy rounded-xl">
+              <h3 className="font-serif-display text-xl font-medium text-navy mb-1.5">
+                Peer Mentoring
+              </h3>
+              <p className="text-muted text-[13px] leading-relaxed">
+                Senior students mentor juniors in academics, campus navigation, and emotional adjustment—building empathy and responsibility.
+              </p>
+            </div>
           </div>
         </div>
       </section>
+
+      <CtaBand
+        surface="cream"
+        title="Ready to be part of this community?"
+        description="Bring your child into a campus where every day has meaning and every child matters."
+        primaryAction={{ label: 'Apply for Admission', to: '/admissions' }}
+        secondaryAction={{ label: 'Book a Campus Tour', to: '/contact' }}
+      />
     </div>
   );
 };
