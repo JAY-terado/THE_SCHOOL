@@ -8,42 +8,62 @@ export default {
     extend: {
       colors: {
         navy: {
-          DEFAULT: '#0B1F3A',
-          dark: '#071426',
-          light: '#142848',
+          DEFAULT: 'var(--color-navy)',
+          dark: 'var(--color-navy-dark)',
+          light: 'var(--color-navy-light)',
         },
         gold: {
-          DEFAULT: '#C9A84C',
-          light: '#E8C96A',
-          dark: '#A38434',
+          DEFAULT: 'var(--color-gold)',
+          light: 'var(--color-gold-light)',
+          dark: 'var(--color-gold-dark)',
+          ink: 'var(--color-gold-ink)',
         },
         cream: {
-          DEFAULT: '#F5F0E8',
-          light: '#FAF7F2',
+          DEFAULT: 'var(--color-cream)',
+          light: 'var(--color-cream-light)',
         },
-        offwhite: '#FAFAF7',
+        offwhite: 'var(--color-offwhite)',
         teal: {
-          DEFAULT: '#2A7B7B',
-          light: '#D4ECEC',
-          dark: '#1D5A5A',
+          DEFAULT: 'var(--color-teal)',
+          light: 'var(--color-teal-light)',
+          dark: 'var(--color-teal-dark)',
         },
-        charcoal: '#1A1A2E',
-        muted: '#6B7080',
-        bordercream: '#E2DDD5',
+        charcoal: 'var(--color-charcoal)',
+        muted: 'var(--color-muted)',
+        bordercream: 'var(--color-border)',
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'serif'],
-        sans: ['Inter', 'sans-serif'],
-        display: ['"Cormorant Garamond"', 'serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        '2.5xl': ['1.625rem', { lineHeight: '2rem' }],
+        '3.5xl': ['2rem', { lineHeight: '2.375rem' }],
+        '4.5xl': ['2.5rem', { lineHeight: '1.15' }],
+      },
+      borderWidth: {
+        '3': '3px',
       },
       letterSpacing: {
-        widest: '0.18em',
+        widest: '0.16em',
         wider: '0.08em',
       },
       borderRadius: {
-        'xs': '2px',
-      }
+        xs: '2px',
+        control: '6px',
+        card: '8px',
+        modal: '12px',
+      },
+      boxShadow: {
+        card: '0 1px 3px rgba(11, 31, 58, 0.05), 0 1px 2px rgba(11, 31, 58, 0.03)',
+        elevated: '0 8px 24px -4px rgba(11, 31, 58, 0.08), 0 2px 6px -1px rgba(11, 31, 58, 0.04)',
+        modal: '0 24px 60px -12px rgba(10, 10, 14, 0.35)',
+      },
+      transitionTimingFunction: {
+        editorial: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
     },
   },
   plugins: [],
-}
+};
