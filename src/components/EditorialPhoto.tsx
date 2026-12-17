@@ -66,9 +66,8 @@ const EditorialPhoto: React.FC<EditorialPhotoProps> = ({
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : undefined}
             onLoad={() => setLoaded(true)}
-            className={`w-full h-full object-cover ${objectPosition} transition-[transform,opacity] duration-500 ease-smooth group-hover:scale-[1.03] ${
-              loaded ? 'opacity-100' : 'opacity-0'
-            }`}
+            className={`w-full h-full object-cover ${objectPosition} transition-[transform,opacity] duration-500 ease-smooth group-hover:scale-[1.03] ${loaded ? 'opacity-100' : 'opacity-0'
+              }`}
           />
           <button
             type="button"
@@ -81,7 +80,7 @@ const EditorialPhoto: React.FC<EditorialPhotoProps> = ({
         </div>
 
         {caption && (
-          <figcaption className="px-4 py-3 bg-cream-light border-t border-bordercream text-xs text-muted leading-snug">
+          <figcaption className="px-4 py-3 bg-white border-t border-bordercream text-xs text-muted leading-snug">
             {caption}
           </figcaption>
         )}
@@ -110,7 +109,7 @@ const EditorialPhoto: React.FC<EditorialPhotoProps> = ({
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.98, y: 8 }}
                   transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative z-10 max-w-4xl w-full bg-offwhite border border-bordercream rounded-2xl overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.35)] my-auto"
+                  className="relative z-10 max-w-4xl w-full bg-white border border-bordercream rounded-2xl overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.35)] my-auto"
                 >
                   <div className="relative bg-navy-dark flex items-center justify-center max-h-[70dvh] [@media(max-height:680px)]:max-h-[60dvh] overflow-hidden">
                     <img
@@ -129,7 +128,7 @@ const EditorialPhoto: React.FC<EditorialPhotoProps> = ({
                       <X size={16} strokeWidth={1.5} />
                     </button>
                   </div>
-                  <div className="px-4 sm:px-5 py-3.5 sm:py-4 bg-offwhite border-t border-bordercream flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                  <div className="px-4 sm:px-5 py-3.5 sm:py-4 bg-white border-t border-bordercream flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                     <p className="text-xs sm:text-sm text-navy font-medium leading-snug">
                       {caption || alt}
                     </p>

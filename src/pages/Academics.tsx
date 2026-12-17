@@ -18,6 +18,7 @@ import CtaBand from '../components/CtaBand';
 import EditorialPhoto from '../components/EditorialPhoto';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 import { scrollToTarget } from '../utils/scroll';
+import SectionEyebrow from '../components/SectionEyebrow';
 
 type GradeData = {
   badge: string;
@@ -124,7 +125,7 @@ const Academics: React.FC = () => {
         title: 'Middle School',
         levels: 'Grades 6–8',
         desc: 'Analytical thinking, project-based work, and leadership development. Where identity and ambition form.',
-        accent: 'border-t-gold-dark',
+        accent: 'border-t-gold',
         image: '/academics/middle-school.webp',
         imageAlt: 'Middle school students collaborating around a solar-powered community model',
       },
@@ -451,12 +452,10 @@ const Academics: React.FC = () => {
       />
 
       {/* ── FOUR STAGES OVERVIEW ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
-            <span className="text-[13px] font-medium text-gold-dark block">
-              Four Stages of Learning
-            </span>
+            <SectionEyebrow>Four Stages of Learning</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               A complete journey, <span className="text-teal-dark font-normal">thoughtfully sequenced</span>
             </h2>
@@ -521,9 +520,7 @@ const Academics: React.FC = () => {
       <section ref={roadmapRef} className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream" id="roadmap">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-10 space-y-3">
-            <span className="text-[13px] font-medium text-gold-dark block">
-              Grade-by-Grade Roadmap
-            </span>
+            <SectionEyebrow>Grade-by-Grade Roadmap</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               What your child learns at every stage
             </h2>
@@ -543,11 +540,10 @@ const Academics: React.FC = () => {
                   aria-selected={isSelected}
                   type="button"
                   onClick={() => handleStageChange(stage.id)}
-                  className={`h-10 sm:h-11 px-4 text-xs sm:text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
-                    isSelected
-                      ? 'bg-navy text-white'
-                      : 'bg-white text-navy border border-bordercream hover:bg-cream'
-                  }`}
+                  className={`h-10 sm:h-11 px-4 text-xs sm:text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${isSelected
+                    ? 'bg-navy text-white'
+                    : 'bg-white text-navy border border-bordercream hover:bg-cream'
+                    }`}
                 >
                   {stage.name}
                 </button>
@@ -567,7 +563,7 @@ const Academics: React.FC = () => {
                   type="button"
                   onClick={() => setActiveGrade(tab.id)}
                   className={`h-11 px-4 sm:px-5 text-xs sm:text-[13px] font-medium transition-colors duration-150 border-b-2 -mb-px shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${isSelected
-                    ? 'border-gold-dark text-navy font-semibold'
+                    ? 'border-gold text-navy font-semibold'
                     : 'border-transparent text-muted hover:text-navy'
                     }`}
                 >
@@ -586,7 +582,7 @@ const Academics: React.FC = () => {
                 </h3>
                 <p className="text-muted text-sm">{selectedData.subtitle}</p>
               </div>
-              <div className="bg-navy text-gold-light font-mono font-medium text-sm px-4 py-2 rounded-lg tabular-nums shrink-0">
+              <div className="bg-navy text-gold font-mono font-medium text-sm px-4 py-2 rounded-lg tabular-nums shrink-0">
                 {selectedData.badge}
               </div>
             </div>
@@ -600,7 +596,7 @@ const Academics: React.FC = () => {
                 {selectedData.subjects.map((sub) => (
                   <div
                     key={sub.name}
-                    className="bg-cream-light p-5 border border-bordercream border-l-[3px] border-l-teal rounded-xl"
+                    className="bg-white p-5 border border-bordercream border-l-[3px] border-l-teal rounded-xl"
                   >
                     <strong className="block text-navy text-sm font-medium mb-1.5">
                       {sub.name}
@@ -614,7 +610,7 @@ const Academics: React.FC = () => {
             {selectedData.skills && (
               <div className="mb-4">
                 <h4 className="font-serif-display text-xl font-medium text-navy mb-3 flex items-center gap-2">
-                  <Compass size={18} strokeWidth={1.5} className="text-gold-dark" />
+                  <Compass size={18} strokeWidth={1.5} className="text-gold" />
                   <span>Key Skills Developed</span>
                 </h4>
                 <div className="flex flex-wrap gap-2">
@@ -633,7 +629,7 @@ const Academics: React.FC = () => {
             {selectedData.milestones && (
               <div className="mb-4">
                 <h4 className="font-serif-display text-xl font-medium text-navy mb-3 flex items-center gap-2">
-                  <BookOpen size={18} strokeWidth={1.5} className="text-gold-dark" />
+                  <BookOpen size={18} strokeWidth={1.5} className="text-gold" />
                   <span>Key Milestones</span>
                 </h4>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -649,7 +645,7 @@ const Academics: React.FC = () => {
 
             {selectedData.note && (
               <div className="bg-navy text-white p-6 rounded-xl border-l-4 border-gold mt-6">
-                <h4 className="font-serif-display text-gold-light text-lg font-medium mb-2">
+                <h4 className="font-serif-display text-gold text-lg font-medium mb-2">
                   Grade Outcome &amp; Readiness
                 </h4>
                 <p className="text-white/80 text-[13px] leading-relaxed">{selectedData.note}</p>
@@ -660,10 +656,10 @@ const Academics: React.FC = () => {
       </section>
 
       {/* ── BEYOND THE CORE ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
-            <span className="text-[13px] font-medium text-gold-dark block">Beyond the Core</span>
+            <SectionEyebrow>Beyond the Core</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               Enrichment that completes the learner
             </h2>

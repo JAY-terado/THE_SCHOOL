@@ -23,6 +23,7 @@ import {
 } from '../utils/validation';
 import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
+import SectionEyebrow from '../components/SectionEyebrow';
 import EditorialPhoto from '../components/EditorialPhoto';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 
@@ -213,10 +214,10 @@ const Admissions: React.FC = () => {
       />
 
       {/* ── WHY FAMILIES ENTRUST US ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
-            <span className="text-[13px] font-medium text-gold-dark block">Why Families Entrust Us</span>
+            <SectionEyebrow>Why Families Entrust Us</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               A definitive foundation for a complex world
             </h2>
@@ -247,7 +248,7 @@ const Admissions: React.FC = () => {
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream" id="process">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div data-gsap="reveal" className="lg:col-span-5 space-y-5">
-            <span className="text-[13px] font-medium text-gold-dark block">The Process</span>
+            <SectionEyebrow>The Process</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               Your Pathway <span className="text-teal-dark font-normal">to Enrolment</span>
             </h2>
@@ -270,7 +271,7 @@ const Admissions: React.FC = () => {
 
             <div className="bg-navy text-white p-6 rounded-xl border-l-4 border-gold space-y-1">
               <span className="text-xs text-white/65 font-medium block">Speak to Admissions</span>
-              <p className="text-base font-medium text-gold-light tabular-nums">
+              <p className="text-base font-medium text-gold tabular-nums">
                 +91 98765 43210
               </p>
               <p className="text-xs text-white/60">
@@ -288,7 +289,7 @@ const Admissions: React.FC = () => {
                 data-gsap="item"
                 className="flex gap-4 sm:gap-5 items-start relative z-10"
               >
-                <div className="w-11 h-11 rounded-xl bg-navy text-gold-light font-mono font-medium text-sm tabular-nums flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-navy text-gold font-mono font-medium text-sm tabular-nums flex items-center justify-center shrink-0">
                   {step.num}
                 </div>
                 <div className="bg-white p-6 border border-bordercream rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex-grow">
@@ -302,10 +303,10 @@ const Admissions: React.FC = () => {
       </section>
 
       {/* ── ENQUIRY FORM ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite" id="apply">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white" id="apply">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div data-gsap="reveal" className="lg:col-span-5 space-y-5">
-            <span className="text-[13px] font-medium text-gold-dark block">Apply Now</span>
+            <SectionEyebrow>Apply Now</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               Start your <span className="text-teal-dark font-normal">enquiry today</span>
             </h2>
@@ -315,7 +316,7 @@ const Admissions: React.FC = () => {
 
             <div className="space-y-4 pt-2">
               <div className="bg-cream p-5 border border-bordercream border-l-4 border-l-gold rounded-xl">
-                <h4 className="text-xs text-gold-dark font-medium mb-1">Admissions Office</h4>
+                <h4 className="text-xs text-gold font-medium mb-1">Admissions Office</h4>
                 <p className="text-navy font-medium text-[13px] leading-relaxed tabular-nums">
                   +91 98765 43210<br />
                   admissions@schoolofexcellence.edu
@@ -635,7 +636,7 @@ const Admissions: React.FC = () => {
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream">
         <div className="max-w-5xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
-            <span className="text-[13px] font-medium text-gold-dark block">Documents Required</span>
+            <SectionEyebrow>Documents Required</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               What you need to bring
             </h2>
@@ -662,13 +663,13 @@ const Admissions: React.FC = () => {
 
             <div data-gsap="item" className="bg-white p-8 border border-bordercream border-t-[3px] border-t-gold rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
               <h3 className="font-serif-display text-xl font-medium text-navy mb-5 flex items-center gap-2.5">
-                <FileText size={18} strokeWidth={1.5} className="text-gold-dark" />
+                <FileText size={18} strokeWidth={1.5} className="text-gold" />
                 <span>For Grades 2–12</span>
               </h3>
               <ul className="space-y-3 text-[13px] text-muted">
                 {documentsUpper.map((doc) => (
                   <li key={doc} className="flex gap-2.5 items-start">
-                    <Check size={15} strokeWidth={1.5} className="text-gold-dark shrink-0 mt-0.5" />
+                    <Check size={15} strokeWidth={1.5} className="text-gold shrink-0 mt-0.5" />
                     <span>{doc}</span>
                   </li>
                 ))}
@@ -679,10 +680,10 @@ const Admissions: React.FC = () => {
       </section>
 
       {/* ── FAQS ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite" id="faq">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white" id="faq">
         <div className="max-w-3xl mx-auto">
           <div className="mb-12 space-y-3">
-            <span className="text-[13px] font-medium text-gold-dark block">Frequently Asked Questions</span>
+            <SectionEyebrow>Frequently Asked Questions</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               Your questions, answered
             </h2>

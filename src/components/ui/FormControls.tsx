@@ -16,9 +16,10 @@ interface BaseFieldProps {
 const getControlStateClasses = (
   hasError: boolean,
   isValid: boolean,
-  surface: 'white' | 'cream' = 'white'
+  _surface: 'white' | 'cream' = 'white'
 ) => {
-  const bgBase = surface === 'cream' ? 'bg-cream-light' : 'bg-white';
+  void _surface;
+  const bgBase = 'bg-white';
   if (hasError) {
     return 'border-rose-500 focus:border-rose-600 focus:ring-2 focus:ring-rose-500/20 bg-rose-50/30 text-charcoal';
   }
@@ -71,7 +72,7 @@ const FieldError: React.FC<{ id: string; error?: string; show: boolean }> = ({
 
 export interface FormInputProps
   extends BaseFieldProps,
-    Omit<React.InputHTMLAttributes<HTMLInputElement>, 'id'> {}
+  Omit<React.InputHTMLAttributes<HTMLInputElement>, 'id'> { }
 
 export const FormInput: React.FC<FormInputProps> = ({
   id,
@@ -115,7 +116,7 @@ export const FormInput: React.FC<FormInputProps> = ({
 
 export interface FormSelectProps
   extends BaseFieldProps,
-    Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'id'> {
+  Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'id'> {
   children: React.ReactNode;
 }
 
@@ -164,7 +165,7 @@ export const FormSelect: React.FC<FormSelectProps> = ({
 
 export interface FormTextareaProps
   extends BaseFieldProps,
-    Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'id'> {}
+  Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'id'> { }
 
 export const FormTextarea: React.FC<FormTextareaProps> = ({
   id,

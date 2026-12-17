@@ -35,8 +35,8 @@ const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-navy text-white pt-14 md:pt-16 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-8 border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:pr-14 xl:px-8">
+    <footer className="bg-navy text-white pt-14 md:pt-16 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-8 px-4 sm:px-6 md:pr-14 xl:px-8 border-t border-white/10">
+      <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 mb-10 md:mb-12">
           <div className="md:col-span-2 lg:col-span-5">
             <Link
@@ -99,9 +99,8 @@ const Footer: React.FC = () => {
                     if (error) setError('');
                   }}
                   placeholder="Your email address"
-                  className={`flex-1 min-w-0 h-10 bg-white/[0.06] border rounded-lg px-3.5 text-base sm:text-[13px] text-white placeholder-white/45 focus:outline-none transition-colors duration-150 ${
-                    error ? 'border-rose-400 focus:border-rose-400' : 'border-white/15 focus:border-gold'
-                  }`}
+                  className={`flex-1 min-w-0 h-10 bg-white/[0.06] border rounded-lg px-3.5 text-base sm:text-[13px] text-white placeholder-white/45 focus:outline-none transition-colors duration-150 ${error ? 'border-rose-400 focus:border-rose-400' : 'border-white/15 focus:border-gold'
+                    }`}
                 />
                 <button
                   type="submit"

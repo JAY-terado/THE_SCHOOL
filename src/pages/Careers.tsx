@@ -17,6 +17,7 @@ import {
 } from '../utils/validation';
 import PageHeader from '../components/PageHeader';
 import { useGsapReveal } from '../hooks/useGsapReveal';
+import SectionEyebrow from '../components/SectionEyebrow';
 
 const Careers: React.FC = () => {
   const pageRef = useRef<HTMLDivElement | null>(null);
@@ -189,10 +190,10 @@ const Careers: React.FC = () => {
       />
 
       {/* ── WHY JOIN ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
-            <span className="text-[13px] font-medium text-gold-dark block">Faculty Experience</span>
+            <SectionEyebrow>Faculty Experience</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               Why Teach &amp; Lead at TSE
             </h2>
@@ -226,7 +227,7 @@ const Careers: React.FC = () => {
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream" id="openings">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
-            <span className="text-[13px] font-medium text-gold-dark block">Current Opportunities</span>
+            <SectionEyebrow>Current Opportunities</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               Open Positions for 2027–28
             </h2>
@@ -245,7 +246,7 @@ const Careers: React.FC = () => {
                   </span>
                   <h3 className="font-serif-display text-xl font-medium text-navy">{job.title}</h3>
                   <p className="text-muted text-[13px] flex items-center gap-2">
-                    <Briefcase size={14} strokeWidth={1.5} className="text-gold-dark shrink-0" />
+                    <Briefcase size={14} strokeWidth={1.5} className="text-gold shrink-0" />
                     <span>{job.experience}</span>
                   </p>
                 </div>
@@ -263,10 +264,10 @@ const Careers: React.FC = () => {
       </section>
 
       {/* ── APPLICATION FORM ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite" id="apply-faculty">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white" id="apply-faculty">
         <div className="max-w-3xl mx-auto">
           <div className="bg-cream p-6 sm:p-8 md:p-10 border border-bordercream rounded-2xl">
-            <span className="text-[13px] font-medium text-gold-dark block mb-2">Faculty Application</span>
+            <SectionEyebrow className="mb-2">Faculty Application</SectionEyebrow>
             <h2 className="font-serif-display text-2xl md:text-3xl font-medium text-navy mb-3">
               Submit Your Candidacy
             </h2>

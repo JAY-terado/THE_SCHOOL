@@ -31,7 +31,7 @@ const CTABand: React.FC<CTABandProps> = ({ title, description, actions }) => {
   };
 
   return (
-    <section className="py-16 px-4 md:px-8 bg-gradient-to-r from-gold to-gold-light text-navy border-t border-gold-dark/20">
+    <section className="py-16 px-4 md:px-8 bg-gradient-to-r from-gold to-gold text-navy border-t border-gold/20">
       <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
         <div className="max-w-xl text-center md:text-left space-y-2.5">
           <h2 className="font-serif-display text-3xl md:text-3.5xl font-bold leading-tight text-navy">

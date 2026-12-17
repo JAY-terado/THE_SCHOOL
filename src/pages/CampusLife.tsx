@@ -14,6 +14,7 @@ import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
 import EditorialPhoto from '../components/EditorialPhoto';
 import { useGsapReveal } from '../hooks/useGsapReveal';
+import SectionEyebrow from '../components/SectionEyebrow';
 
 const CampusLife: React.FC = () => {
   const pageRef = useRef<HTMLDivElement | null>(null);
@@ -85,7 +86,7 @@ const CampusLife: React.FC = () => {
     {
       title: 'Early Years Celebration Day',
       desc: 'A warm day for our youngest learners—theme-based activities, parent participation, storytelling, and creative showcases.',
-      accent: 'border-l-gold-dark',
+      accent: 'border-l-gold',
     },
     {
       title: 'Leadership Camp & Retreat',
@@ -109,11 +110,11 @@ const CampusLife: React.FC = () => {
       />
 
       {/* ── CO-CURRICULAR CLUBS ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-14">
             <div className="lg:col-span-6 space-y-3">
-              <span className="text-[13px] font-medium text-gold-dark block">Beyond the Classroom</span>
+              <SectionEyebrow>Beyond the Classroom</SectionEyebrow>
               <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
                 Activities that shape the whole child
               </h2>
@@ -147,7 +148,7 @@ const CampusLife: React.FC = () => {
                   data-gsap="item"
                   className="bg-navy text-white p-6 border border-white/10 border-b-[3px] border-b-gold rounded-xl hover:border-gold/50 transition-colors duration-150"
                 >
-                  <div className="mb-4 w-10 h-10 rounded-lg bg-white/10 text-gold-light flex items-center justify-center">
+                  <div className="mb-4 w-10 h-10 rounded-lg bg-white/10 text-gold flex items-center justify-center">
                     <Icon size={18} strokeWidth={1.5} />
                   </div>
                   <h4 className="font-serif-display text-xl font-medium text-white mb-2">
@@ -166,7 +167,7 @@ const CampusLife: React.FC = () => {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
             <div className="lg:col-span-6 space-y-3">
-              <span className="text-[13px] font-medium text-gold-dark block">Annual Events Calendar</span>
+              <SectionEyebrow>Annual Events Calendar</SectionEyebrow>
               <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
                 Celebrations that build community
               </h2>
@@ -203,10 +204,10 @@ const CampusLife: React.FC = () => {
       </section>
 
       {/* ── STUDENT LEADERSHIP ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div data-gsap="reveal" className="lg:col-span-6 space-y-5">
-            <span className="text-[13px] font-medium text-gold-dark block">Student Leadership</span>
+            <SectionEyebrow>Student Leadership</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               We develop leaders, <span className="text-teal-dark font-normal">not just achievers</span>
             </h2>
@@ -223,7 +224,7 @@ const CampusLife: React.FC = () => {
 
           <div data-gsap="stagger" className="lg:col-span-6 space-y-4">
             <div data-gsap="item" className="bg-navy text-white p-6 border-l-4 border-gold rounded-xl">
-              <h3 className="font-serif-display text-xl font-medium text-gold-light mb-1.5">
+              <h3 className="font-serif-display text-xl font-medium text-gold mb-1.5">
                 Student Council
               </h3>
               <p className="text-white/75 text-[13px] leading-relaxed">

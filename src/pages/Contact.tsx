@@ -23,6 +23,7 @@ import {
   validateMessage,
 } from '../utils/validation';
 import PageHeader from '../components/PageHeader';
+import SectionEyebrow from '../components/SectionEyebrow';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 
 const Contact: React.FC = () => {
@@ -145,12 +146,12 @@ const Contact: React.FC = () => {
       />
 
       {/* ── CONTACT MAIN ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Info Column */}
           <div data-gsap="reveal" className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
-              <span className="text-[13px] font-medium text-gold-dark block">Contact Details</span>
+              <SectionEyebrow>Contact Details</SectionEyebrow>
               <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
                 Reach us <span className="text-teal-dark font-normal">any way you like</span>
               </h2>
@@ -161,7 +162,7 @@ const Contact: React.FC = () => {
 
             <div className="space-y-3.5">
               <div className="bg-cream p-5 border border-bordercream border-l-4 border-l-gold rounded-xl">
-                <h3 className="text-xs text-gold-dark font-medium mb-1.5 flex items-center gap-1.5">
+                <h3 className="text-xs text-gold font-medium mb-1.5 flex items-center gap-1.5">
                   <MapPin size={14} strokeWidth={1.5} />
                   <span>Campus Address</span>
                 </h3>
@@ -190,8 +191,8 @@ const Contact: React.FC = () => {
                   careers@schoolofexcellence.edu
                 </p>
               </div>
-              <div className="bg-cream p-5 border border-bordercream border-l-4 border-l-gold-dark rounded-xl">
-                <h3 className="text-xs text-gold-dark font-medium mb-1.5 flex items-center gap-1.5">
+              <div className="bg-cream p-5 border border-bordercream border-l-4 border-l-gold rounded-xl">
+                <h3 className="text-xs text-gold font-medium mb-1.5 flex items-center gap-1.5">
                   <Clock size={14} strokeWidth={1.5} />
                   <span>Office Hours</span>
                 </h3>
@@ -203,7 +204,7 @@ const Contact: React.FC = () => {
             </div>
 
             <div className="bg-navy text-white p-6 rounded-xl border-l-4 border-gold space-y-3">
-              <h3 className="text-xs text-gold-light font-medium">WhatsApp Admissions Desk</h3>
+              <h3 className="text-xs text-gold font-medium">WhatsApp Admissions Desk</h3>
               <p className="text-[13px] text-white/75 leading-relaxed">
                 For quick queries, campus visit bookings, and admissions guidance.
               </p>
@@ -454,7 +455,7 @@ const Contact: React.FC = () => {
 
             <div className="bg-navy text-white p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 rounded-2xl">
               <div>
-                <h3 className="font-serif-display text-xl font-medium text-gold-light mb-1">
+                <h3 className="font-serif-display text-xl font-medium text-gold mb-1">
                   Begin Your Child's Application
                 </h3>
                 <p className="text-white/75 text-[13px] leading-relaxed max-w-sm">
@@ -486,8 +487,8 @@ const Contact: React.FC = () => {
                 className="w-full h-full object-contain"
               />
             </div>
-            <div className="space-y-1">
-              <span className="text-xs font-medium text-gold-dark block">Visit Us</span>
+            <div className="space-y-1.5">
+              <SectionEyebrow>Visit Us</SectionEyebrow>
               <h3 className="font-serif-display text-2xl font-medium text-navy">
                 The School of Excellence · Vasai West
               </h3>
@@ -509,10 +510,10 @@ const Contact: React.FC = () => {
       </section>
 
       {/* ── QUICK LINKS GRID ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
-          <div className="max-w-xl mb-10 space-y-2">
-            <span className="text-[13px] font-medium text-gold-dark block">Looking for something specific?</span>
+          <div className="max-w-xl mb-10 space-y-2.5">
+            <SectionEyebrow>Looking for something specific?</SectionEyebrow>
             <h2 className="font-serif-display text-3xl font-medium text-navy leading-[1.15]">
               Explore key pages
             </h2>

@@ -17,7 +17,7 @@ const RightActionTabs: React.FC = () => {
         to="/contact"
         className="h-10 rounded-lg bg-white/[0.08] border border-white/20 text-white text-xs font-medium flex items-center justify-center gap-2 hover:bg-white/15 transition-colors duration-150"
       >
-        <Calendar size={15} strokeWidth={1.5} className="text-gold-light" />
+        <Calendar size={15} strokeWidth={1.5} className="text-gold" />
         <span>Book a Tour</span>
       </Link>
       <button

@@ -102,7 +102,7 @@ const Navbar: React.FC = () => {
                 className={({ isActive }) =>
                   `relative h-9 xl:h-10 px-2 xl:px-3 inline-flex items-center text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md after:content-[''] after:absolute after:left-2 after:right-2 xl:after:left-3 xl:after:right-3 after:bottom-1.5 after:h-[1.5px] after:rounded-full after:transition-transform after:duration-200 after:ease-smooth after:origin-left ${
                     isActive
-                      ? 'text-gold-light after:bg-gold after:scale-x-100'
+                      ? 'text-gold after:bg-gold after:scale-x-100'
                       : 'text-white/80 hover:text-white after:bg-gold/60 after:scale-x-0 hover:after:scale-x-100'
                   }`
                 }
@@ -128,7 +128,7 @@ const Navbar: React.FC = () => {
             aria-expanded={isOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden w-11 h-11 flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-white hover:border-gold/50 hover:text-gold-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="lg:hidden w-11 h-11 flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-white hover:border-gold/50 hover:text-gold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             {isOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
           </button>
@@ -159,7 +159,7 @@ const Navbar: React.FC = () => {
                       className={({ isActive }) =>
                         `flex items-center justify-between h-11 px-3.5 text-sm font-medium rounded-lg border-l-2 transition-colors duration-150 ${
                           isActive
-                            ? 'text-gold-light bg-white/[0.08] border-l-gold'
+                            ? 'text-gold bg-white/[0.08] border-l-gold'
                             : 'text-white/80 hover:text-white hover:bg-white/[0.05] border-l-transparent'
                         }`
                       }
@@ -183,7 +183,7 @@ const Navbar: React.FC = () => {
                   <span>Vasai West Campus</span>
                   <a
                     href="tel:+919876543210"
-                    className="inline-flex items-center gap-1.5 text-gold-light tabular-nums hover:text-white transition-colors duration-150"
+                    className="inline-flex items-center gap-1.5 text-gold tabular-nums hover:text-white transition-colors duration-150"
                   >
                     <Phone size={12} strokeWidth={1.5} />
                     <span>+91 98765 43210</span>

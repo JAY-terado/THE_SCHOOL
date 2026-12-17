@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Check, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
 import { validateName, validatePhone, validateEmail, validateRequired, validateMessage } from '../utils/validation';
 import { stopLenis, startLenis } from '../utils/scroll';
+import SectionEyebrow from './SectionEyebrow';
 
 const AdmissionModal: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -173,7 +174,7 @@ const AdmissionModal: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: 10 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative bg-offwhite w-full max-w-xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] overflow-y-auto rounded-2xl shadow-[0_16px_48px_rgb(var(--navy-rgb)/0.22)] border border-bordercream z-10 my-auto"
+            className="relative bg-white w-full max-w-xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] overflow-y-auto rounded-2xl shadow-[0_16px_48px_rgb(var(--navy-rgb)/0.22)] border border-bordercream z-10 my-auto"
           >
             <div className="h-1 w-full bg-gold sticky top-0 z-20" />
 
@@ -190,9 +191,7 @@ const AdmissionModal: React.FC = () => {
               {!isSubmitted ? (
                 <div>
                   <div className="max-w-md mb-5 [@media(max-height:680px)]:mb-4 space-y-1.5 pr-9">
-                    <span className="inline-block text-xs font-medium text-gold-dark">
-                      Admissions Open 2027–28 · Vasai West
-                    </span>
+                    <SectionEyebrow>Admissions Open 2027–28 · Vasai West</SectionEyebrow>
                     <h3 id="admission-modal-title" className="font-serif-display text-2xl sm:text-3xl font-medium text-navy leading-tight">
                       Enquire for Admission
                     </h3>

@@ -181,7 +181,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
             <span className="block text-lg sm:text-3xl md:text-3xl lg:text-4xl [@media(max-height:680px)]:text-2xl text-white/95">
               WHERE POTENTIAL
             </span>
-            <span className="block text-[30px] sm:text-5xl md:text-[52px] lg:text-[56px] xl:text-[64px] [@media(max-height:680px)]:text-[36px] text-gold-light mt-0.5">
+            <span className="block text-[30px] sm:text-5xl md:text-[52px] lg:text-[56px] xl:text-[64px] [@media(max-height:680px)]:text-[36px] text-gold mt-0.5">
               BECOMES EXCELLENCE
             </span>
           </h1>
@@ -191,7 +191,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
         <div className="border-t border-white/20 pt-3 sm:pt-4 lg:pt-5 [@media(max-height:680px)]:pt-2.5 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-2.5 sm:gap-5 [@media(max-height:680px)]:gap-2.5">
           {facts.map((fact, idx) => (
             <div key={fact.label} className="text-center relative px-1.5">
-              <span className="block font-serif-display text-xl sm:text-2xl md:text-[26px] xl:text-3xl [@media(max-height:680px)]:text-xl font-medium text-gold-light tabular-nums leading-tight">
+              <span className="block font-serif-display text-xl sm:text-2xl md:text-[26px] xl:text-3xl [@media(max-height:680px)]:text-xl font-medium text-gold tabular-nums leading-tight">
                 {fact.num}
               </span>
               <span className="block text-[11px] sm:text-xs text-white/85 mt-0.5 leading-snug">

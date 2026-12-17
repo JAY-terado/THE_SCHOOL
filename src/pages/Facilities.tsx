@@ -23,6 +23,7 @@ import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
 import EditorialPhoto from '../components/EditorialPhoto';
 import { useGsapReveal } from '../hooks/useGsapReveal';
+import SectionEyebrow from '../components/SectionEyebrow';
 
 type FacilityItem = {
   icon: LucideIcon;
@@ -216,11 +217,10 @@ const Facilities: React.FC = () => {
                   aria-selected={isSelected}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`h-10 sm:h-11 px-4 sm:px-5 text-xs sm:text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
-                    isSelected
-                      ? 'bg-navy text-white'
-                      : 'bg-white text-navy border border-bordercream hover:bg-cream'
-                  }`}
+                  className={`h-10 sm:h-11 px-4 sm:px-5 text-xs sm:text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${isSelected
+                    ? 'bg-navy text-white'
+                    : 'bg-white text-navy border border-bordercream hover:bg-cream'
+                    }`}
                 >
                   {tab.name}
                 </button>
@@ -314,7 +314,7 @@ const Facilities: React.FC = () => {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
             <div className="lg:col-span-6 space-y-3">
-              <span className="text-[13px] font-medium text-gold-dark block">Safe &amp; Secure Campus</span>
+              <SectionEyebrow>Safe &amp; Secure Campus</SectionEyebrow>
               <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
                 Safety and hygiene standards
               </h2>

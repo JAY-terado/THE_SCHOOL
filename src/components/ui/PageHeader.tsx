@@ -32,7 +32,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({ breadcrumb, eyebrow, title, sub
 
       <section className="relative bg-navy text-white py-16 md:py-20 px-4 md:px-8 text-center overflow-hidden border-b border-gold/20">
         <div className="max-w-4xl mx-auto relative z-10 space-y-4">
-          <span className="text-xs font-semibold text-gold-light uppercase tracking-widest block">
+          <span className="text-xs font-semibold text-gold uppercase tracking-widest block">
             {eyebrow}
           </span>
           <h1 className="font-serif-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">

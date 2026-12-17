@@ -46,7 +46,7 @@ const Accordion: React.FC<AccordionProps> = ({ items, idPrefix = 'faq' }) => {
               <ChevronDown
                 size={18}
                 aria-hidden="true"
-                className={`text-gold-ink shrink-0 transition-transform duration-200 ${
+                className={`text-gold shrink-0 transition-transform duration-200 ${
                   isOpen ? 'rotate-180' : ''
                 }`}
               />

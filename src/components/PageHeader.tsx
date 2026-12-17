@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { prefersReducedMotion } from '../utils/scroll';
+import SectionEyebrow from './SectionEyebrow';
 
 interface PageHeaderProps {
   eyebrow: string;
@@ -43,15 +44,13 @@ const PageHeader: React.FC<PageHeaderProps> = ({
     <section className="bg-navy text-white py-12 sm:py-16 xl:py-20 [@media(max-height:680px)]:py-10 px-4 sm:px-6 md:pr-14 xl:px-8 border-b border-gold/20">
       <div className="max-w-6xl mx-auto">
         <div ref={contentRef} className="max-w-3xl space-y-3 sm:space-y-4">
-          <span className="inline-block text-[13px] font-medium text-gold-light">
-            {eyebrow}
-          </span>
+          <SectionEyebrow>{eyebrow}</SectionEyebrow>
           <h1 className="font-serif-display text-3xl sm:text-5xl xl:text-6xl [@media(max-height:680px)]:text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-white">
             {title}
             {titleAccent && (
               <>
                 <br />
-                <span className="text-gold-light font-normal">{titleAccent}</span>
+                <span className="text-gold font-normal">{titleAccent}</span>
               </>
             )}
           </h1>

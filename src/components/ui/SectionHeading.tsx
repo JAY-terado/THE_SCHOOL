@@ -31,7 +31,7 @@ const SectionHeading: React.FC<SectionHeadingProps> = ({
     >
       <span
         className={`text-xs font-semibold uppercase tracking-widest block ${
-          isDark ? 'text-gold-light' : 'text-gold-ink'
+          isDark ? 'text-gold' : 'text-gold'
         }`}
       >
         {eyebrow}

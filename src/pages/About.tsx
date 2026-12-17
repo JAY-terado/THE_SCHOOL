@@ -5,6 +5,7 @@ import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
 import EditorialPhoto from '../components/EditorialPhoto';
 import { useGsapReveal } from '../hooks/useGsapReveal';
+import SectionEyebrow from '../components/SectionEyebrow';
 
 const About: React.FC = () => {
   const pageRef = useRef<HTMLDivElement | null>(null);
@@ -42,9 +43,7 @@ const About: React.FC = () => {
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-b border-bordercream">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div data-gsap="reveal" className="lg:col-span-7 space-y-5">
-            <span className="text-[13px] font-medium text-gold-dark block">
-              Welcome Message
-            </span>
+            <SectionEyebrow>Welcome Message</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               Welcome to <span className="text-teal-dark font-normal">The School of Excellence</span>
             </h2>
@@ -86,12 +85,10 @@ const About: React.FC = () => {
       </section>
 
       {/* ── OUR STORY ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div data-gsap="reveal" className="lg:col-span-7 space-y-5">
-            <span className="text-[13px] font-medium text-gold-dark block">
-              Our Story
-            </span>
+            <SectionEyebrow>Our Story</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               A vision to <span className="text-teal-dark font-normal">redefine education</span>
             </h2>
@@ -120,7 +117,7 @@ const About: React.FC = () => {
               <blockquote className="font-serif-display text-lg text-white/95 leading-relaxed mb-3">
                 "We did not set out to build a great school. We set out to build a place where great children could grow—and the school followed."
               </blockquote>
-              <cite className="not-italic text-xs text-gold-light font-medium block">
+              <cite className="not-italic text-xs text-gold font-medium block">
                 The Founders · The School of Excellence
               </cite>
             </div>
@@ -132,12 +129,10 @@ const About: React.FC = () => {
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-navy text-white border-t border-b border-white/10">
         <div className="max-w-4xl mx-auto">
           <div data-gsap="reveal" className="space-y-6">
-            <span className="text-[13px] font-medium text-gold-light block">
-              Our Mission
-            </span>
+            <SectionEyebrow>Our Mission</SectionEyebrow>
             <h2 className="font-serif-display text-3xl sm:text-4xl md:text-5xl font-medium text-white leading-[1.12]">
               To form thoughtful, courageous &amp;{' '}
-              <span className="text-gold-light font-normal">principled human beings</span>
+              <span className="text-gold font-normal">principled human beings</span>
             </h2>
 
             <div className="bg-white/[0.04] border border-white/15 p-6 sm:p-10 rounded-2xl space-y-6">
@@ -146,7 +141,7 @@ const About: React.FC = () => {
               </p>
 
               <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs">
-                <span className="text-gold-light font-medium">
+                <span className="text-gold font-medium">
                   Institutional Mission · The School of Excellence
                 </span>
                 <span className="text-white/60">
@@ -159,10 +154,10 @@ const About: React.FC = () => {
       </section>
 
       {/* ── OUR MASCOT ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite border-b border-bordercream">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white border-b border-bordercream">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div data-gsap="reveal" className="lg:col-span-4 flex justify-center">
-            <div className="w-40 h-40 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-full bg-navy flex items-center justify-center p-6 sm:p-8 border-2 border-gold/80 ring-1 ring-gold/30 ring-offset-4 ring-offset-offwhite">
+            <div className="w-40 h-40 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-full bg-navy flex items-center justify-center p-6 sm:p-8 border-2 border-gold/80 ring-1 ring-gold/30 ring-offset-4 ring-offset-white">
               <img
                 src="/brand/tse-emblem.webp"
                 alt="The School of Excellence Torch and Laurel Crest"
@@ -174,9 +169,7 @@ const About: React.FC = () => {
           </div>
 
           <div data-gsap="reveal" className="lg:col-span-8 space-y-5">
-            <span className="text-[13px] font-medium text-gold-dark block">
-              Our Emblem
-            </span>
+            <SectionEyebrow>Our Emblem</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               Our Mascot — <span className="text-teal-dark font-normal">why we have chosen it</span>
             </h2>
@@ -194,9 +187,7 @@ const About: React.FC = () => {
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-b border-bordercream">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
-            <span className="text-[13px] font-medium text-gold-dark block">
-              Leadership Messages
-            </span>
+            <SectionEyebrow>Leadership Messages</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               From our <span className="text-teal-dark font-normal">founders &amp; mentors</span>
             </h2>
@@ -211,7 +202,7 @@ const About: React.FC = () => {
                 Our commitment to every family is this: your child will be seen, heard, supported, and challenged—every single day they walk through our doors.
               </p>
               <div className="border-t border-white/10 pt-4">
-                <strong className="text-gold-light text-sm font-medium block">Dr. Sumeet Sharma</strong>
+                <strong className="text-gold text-sm font-medium block">Dr. Sumeet Sharma</strong>
                 <span className="text-xs text-white/60 block mt-0.5">Founder &amp; Managing Director</span>
               </div>
             </div>
@@ -239,10 +230,10 @@ const About: React.FC = () => {
       </section>
 
       {/* ── FOUNDATION: MISSION, VISION & VALUES ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
-            <span className="text-[13px] font-medium text-gold-dark block">Our Foundation</span>
+            <SectionEyebrow>Our Foundation</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               Mission, Vision &amp; <span className="text-teal-dark font-normal">Core Values</span>
             </h2>
@@ -250,7 +241,7 @@ const About: React.FC = () => {
 
           <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
             <div data-gsap="item" className="bg-navy text-white p-6 sm:p-8 rounded-2xl border-b-4 border-gold">
-              <span className="text-xs text-gold-light font-medium block mb-3">Our Mission</span>
+              <span className="text-xs text-gold font-medium block mb-3">Our Mission</span>
               <p className="font-serif-display text-lg md:text-xl text-white/95 leading-relaxed">
                 To nurture confident, compassionate, and future-ready learners through experiential education, strong values, academic excellence, and holistic development in a safe and inspiring environment.
               </p>
@@ -278,7 +269,7 @@ const About: React.FC = () => {
                 data-gsap="item"
                 className="bg-cream p-6 border border-bordercream border-t-2 border-t-gold rounded-xl"
               >
-                <span className="font-mono text-xs text-gold-dark tabular-nums block mb-2">{val.num}</span>
+                <span className="font-mono text-xs text-gold tabular-nums block mb-2">{val.num}</span>
                 <h4 className="font-serif-display text-lg font-medium text-navy mb-2">{val.title}</h4>
                 <p className="text-muted text-[13px] leading-relaxed">{val.desc}</p>
               </div>
@@ -292,7 +283,7 @@ const About: React.FC = () => {
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-xl space-y-3">
-              <span className="text-[13px] font-medium text-gold-light block">Educational Philosophy</span>
+              <SectionEyebrow>Educational Philosophy</SectionEyebrow>
               <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-white leading-[1.15]">
                 Every child has unique potential
               </h2>
@@ -316,7 +307,7 @@ const About: React.FC = () => {
                 data-gsap="item"
                 className="p-6 border border-white/10 bg-white/[0.03] hover:border-gold/40 transition-colors duration-150 rounded-xl"
               >
-                <span className="block font-mono text-sm text-gold-light tabular-nums mb-3">{item.num}</span>
+                <span className="block font-mono text-sm text-gold tabular-nums mb-3">{item.num}</span>
                 <h3 className="font-serif-display text-xl font-medium text-white mb-2">{item.title}</h3>
                 <p className="text-white/70 text-[13px] leading-relaxed">{item.desc}</p>
               </div>

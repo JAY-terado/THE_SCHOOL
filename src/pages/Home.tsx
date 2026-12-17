@@ -23,6 +23,7 @@ import CtaBand from '../components/CtaBand';
 import HeroCarousel from '../components/HeroCarousel';
 import type { HeroSlide } from '../components/HeroCarousel';
 import FrameworkPanels from '../components/FrameworkPanels';
+import SectionEyebrow from '../components/SectionEyebrow';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 
 const Home: React.FC = () => {
@@ -145,12 +146,12 @@ const Home: React.FC = () => {
       levels: 'Grades 6–8',
       desc: 'Analytical thinking, project-based learning, and leadership—where identity and ambition form.',
       cardClass: 'bg-navy border-navy hover:border-gold/80 lg:min-h-[348px] xl:min-h-[400px]',
-      badgeClass: 'bg-white/15 text-cream-light',
+      badgeClass: 'bg-white/15 text-white',
       numClass: 'text-white/50',
       titleClass: 'text-white',
       descClass: 'text-white/80',
       footerBorderClass: 'border-white/15',
-      ctaClass: 'text-gold-light group-hover:text-white',
+      ctaClass: 'text-gold group-hover:text-white',
       tag: 'middle',
     },
     {
@@ -159,12 +160,12 @@ const Home: React.FC = () => {
       levels: 'Grades 9–12',
       desc: 'Academic excellence, career readiness, and university pathways—where futures are built.',
       cardClass: 'bg-navy border-navy hover:border-gold/80 lg:min-h-[388px] xl:min-h-[452px]',
-      badgeClass: 'bg-white/15 text-cream-light',
+      badgeClass: 'bg-white/15 text-white',
       numClass: 'text-white/50',
       titleClass: 'text-white',
       descClass: 'text-white/80',
       footerBorderClass: 'border-white/15',
-      ctaClass: 'text-gold-light group-hover:text-white',
+      ctaClass: 'text-gold group-hover:text-white',
       tag: 'secondary',
     },
   ];
@@ -217,8 +218,8 @@ const Home: React.FC = () => {
         <HeroCarousel slides={heroSlides} facts={heroFacts} />
 
         {/* ── HIGHLIGHTS STRIP ── */}
-        <section className="bg-gold py-2 sm:py-2.5 border-b border-gold/30 shrink-0" aria-label="School Highlights">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 md:pr-14 xl:px-8">
+        <section className="bg-gold py-2 sm:py-2.5 px-4 sm:px-6 md:pr-14 xl:px-8 border-b border-gold/30 shrink-0" aria-label="School Highlights">
+          <div className="max-w-6xl mx-auto">
             <div className="flex gap-6 sm:gap-10 overflow-x-auto scrollbar-none justify-between whitespace-nowrap">
               {highlights.map((item) => (
                 <div key={item} className="flex items-center gap-2 text-[11px] font-semibold text-navy uppercase tracking-[0.08em] shrink-0">
@@ -232,15 +233,10 @@ const Home: React.FC = () => {
       </div>
 
       {/* ── PHILOSOPHY ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite overflow-hidden">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white overflow-hidden">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div data-gsap="reveal" className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-3">
-              <span className="w-8 h-[1.5px] bg-gold" aria-hidden="true" />
-              <span className="text-sm font-medium text-gold-dark">
-                Our Philosophy
-              </span>
-            </div>
+            <SectionEyebrow>Our Philosophy</SectionEyebrow>
 
             <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
               Education that goes<br />
@@ -320,17 +316,12 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── PILLARS ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-12 bg-cream border-t border-b border-bordercream">
-        <div className="w-full">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="max-w-2xl space-y-3">
-              <div className="inline-flex items-center gap-3">
-                <span className="w-8 h-[1.5px] bg-gold" aria-hidden="true" />
-                <span className="text-sm font-medium text-gold-dark">
-                  Why Families Entrust Us
-                </span>
-              </div>
-              <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+      <section className="py-10 sm:py-12 xl:py-16 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white border-t border-b border-bordercream">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div className="max-w-2xl space-y-2.5">
+              <SectionEyebrow>Why Families Entrust Us</SectionEyebrow>
+              <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-navy leading-[1.1] tracking-[-0.01em]">
                 Six hallmarks of<br />
                 <span className="italic text-gold font-normal">enduring excellence</span>
               </h2>
@@ -338,7 +329,7 @@ const Home: React.FC = () => {
 
             <Link
               to="/about"
-              className="group inline-flex items-center gap-2 border-b border-gold pb-1.5 text-sm font-medium text-navy hover:text-gold-dark hover:border-navy transition-colors duration-200 self-start md:self-auto shrink-0 motion-reduce:transition-none"
+              className="group inline-flex items-center gap-2 text-sm font-medium text-navy hover:text-gold transition-colors duration-200 self-start md:self-auto shrink-0 motion-reduce:transition-none"
             >
               <span>Our Heritage &amp; Values</span>
               <ArrowRight
@@ -349,21 +340,30 @@ const Home: React.FC = () => {
             </Link>
           </div>
 
-          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t-2 border-navy">
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-bordercream/70">
             {pillars.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div
                   key={pillar.title}
                   data-gsap="item"
-                  className="group px-5 sm:px-7 xl:px-10 py-7 lg:py-9 border-b border-[var(--cream-rule)] transition-colors duration-300 hover:bg-cream-light focus-within:bg-cream-light motion-reduce:transition-none sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0"
+                  className="group relative px-5 sm:px-6 py-4 sm:py-5 border-b border-bordercream/70 transition-colors duration-300 ease-smooth hover:bg-cream/55 focus-within:bg-cream/55 motion-reduce:transition-none sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0"
                 >
-                  <span className="block w-7 h-0.5 bg-gold mb-4 lg:mb-[18px] transition-[width] duration-300 group-hover:w-14 motion-reduce:transition-none" />
-                  <Icon size={28} strokeWidth={1.25} className="text-gold-dark mb-5 lg:mb-[26px]" />
-                  <h3 className="font-serif-display text-2xl xl:text-[27px] leading-[1.15] font-medium text-navy mb-3">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-muted text-sm leading-[1.75] max-w-[42ch]">{pillar.desc}</p>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gold origin-left scale-x-0 transition-transform duration-300 ease-smooth group-hover:scale-x-100 group-focus-within:scale-x-100 motion-reduce:transition-none"
+                  />
+                  <div className="transition-transform duration-300 ease-smooth group-hover:-translate-y-0.5 group-focus-within:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none">
+                    <Icon
+                      size={22}
+                      strokeWidth={1.25}
+                      className="text-gold mb-3 transition-colors duration-300 group-hover:text-navy motion-reduce:transition-none"
+                    />
+                    <h3 className="font-serif-display text-xl xl:text-2xl leading-[1.15] font-medium text-navy mb-1.5">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-muted text-[13px] leading-[1.6]">{pillar.desc}</p>
+                  </div>
                 </div>
               );
             })}
@@ -372,7 +372,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── PROGRAMMES OVERVIEW ── */}
-      <section className="relative overflow-hidden py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+      <section className="relative overflow-hidden py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
         {/* Smooth layered cream contour planes rising subtly behind the staircase */}
         <svg
           aria-hidden="true"
@@ -393,25 +393,17 @@ const Home: React.FC = () => {
         </svg>
 
         <div className="relative z-10 max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="max-w-xl space-y-3">
-              <div className="inline-flex items-center gap-3">
-                <span className="w-8 h-[1.5px] bg-gold" aria-hidden="true" />
-                <span className="text-sm font-medium text-gold-dark">
-                  From First Steps to Final Year
-                </span>
-              </div>
-              <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
-                A complete journey,<br />
-                <span className="italic text-gold font-normal">thoughtfully designed</span>
-              </h2>
-              <p className="text-muted text-[15px] leading-relaxed pt-1 max-w-md">
-                Four progressive stages tailored to how students think, question, and mature—from Playgroup foundations to Grade 12 university readiness.
-              </p>
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-x-6 gap-y-3 mb-10">
+            <div className="md:col-span-2">
+              <SectionEyebrow>From First Steps to Final Year</SectionEyebrow>
             </div>
+            <h2 className="md:col-start-1 font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+              A complete journey,<br />
+              <span className="italic text-gold font-normal">thoughtfully designed</span>
+            </h2>
             <Link
               to="/academics"
-              className="group inline-flex items-center gap-2 border-b border-gold pb-1.5 text-sm font-medium text-navy hover:text-gold-dark hover:border-navy transition-colors duration-200 self-start md:self-auto shrink-0 motion-reduce:transition-none"
+              className="group order-last md:order-none md:col-start-2 md:row-start-2 md:self-end md:justify-self-end md:pb-1 inline-flex items-center gap-2 text-sm font-medium text-navy hover:text-gold transition-colors duration-200 justify-self-start shrink-0 motion-reduce:transition-none"
             >
               <span>View Grade-by-Grade Roadmap</span>
               <ArrowRight
@@ -420,6 +412,9 @@ const Home: React.FC = () => {
                 className="transition-transform duration-200 ease-smooth group-hover:translate-x-1 motion-reduce:transition-none"
               />
             </Link>
+            <p className="md:col-start-1 md:row-start-3 text-muted text-[15px] leading-relaxed pt-1 max-w-md">
+              Four progressive stages tailored to how students think, question, and mature—from Playgroup foundations to Grade 12 university readiness.
+            </p>
           </div>
 
           <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:items-end">
@@ -475,8 +470,8 @@ const Home: React.FC = () => {
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/45 to-navy/75"
         />
         <div className="relative z-10 max-w-6xl mx-auto">
-          <div className="max-w-xl mb-11">
-            <span className="text-[13px] font-medium text-gold-light block mb-2.5">Our Learning Framework</span>
+          <div className="max-w-xl mb-11 space-y-2.5">
+            <SectionEyebrow>Our Learning Framework</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-[44px] font-medium text-white leading-[1.12]">Learning Beyond Textbooks</h2>
           </div>
           <FrameworkPanels items={framework} />
@@ -484,13 +479,11 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── FACILITIES GLIMPSE ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-xl space-y-3">
-              <span className="text-[13px] font-medium text-gold-dark block">
-                Campus &amp; Facilities
-              </span>
+              <SectionEyebrow>Campus &amp; Facilities</SectionEyebrow>
               <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
                 A campus designed <span className="text-teal-dark font-normal">for growth</span>
               </h2>
@@ -512,7 +505,7 @@ const Home: React.FC = () => {
                   key={fac.name}
                   to="/infrastructure"
                   data-gsap="item"
-                  className="bg-cream border border-bordercream p-3.5 sm:p-5 rounded-xl flex items-center gap-2.5 sm:gap-3 hover:border-gold hover:bg-cream-light transition-colors duration-150"
+                  className="bg-cream border border-bordercream p-3.5 sm:p-5 rounded-xl flex items-center gap-2.5 sm:gap-3 hover:border-gold hover:bg-white transition-colors duration-150"
                 >
                   <div className="w-9 h-9 rounded-lg bg-white border border-bordercream flex items-center justify-center shrink-0 text-teal-dark">
                     <Icon size={18} strokeWidth={1.5} />
@@ -529,9 +522,7 @@ const Home: React.FC = () => {
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-bordercream">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
-            <span className="text-[13px] font-medium text-gold-dark block">
-              Parent Voices
-            </span>
+            <SectionEyebrow>Parent Voices</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               What families say <span className="text-teal-dark font-normal">about us</span>
             </h2>
