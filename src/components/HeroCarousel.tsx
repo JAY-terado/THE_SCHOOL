@@ -146,7 +146,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
         />
       </div>
 
-      {/* Left / Right Arrows (kept clear of faces on small mobile and clear of RightActionTabs on md+) */}
+      {/* Left / Right Arrows (kept clear of faces on small mobile) */}
       <button
         type="button"
         onClick={prevSlide}
@@ -164,7 +164,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
         type="button"
         onClick={nextSlide}
         aria-label="Next slide"
-        className="group flex absolute right-2.5 sm:right-4 md:right-14 top-[36%] sm:top-1/2 -translate-y-1/2 z-20 w-9 h-10 sm:w-10 sm:h-12 md:w-11 md:h-14 rounded-xl bg-navy/45 backdrop-blur-md border border-white/20 text-white/90 shadow-[0_8px_24px_rgba(7,20,38,0.28)] hover:bg-gold hover:text-navy hover:border-gold active:scale-[0.97] items-center justify-center transition-[background-color,color,border-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        className="group flex absolute right-2.5 sm:right-4 md:right-6 top-[36%] sm:top-1/2 -translate-y-1/2 z-20 w-9 h-10 sm:w-10 sm:h-12 md:w-11 md:h-14 rounded-xl bg-navy/45 backdrop-blur-md border border-white/20 text-white/90 shadow-[0_8px_24px_rgba(7,20,38,0.28)] hover:bg-gold hover:text-navy hover:border-gold active:scale-[0.97] items-center justify-center transition-[background-color,color,border-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
       >
         <ChevronRight
           size={18}
