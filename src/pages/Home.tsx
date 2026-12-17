@@ -61,7 +61,7 @@ const Home: React.FC = () => {
   ];
 
   const heroFacts = [
-    { num: '12+', label: 'Years of Learning' },
+    { num: '16', label: 'Years of Learning' },
     { num: '8', label: 'Core Values' },
     { num: '21st', label: 'Century Curriculum' },
     { num: '100%', label: 'Holistic Focus' },
