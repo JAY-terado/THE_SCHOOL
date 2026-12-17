@@ -30,8 +30,8 @@ const CtaBand: React.FC<CtaBandProps> = ({
 
   const renderAction = (action: ActionLink, isPrimary: boolean) => {
     const className = isPrimary
-      ? 'w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-navy text-white font-medium text-sm hover:bg-navy-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2'
-      : 'w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-white border border-bordercream text-navy font-medium text-sm hover:border-navy/40 hover:bg-cream-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2';
+      ? 'w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-navy text-white font-medium text-sm hover:bg-navy/90 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2'
+      : 'w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-white border border-bordercream text-navy font-medium text-sm hover:border-navy/40 hover:bg-cream transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2';
 
     if (action.isHash) {
       return (

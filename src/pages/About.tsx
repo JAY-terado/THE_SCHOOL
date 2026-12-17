@@ -140,7 +140,7 @@ const About: React.FC = () => {
               <span className="text-gold-light font-normal">principled human beings</span>
             </h2>
 
-            <div className="bg-navy-light border border-white/12 p-6 sm:p-10 rounded-2xl space-y-6">
+            <div className="bg-white/[0.04] border border-white/15 p-6 sm:p-10 rounded-2xl space-y-6">
               <p className="font-serif-display text-lg sm:text-xl text-white/90 leading-relaxed">
                 The School of Excellence exists to form thoughtful, courageous and principled human beings. We begin with the child, weighing every decision against what serves their long-term flourishing. We pursue mastery over marks, cultivating scholars who question, reason and form independent judgment rather than merely excel within existing systems. We shape character as deliberately as intellect, safeguarding each child’s dignity and nurturing the curiosity and creative courage that original thought requires. In trusted partnership with families, we prepare our students not for a fixed world but for shifting ground, equipping them to think deeply, create boldly and lead responsibly, and to build lives defined by lasting purpose, integrity and meaningful contribution.
               </p>
@@ -256,8 +256,8 @@ const About: React.FC = () => {
               </p>
             </div>
 
-            <div data-gsap="item" className="bg-teal-dark text-white p-6 sm:p-8 rounded-2xl border-b-4 border-gold">
-              <span className="text-xs text-teal-light font-medium block mb-3">Our Vision</span>
+            <div data-gsap="item" className="bg-navy text-white p-6 sm:p-8 rounded-2xl border-b-4 border-gold">
+              <span className="text-xs text-gold font-medium block mb-3">Our Vision</span>
               <p className="font-serif-display text-lg md:text-xl text-white/95 leading-relaxed">
                 To become a leading institution that empowers children to think independently, lead responsibly, innovate fearlessly, and contribute meaningfully to the world.
               </p>
@@ -302,7 +302,7 @@ const About: React.FC = () => {
             </div>
             <Link
               to="/academics"
-              className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-gold text-navy font-medium text-sm hover:bg-gold-light transition-colors duration-150 self-start md:self-auto shrink-0"
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-gold text-navy font-medium text-sm hover:bg-gold/90 transition-colors duration-150 self-start md:self-auto shrink-0"
             >
               <span>Explore Academic Programmes</span>
               <ArrowRight size={16} strokeWidth={1.5} />

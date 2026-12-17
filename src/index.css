@@ -7,12 +7,21 @@
 
 @layer base {
   :root {
-    --navy: #0B1F3A;
-    --gold: #C9A84C;
-    --gold-ink: #8A6A1C;
+    --white: #FFFFFF;
+    --navy: #0B1C34;
+    --navy-rgb: 11 28 52;
+    --gold: #E6BF6F;
+    --gold-rgb: 230 191 111;
     --cream: #F5F0E8;
-    --offwhite: #FAFAF7;
-    --teal: #2A7B7B;
+    --cream-rgb: 245 240 232;
+    --cream-contour: #F4EFE6;
+    --cream-warm: #EDE5D6;
+    --cream-badge: #EAE1CE;
+    --cream-border-warm: #DDD5C7;
+    --cream-rule: #D9D2C4;
+    --border-cream: #E2DDD5;
+    --charcoal: #1A1A2E;
+    --muted: #595E6C;
     --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -35,9 +44,11 @@
     width: 6px;
     height: 6px;
   }
+
   ::-webkit-scrollbar-track {
     @apply bg-cream/40;
   }
+
   ::-webkit-scrollbar-thumb {
     @apply bg-navy/20 rounded-full hover:bg-navy/35;
   }
@@ -51,6 +62,7 @@
   .scrollbar-none::-webkit-scrollbar {
     display: none;
   }
+
   .scrollbar-none {
     -ms-overflow-style: none;
     scrollbar-width: none;

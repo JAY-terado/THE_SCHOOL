@@ -114,9 +114,8 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
                 src={currentSlide.desktopImage}
                 alt={currentSlide.imageAlt}
                 fetchPriority={activeIndex === 0 ? 'high' : undefined}
-                className={`hidden md:block w-full h-full object-cover ${
-                  currentSlide.objectPosition ?? 'object-[center_20%]'
-                }`}
+                className={`hidden md:block w-full h-full object-cover ${currentSlide.objectPosition ?? 'object-[center_20%]'
+                  }`}
               />
               <img
                 src={currentSlide.mobileImage}
@@ -129,9 +128,8 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
             <img
               src={currentSlide.desktopImage}
               alt={currentSlide.imageAlt}
-              className={`w-full h-full object-cover ${
-                currentSlide.objectPosition ?? 'object-[center_20%]'
-              }`}
+              className={`w-full h-full object-cover ${currentSlide.objectPosition ?? 'object-[center_20%]'
+                }`}
             />
           )}
         </div>
@@ -141,7 +139,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(11, 31, 58, 0) 0%, rgba(11, 31, 58, 0) 42%, rgba(11, 31, 58, 0.76) 74%, rgba(11, 31, 58, 0.95) 100%)',
+              'linear-gradient(180deg, rgb(var(--navy-rgb) / 0) 0%, rgb(var(--navy-rgb) / 0) 42%, rgb(var(--navy-rgb) / 0.76) 74%, rgb(var(--navy-rgb) / 0.95) 100%)',
           }}
         />
       </div>
@@ -151,7 +149,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
         type="button"
         onClick={prevSlide}
         aria-label="Previous slide"
-        className="group flex absolute left-2.5 sm:left-4 md:left-6 top-[36%] sm:top-1/2 -translate-y-1/2 z-20 w-9 h-10 sm:w-10 sm:h-12 md:w-11 md:h-14 rounded-xl bg-navy/45 backdrop-blur-md border border-white/20 text-white/90 shadow-[0_8px_24px_rgba(7,20,38,0.28)] hover:bg-gold hover:text-navy hover:border-gold active:scale-[0.97] items-center justify-center transition-[background-color,color,border-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        className="group flex absolute left-2.5 sm:left-4 md:left-6 top-[36%] sm:top-1/2 -translate-y-1/2 z-20 w-9 h-10 sm:w-10 sm:h-12 md:w-11 md:h-14 rounded-xl bg-navy/45 backdrop-blur-md border border-white/20 text-white/90 shadow-[0_8px_24px_rgb(var(--navy-rgb)/0.28)] hover:bg-gold hover:text-navy hover:border-gold active:scale-[0.97] items-center justify-center transition-[background-color,color,border-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
       >
         <ChevronLeft
           size={18}
@@ -164,7 +162,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
         type="button"
         onClick={nextSlide}
         aria-label="Next slide"
-        className="group flex absolute right-2.5 sm:right-4 md:right-6 top-[36%] sm:top-1/2 -translate-y-1/2 z-20 w-9 h-10 sm:w-10 sm:h-12 md:w-11 md:h-14 rounded-xl bg-navy/45 backdrop-blur-md border border-white/20 text-white/90 shadow-[0_8px_24px_rgba(7,20,38,0.28)] hover:bg-gold hover:text-navy hover:border-gold active:scale-[0.97] items-center justify-center transition-[background-color,color,border-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        className="group flex absolute right-2.5 sm:right-4 md:right-6 top-[36%] sm:top-1/2 -translate-y-1/2 z-20 w-9 h-10 sm:w-10 sm:h-12 md:w-11 md:h-14 rounded-xl bg-navy/45 backdrop-blur-md border border-white/20 text-white/90 shadow-[0_8px_24px_rgb(var(--navy-rgb)/0.28)] hover:bg-gold hover:text-navy hover:border-gold active:scale-[0.97] items-center justify-center transition-[background-color,color,border-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
       >
         <ChevronRight
           size={18}
@@ -179,7 +177,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
         className="relative z-10 max-w-5xl mx-auto w-full space-y-3.5 sm:space-y-5 [@media(max-height:680px)]:space-y-3"
       >
         <div className="text-center max-w-3xl mx-auto">
-          <h1 className="font-serif-display font-medium leading-[1.04] tracking-[-0.02em] text-white [text-shadow:0_2px_18px_rgba(7,20,38,0.65)]">
+          <h1 className="font-serif-display font-medium leading-[1.04] tracking-[-0.02em] text-white [text-shadow:0_2px_18px_rgb(var(--navy-rgb)/0.65)]">
             <span className="block text-lg sm:text-3xl md:text-3xl lg:text-4xl [@media(max-height:680px)]:text-2xl text-white/95">
               WHERE POTENTIAL
             </span>

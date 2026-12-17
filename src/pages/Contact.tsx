@@ -211,7 +211,7 @@ const Contact: React.FC = () => {
                 href="https://wa.me/919876543210"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 h-10 bg-gold text-navy text-[13px] font-medium px-4 rounded-lg hover:bg-gold-light transition-colors duration-150"
+                className="inline-flex items-center gap-2 h-10 bg-gold text-navy text-[13px] font-medium px-4 rounded-lg hover:bg-gold/90 transition-colors duration-150"
               >
                 <MessageCircle size={15} strokeWidth={1.5} />
                 <span>Chat on WhatsApp</span>
@@ -398,13 +398,12 @@ const Contact: React.FC = () => {
                         onBlur={handleBlur}
                         maxLength={1000}
                         placeholder="Tell us how we can help you"
-                        className={`w-full border px-3 py-2.5 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 min-h-[120px] resize-y ${
-                          touched.message && errors.message
-                            ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy'
-                            : formData.message.trim().length > 0
+                        className={`w-full border px-3 py-2.5 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 min-h-[120px] resize-y ${touched.message && errors.message
+                          ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy'
+                          : formData.message.trim().length > 0
                             ? 'border-emerald-600 focus:border-emerald-600 bg-emerald-50/15 text-navy'
                             : 'border-bordercream focus:border-teal bg-white text-navy'
-                        }`}
+                          }`}
                       />
                       {touched.message && errors.message && (
                         <p className="text-xs text-rose-600 flex items-center gap-1.5">
@@ -416,7 +415,7 @@ const Contact: React.FC = () => {
 
                     <button
                       type="submit"
-                      className="w-full h-11 bg-navy text-white font-medium text-sm rounded-lg hover:bg-navy-light transition-colors duration-150 mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                      className="w-full h-11 bg-navy text-white font-medium text-sm rounded-lg hover:bg-navy/90 transition-colors duration-150 mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                     >
                       Send message
                     </button>
@@ -432,7 +431,7 @@ const Contact: React.FC = () => {
                     transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                     className="text-center py-12 space-y-4"
                   >
-                    <div className="w-12 h-12 bg-teal-light/50 text-teal-dark rounded-full flex items-center justify-center mx-auto">
+                    <div className="w-12 h-12 bg-navy/10 text-navy rounded-full flex items-center justify-center mx-auto">
                       <Check size={22} strokeWidth={1.5} />
                     </div>
                     <h3 className="font-serif-display text-2xl font-medium text-navy">
@@ -464,7 +463,7 @@ const Contact: React.FC = () => {
               </div>
               <Link
                 to="/admissions"
-                className="inline-flex items-center gap-2 h-10 bg-gold text-navy font-medium text-[13px] px-5 rounded-lg hover:bg-gold-light transition-colors duration-150 shrink-0 self-start sm:self-center"
+                className="inline-flex items-center gap-2 h-10 bg-gold text-navy font-medium text-[13px] px-5 rounded-lg hover:bg-gold/90 transition-colors duration-150 shrink-0 self-start sm:self-center"
               >
                 <span>Admission Guidelines</span>
                 <ArrowRight size={14} strokeWidth={1.5} />
@@ -501,7 +500,7 @@ const Contact: React.FC = () => {
             href="https://maps.google.com/?q=Vasai+West,+Maharashtra"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-navy text-white font-medium text-sm hover:bg-navy-light transition-colors duration-150 shrink-0 self-start md:self-center"
+            className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-navy text-white font-medium text-sm hover:bg-navy/90 transition-colors duration-150 shrink-0 self-start md:self-center"
           >
             <span>Open in Google Maps</span>
             <ArrowRight size={16} strokeWidth={1.5} />
@@ -527,7 +526,7 @@ const Contact: React.FC = () => {
                   key={item.name}
                   to={item.path}
                   data-gsap="item"
-                  className="flex items-center gap-3 p-4 sm:p-5 bg-white border border-bordercream rounded-xl text-navy hover:border-gold hover:bg-cream-light transition-colors duration-150 group"
+                  className="flex items-center gap-3 p-4 sm:p-5 bg-white border border-bordercream rounded-xl text-navy hover:border-gold hover:bg-cream transition-colors duration-150 group"
                 >
                   <div className="w-10 h-10 rounded-lg bg-cream border border-bordercream flex items-center justify-center text-teal-dark shrink-0">
                     <Icon size={18} strokeWidth={1.5} />

@@ -101,43 +101,43 @@ const Academics: React.FC = () => {
     image: string;
     imageAlt: string;
   }[] = [
-    {
-      id: 'early',
-      title: 'Early Years',
-      levels: 'Playgroup – Senior KG',
-      desc: 'Play-based discovery, sensory exploration, and the joy of first questions. Where curiosity takes root.',
-      accent: 'border-t-gold',
-      image: '/academics/early-years.webp',
-      imageAlt: 'Young learners exploring wooden geometric shapes with a guiding teacher in Early Years',
-    },
-    {
-      id: 'primary',
-      title: 'Primary',
-      levels: 'Grades 1–5',
-      desc: 'Strong foundations in literacy, numeracy, and inquiry. Where a love of learning deepens and flourishes.',
-      accent: 'border-t-teal',
-      image: '/academics/primary-school.webp',
-      imageAlt: 'Two primary students reading illustrated storybooks together in the sunlit library',
-    },
-    {
-      id: 'middle',
-      title: 'Middle School',
-      levels: 'Grades 6–8',
-      desc: 'Analytical thinking, project-based work, and leadership development. Where identity and ambition form.',
-      accent: 'border-t-gold-dark',
-      image: '/academics/middle-school.webp',
-      imageAlt: 'Middle school students collaborating around a solar-powered community model',
-    },
-    {
-      id: 'secondary',
-      title: 'Secondary',
-      levels: 'Grades 9–12',
-      desc: 'Academic excellence, career pathways, and university preparation. Where futures are intentionally built.',
-      accent: 'border-t-navy',
-      image: '/academics/secondary-school.webp',
-      imageAlt: 'Secondary students discussing design sketches at an easel in the studio',
-    },
-  ];
+      {
+        id: 'early',
+        title: 'Early Years',
+        levels: 'Playgroup – Senior KG',
+        desc: 'Play-based discovery, sensory exploration, and the joy of first questions. Where curiosity takes root.',
+        accent: 'border-t-gold',
+        image: '/academics/early-years.webp',
+        imageAlt: 'Young learners exploring wooden geometric shapes with a guiding teacher in Early Years',
+      },
+      {
+        id: 'primary',
+        title: 'Primary',
+        levels: 'Grades 1–5',
+        desc: 'Strong foundations in literacy, numeracy, and inquiry. Where a love of learning deepens and flourishes.',
+        accent: 'border-t-teal',
+        image: '/academics/primary-school.webp',
+        imageAlt: 'Two primary students reading illustrated storybooks together in the sunlit library',
+      },
+      {
+        id: 'middle',
+        title: 'Middle School',
+        levels: 'Grades 6–8',
+        desc: 'Analytical thinking, project-based work, and leadership development. Where identity and ambition form.',
+        accent: 'border-t-gold-dark',
+        image: '/academics/middle-school.webp',
+        imageAlt: 'Middle school students collaborating around a solar-powered community model',
+      },
+      {
+        id: 'secondary',
+        title: 'Secondary',
+        levels: 'Grades 9–12',
+        desc: 'Academic excellence, career pathways, and university preparation. Where futures are intentionally built.',
+        accent: 'border-t-navy',
+        image: '/academics/secondary-school.webp',
+        imageAlt: 'Secondary students discussing design sketches at an easel in the studio',
+      },
+    ];
 
   const gradeTabs: Record<StageKey, { id: string; name: string }[]> = {
     early: [
@@ -469,9 +469,8 @@ const Academics: React.FC = () => {
                 <div
                   key={card.id}
                   data-gsap="item"
-                  className={`bg-white border rounded-xl overflow-hidden flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 ${
-                    isSelected ? 'border-navy ring-1 ring-navy/20' : 'border-bordercream hover:border-gold'
-                  }`}
+                  className={`bg-white border rounded-xl overflow-hidden flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 ${isSelected ? 'border-navy ring-1 ring-navy/20' : 'border-bordercream hover:border-gold'
+                    }`}
                 >
                   <div>
                     <EditorialPhoto
@@ -490,7 +489,7 @@ const Academics: React.FC = () => {
                           {card.title}
                         </h3>
                         {isSelected && (
-                          <span className="text-[11px] font-medium text-teal-dark bg-teal-light/40 px-2 py-0.5 rounded-md">
+                          <span className="text-[11px] font-medium text-navy bg-navy/10 px-2 py-0.5 rounded-md">
                             Viewing
                           </span>
                         )}
@@ -547,7 +546,7 @@ const Academics: React.FC = () => {
                   className={`h-10 sm:h-11 px-4 text-xs sm:text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                     isSelected
                       ? 'bg-navy text-white'
-                      : 'bg-white text-navy border border-bordercream hover:bg-cream-light'
+                      : 'bg-white text-navy border border-bordercream hover:bg-cream'
                   }`}
                 >
                   {stage.name}
@@ -567,11 +566,10 @@ const Academics: React.FC = () => {
                   aria-selected={isSelected}
                   type="button"
                   onClick={() => setActiveGrade(tab.id)}
-                  className={`h-11 px-4 sm:px-5 text-xs sm:text-[13px] font-medium transition-colors duration-150 border-b-2 -mb-px shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
-                    isSelected
-                      ? 'border-gold-dark text-navy font-semibold'
-                      : 'border-transparent text-muted hover:text-navy'
-                  }`}
+                  className={`h-11 px-4 sm:px-5 text-xs sm:text-[13px] font-medium transition-colors duration-150 border-b-2 -mb-px shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${isSelected
+                    ? 'border-gold-dark text-navy font-semibold'
+                    : 'border-transparent text-muted hover:text-navy'
+                    }`}
                 >
                   {tab.name}
                 </button>
@@ -680,7 +678,7 @@ const Academics: React.FC = () => {
                   data-gsap="item"
                   className="bg-white border border-bordercream p-6 rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:border-gold transition-colors duration-150"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-teal-light/40 text-teal-dark flex items-center justify-center mb-4">
+                  <div className="w-10 h-10 rounded-lg bg-navy/10 text-navy flex items-center justify-center mb-4">
                     <Icon size={18} strokeWidth={1.5} />
                   </div>
                   <h3 className="font-serif-display text-xl font-medium text-navy mb-2">{en.title}</h3>

@@ -99,13 +99,13 @@ const Footer: React.FC = () => {
                     if (error) setError('');
                   }}
                   placeholder="Your email address"
-                  className={`flex-1 min-w-0 h-10 bg-navy-light border rounded-lg px-3.5 text-base sm:text-[13px] text-white placeholder-white/45 focus:outline-none transition-colors duration-150 ${
+                  className={`flex-1 min-w-0 h-10 bg-white/[0.06] border rounded-lg px-3.5 text-base sm:text-[13px] text-white placeholder-white/45 focus:outline-none transition-colors duration-150 ${
                     error ? 'border-rose-400 focus:border-rose-400' : 'border-white/15 focus:border-gold'
                   }`}
                 />
                 <button
                   type="submit"
-                  className="h-10 w-10 shrink-0 rounded-lg bg-gold text-navy flex items-center justify-center hover:bg-gold-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="h-10 w-10 shrink-0 rounded-lg bg-gold text-navy flex items-center justify-center hover:bg-gold/90 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   aria-label="Subscribe to newsletter"
                 >
                   {subscribed ? <Check size={16} strokeWidth={1.5} /> : <ArrowRight size={16} strokeWidth={1.5} />}

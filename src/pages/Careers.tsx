@@ -210,7 +210,7 @@ const Careers: React.FC = () => {
                   data-gsap="item"
                   className="bg-white p-6 border border-bordercream border-t-[3px] border-t-gold rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-teal-light/40 text-teal-dark flex items-center justify-center mb-4">
+                  <div className="w-10 h-10 rounded-lg bg-navy/10 text-navy flex items-center justify-center mb-4">
                     <Icon size={18} strokeWidth={1.5} />
                   </div>
                   <h3 className="font-serif-display text-xl font-medium text-navy mb-2">{b.title}</h3>
@@ -252,7 +252,7 @@ const Careers: React.FC = () => {
                 <a
                   href="#apply-faculty"
                   onClick={() => setSelectedRole(job.title)}
-                  className="inline-flex items-center justify-center h-10 bg-navy text-white text-[13px] font-medium px-5 rounded-lg hover:bg-navy-light transition-colors duration-150 self-start sm:self-center shrink-0"
+                  className="inline-flex items-center justify-center h-10 bg-navy text-white text-[13px] font-medium px-5 rounded-lg hover:bg-navy/90 transition-colors duration-150 self-start sm:self-center shrink-0"
                 >
                   Apply for role
                 </a>
@@ -434,13 +434,12 @@ const Careers: React.FC = () => {
                     onBlur={handleBlur}
                     maxLength={1000}
                     placeholder="Tell us how you cultivate curiosity and academic excellence in your classroom"
-                    className={`w-full border px-3 py-2.5 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 resize-y ${
-                      touched.philosophy && errors.philosophy
-                        ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy'
-                        : formData.philosophy.trim().length > 0
+                    className={`w-full border px-3 py-2.5 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 resize-y ${touched.philosophy && errors.philosophy
+                      ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy'
+                      : formData.philosophy.trim().length > 0
                         ? 'border-emerald-600 focus:border-emerald-600 bg-emerald-50/15 text-navy'
                         : 'border-bordercream focus:border-teal bg-white text-navy'
-                    }`}
+                      }`}
                   />
                   {touched.philosophy && errors.philosophy && (
                     <p className="text-xs text-rose-600 flex items-center gap-1.5">
@@ -452,7 +451,7 @@ const Careers: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full h-11 bg-navy text-white font-medium text-sm rounded-lg hover:bg-navy-light transition-colors duration-150 flex items-center justify-center gap-2 mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                  className="w-full h-11 bg-navy text-white font-medium text-sm rounded-lg hover:bg-navy/90 transition-colors duration-150 flex items-center justify-center gap-2 mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                 >
                   <Send size={15} strokeWidth={1.5} />
                   <span>Submit application</span>
@@ -460,7 +459,7 @@ const Careers: React.FC = () => {
               </form>
             ) : (
               <div className="text-center py-10 space-y-4">
-                <div className="w-12 h-12 bg-teal-light/50 text-teal-dark rounded-full flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 bg-navy/10 text-navy rounded-full flex items-center justify-center mx-auto">
                   <Check size={22} strokeWidth={1.5} />
                 </div>
                 <h3 className="font-serif-display text-2xl font-medium text-navy">

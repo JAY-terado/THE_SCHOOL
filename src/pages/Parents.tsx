@@ -220,7 +220,7 @@ const Parents: React.FC = () => {
                   className="bg-white p-6 border border-bordercream rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-lg bg-teal-light/40 text-teal-dark flex items-center justify-center mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-navy/10 text-navy flex items-center justify-center mb-4">
                       <Icon size={18} strokeWidth={1.5} />
                     </div>
                     <h3 className="font-serif-display text-xl font-medium text-navy mb-2">{item.title}</h3>
@@ -285,7 +285,7 @@ const Parents: React.FC = () => {
               <div
                 key={testi.author}
                 data-gsap="item"
-                className="bg-navy-light border border-white/12 p-6 border-t-[3px] border-t-gold rounded-xl flex flex-col justify-between"
+                className="bg-white/[0.04] border border-white/15 p-6 border-t-[3px] border-t-gold rounded-xl flex flex-col justify-between"
               >
                 <p className="text-white/85 text-sm leading-relaxed mb-6">
                   {testi.quote}
@@ -332,9 +332,8 @@ const Parents: React.FC = () => {
                     <ChevronDown
                       size={18}
                       strokeWidth={1.5}
-                      className={`text-muted shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-navy' : ''
-                      }`}
+                      className={`text-muted shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-navy' : ''
+                        }`}
                     />
                   </button>
                   <AnimatePresence initial={false}>

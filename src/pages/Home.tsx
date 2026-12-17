@@ -117,7 +117,7 @@ const Home: React.FC = () => {
       levels: 'Playgroup · Nursery · Jr KG · Sr KG',
       desc: 'Play-based discovery, sensory richness, and joyful beginnings—where curiosity is born.',
       cardClass: 'bg-white border-bordercream hover:border-gold lg:min-h-[268px] xl:min-h-[296px]',
-      badgeClass: 'bg-cream text-gold-dark',
+      badgeClass: 'bg-cream text-navy',
       numClass: 'text-muted/60',
       titleClass: 'text-navy',
       descClass: 'text-muted',
@@ -130,12 +130,12 @@ const Home: React.FC = () => {
       stage: 'Primary School',
       levels: 'Grades 1–5',
       desc: 'Strong foundations in literacy, numeracy, and inquiry—where a love of learning deepens.',
-      cardClass: 'bg-cream border-[#DDD5C7] hover:border-gold lg:min-h-[308px] xl:min-h-[348px]',
-      badgeClass: 'bg-[#EAE1CE] text-gold-dark',
+      cardClass: 'bg-cream border-[var(--cream-border-warm)] hover:border-gold lg:min-h-[308px] xl:min-h-[348px]',
+      badgeClass: 'bg-[var(--cream-badge)] text-navy',
       numClass: 'text-muted/60',
       titleClass: 'text-navy',
       descClass: 'text-muted',
-      footerBorderClass: 'border-[#DDD5C7]',
+      footerBorderClass: 'border-[var(--cream-border-warm)]',
       ctaClass: 'text-teal-dark group-hover:text-navy',
       tag: 'primary',
     },
@@ -144,7 +144,7 @@ const Home: React.FC = () => {
       stage: 'Middle School',
       levels: 'Grades 6–8',
       desc: 'Analytical thinking, project-based learning, and leadership—where identity and ambition form.',
-      cardClass: 'bg-teal-dark border-teal-dark hover:border-gold/80 lg:min-h-[348px] xl:min-h-[400px]',
+      cardClass: 'bg-navy border-navy hover:border-gold/80 lg:min-h-[348px] xl:min-h-[400px]',
       badgeClass: 'bg-white/15 text-cream-light',
       numClass: 'text-white/50',
       titleClass: 'text-white',
@@ -276,7 +276,7 @@ const Home: React.FC = () => {
             <div className="pt-1">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2.5 h-11 px-6 rounded-full bg-navy text-white font-medium text-[13px] hover:bg-navy-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="inline-flex items-center gap-2.5 h-11 px-6 rounded-full bg-navy text-white font-medium text-[13px] hover:bg-navy/90 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
               >
                 <span>Our Story &amp; Philosophy</span>
                 <ArrowRight size={15} strokeWidth={1.5} />
@@ -302,7 +302,7 @@ const Home: React.FC = () => {
               </div>
 
               {/* White-Framed Philosophy Photography */}
-              <div className="relative z-10 bg-white p-2 sm:p-2.5 rounded-2xl shadow-[0_16px_40px_rgba(11,31,58,0.14)]">
+              <div className="relative z-10 bg-white p-2 sm:p-2.5 rounded-2xl shadow-[0_16px_40px_rgb(var(--navy-rgb)/0.14)]">
                 <div className="aspect-[4/3] w-full rounded-xl overflow-hidden">
                   <img
                     src="/home/our-philosophy.webp"
@@ -356,7 +356,7 @@ const Home: React.FC = () => {
                 <div
                   key={pillar.title}
                   data-gsap="item"
-                  className="group px-5 sm:px-7 xl:px-10 py-7 lg:py-9 border-b border-[#D9D2C4] transition-colors duration-300 hover:bg-cream-light focus-within:bg-cream-light motion-reduce:transition-none sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0"
+                  className="group px-5 sm:px-7 xl:px-10 py-7 lg:py-9 border-b border-[var(--cream-rule)] transition-colors duration-300 hover:bg-cream-light focus-within:bg-cream-light motion-reduce:transition-none sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0"
                 >
                   <span className="block w-7 h-0.5 bg-gold mb-4 lg:mb-[18px] transition-[width] duration-300 group-hover:w-14 motion-reduce:transition-none" />
                   <Icon size={28} strokeWidth={1.25} className="text-gold-dark mb-5 lg:mb-[26px]" />
@@ -383,11 +383,11 @@ const Home: React.FC = () => {
         >
           <path
             d="M 0 430 C 420 430, 820 225, 1440 195 L 1440 720 L 0 720 Z"
-            fill="#F4EFE6"
+            fill="var(--cream-contour)"
           />
           <path
             d="M 0 555 C 480 545, 920 345, 1440 295 L 1440 720 L 0 720 Z"
-            fill="#EDE5D6"
+            fill="var(--cream-warm)"
             fillOpacity="0.6"
           />
         </svg>
@@ -428,7 +428,7 @@ const Home: React.FC = () => {
                 key={prog.tag}
                 to={`/academics#${prog.tag}`}
                 data-gsap="item"
-                className={`group p-6 border rounded-2xl flex flex-col justify-between min-h-[248px] transition-[transform,border-color,box-shadow] duration-200 ease-smooth hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(11,31,58,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold motion-reduce:transition-none ${prog.cardClass}`}
+                className={`group p-6 border rounded-2xl flex flex-col justify-between min-h-[248px] transition-[transform,border-color,box-shadow] duration-200 ease-smooth hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgb(var(--navy-rgb)/0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold motion-reduce:transition-none ${prog.cardClass}`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-5">
@@ -497,7 +497,7 @@ const Home: React.FC = () => {
             </div>
             <Link
               to="/infrastructure"
-              className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-white border border-bordercream text-navy font-medium text-sm hover:border-navy/40 hover:bg-cream-light transition-colors duration-150 self-start md:self-auto shrink-0"
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-white border border-bordercream text-navy font-medium text-sm hover:border-navy/40 hover:bg-cream transition-colors duration-150 self-start md:self-auto shrink-0"
             >
               <span>Tour Our Facilities</span>
               <ArrowRight size={16} strokeWidth={1.5} />

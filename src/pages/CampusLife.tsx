@@ -231,7 +231,7 @@ const CampusLife: React.FC = () => {
               </p>
             </div>
 
-            <div data-gsap="item" className="bg-teal-dark text-white p-6 border-l-4 border-teal-light rounded-xl">
+            <div data-gsap="item" className="bg-navy text-white p-6 border-l-4 border-gold rounded-xl">
               <h3 className="font-serif-display text-xl font-medium text-white mb-1.5">
                 House System
               </h3>

@@ -219,7 +219,7 @@ const Facilities: React.FC = () => {
                   className={`h-10 sm:h-11 px-4 sm:px-5 text-xs sm:text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                     isSelected
                       ? 'bg-navy text-white'
-                      : 'bg-white text-navy border border-bordercream hover:bg-cream-light'
+                      : 'bg-white text-navy border border-bordercream hover:bg-cream'
                   }`}
                 >
                   {tab.name}
@@ -276,7 +276,7 @@ const Facilities: React.FC = () => {
                   >
                     <div className="space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-teal-light/40 text-teal-dark flex items-center justify-center shrink-0">
+                        <div className="w-10 h-10 rounded-lg bg-navy/10 text-navy flex items-center justify-center shrink-0">
                           <Icon size={18} strokeWidth={1.5} />
                         </div>
                         <span className="text-xs font-mono text-teal-dark bg-cream border border-bordercream px-2.5 py-1 rounded-md tabular-nums">
@@ -344,7 +344,7 @@ const Facilities: React.FC = () => {
                   data-gsap="item"
                   className="bg-white p-6 border border-bordercream rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] space-y-3"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-teal-light/40 text-teal-dark flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-lg bg-navy/10 text-navy flex items-center justify-center">
                     <Icon size={18} strokeWidth={1.5} />
                   </div>
                   <h3 className="font-serif-display text-lg font-medium text-navy">{std.name}</h3>

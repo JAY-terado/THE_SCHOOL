@@ -231,7 +231,7 @@ const Admissions: React.FC = () => {
                   data-gsap="item"
                   className="bg-white border border-bordercream p-6 rounded-xl hover:border-gold transition-colors duration-150 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-teal-light/40 text-teal-dark flex items-center justify-center mb-4">
+                  <div className="w-10 h-10 rounded-lg bg-navy/10 text-navy flex items-center justify-center mb-4">
                     <Icon size={18} strokeWidth={1.5} />
                   </div>
                   <h3 className="font-serif-display text-xl font-medium text-navy mb-2">{pillar.title}</h3>
@@ -575,13 +575,12 @@ const Admissions: React.FC = () => {
                       onBlur={handleBlur}
                       maxLength={1000}
                       placeholder="Tell us anything that would help us support your child better"
-                      className={`w-full border px-3 py-2.5 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 min-h-[100px] resize-y ${
-                        touched.message && errors.message
-                          ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy'
-                          : formData.message.trim().length > 0
+                      className={`w-full border px-3 py-2.5 text-base sm:text-[13px] rounded-lg focus:outline-none transition-colors duration-150 min-h-[100px] resize-y ${touched.message && errors.message
+                        ? 'border-rose-400 focus:border-rose-500 bg-rose-50/20 text-navy'
+                        : formData.message.trim().length > 0
                           ? 'border-emerald-600 focus:border-emerald-600 bg-emerald-50/15 text-navy'
                           : 'border-bordercream focus:border-teal bg-white text-navy'
-                      }`}
+                        }`}
                     />
                     {touched.message && errors.message && (
                       <p className="text-xs text-rose-600 flex items-center gap-1.5">
@@ -593,7 +592,7 @@ const Admissions: React.FC = () => {
 
                   <button
                     type="submit"
-                    className="w-full h-11 bg-navy text-white font-medium text-sm rounded-lg hover:bg-navy-light transition-colors duration-150 mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                    className="w-full h-11 bg-navy text-white font-medium text-sm rounded-lg hover:bg-navy/90 transition-colors duration-150 mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                   >
                     Submit enquiry
                   </button>
@@ -609,7 +608,7 @@ const Admissions: React.FC = () => {
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   className="text-center py-12 space-y-4"
                 >
-                  <div className="w-12 h-12 bg-teal-light/50 text-teal-dark rounded-full flex items-center justify-center mx-auto">
+                  <div className="w-12 h-12 bg-navy/10 text-navy rounded-full flex items-center justify-center mx-auto">
                     <Check size={22} strokeWidth={1.5} />
                   </div>
                   <h3 className="font-serif-display text-2xl font-medium text-navy">
@@ -706,9 +705,8 @@ const Admissions: React.FC = () => {
                     <ChevronDown
                       size={18}
                       strokeWidth={1.5}
-                      className={`text-muted shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-navy' : ''
-                      }`}
+                      className={`text-muted shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-navy' : ''
+                        }`}
                     />
                   </button>
                   <AnimatePresence initial={false}>

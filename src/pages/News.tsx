@@ -148,7 +148,7 @@ const News: React.FC = () => {
           <button
             type="button"
             onClick={() => setSelectedArticle(item)}
-            className="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-navy text-white font-medium text-[13px] hover:bg-navy-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-navy text-white font-medium text-[13px] hover:bg-navy/90 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <span>Read dispatch</span>
             <ArrowRight size={14} strokeWidth={1.5} />
@@ -203,7 +203,7 @@ const News: React.FC = () => {
                   className={`h-10 px-4 text-xs sm:text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                     isSelected
                       ? 'bg-navy text-white'
-                      : 'bg-white text-navy border border-bordercream hover:bg-cream-light'
+                      : 'bg-white text-navy border border-bordercream hover:bg-cream'
                   }`}
                 >
                   {tag}
@@ -240,7 +240,7 @@ const News: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(leadArticle)}
-                  className="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-navy text-white font-medium text-[13px] hover:bg-navy-light transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-navy text-white font-medium text-[13px] hover:bg-navy/90 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <span>Read full dispatch</span>
                   <ArrowRight size={14} strokeWidth={1.5} />
@@ -312,7 +312,7 @@ const News: React.FC = () => {
           </div>
           <Link
             to="/contact"
-            className="inline-flex items-center justify-center h-10 bg-gold text-navy font-medium text-[13px] px-5 rounded-lg hover:bg-gold-light transition-colors duration-150 shrink-0 self-start sm:self-center"
+            className="inline-flex items-center justify-center h-10 bg-gold text-navy font-medium text-[13px] px-5 rounded-lg hover:bg-gold/90 transition-colors duration-150 shrink-0 self-start sm:self-center"
           >
             Contact Media Desk
           </Link>
@@ -342,7 +342,7 @@ const News: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98, y: 10 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="relative bg-offwhite w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] overflow-y-auto rounded-2xl border border-bordercream shadow-[0_16px_48px_rgba(11,31,58,0.22)] z-10 my-auto"
+              className="relative bg-offwhite w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] overflow-y-auto rounded-2xl border border-bordercream shadow-[0_16px_48px_rgb(var(--navy-rgb)/0.22)] z-10 my-auto"
             >
               <div className="h-1 w-full bg-gold" />
               <button
@@ -377,7 +377,7 @@ const News: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSelectedArticle(null)}
-                    className="h-10 px-5 rounded-lg bg-navy text-white text-[13px] font-medium hover:bg-navy-light transition-colors duration-150"
+                    className="h-10 px-5 rounded-lg bg-navy text-white text-[13px] font-medium hover:bg-navy/90 transition-colors duration-150"
                   >
                     Close
                   </button>

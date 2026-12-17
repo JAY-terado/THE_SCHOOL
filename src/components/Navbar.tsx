@@ -63,7 +63,7 @@ const Navbar: React.FC = () => {
     <header
       className={`sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-200 ${
         isScrolled
-          ? 'bg-navy/95 backdrop-blur-md border-b-gold/25 shadow-[0_8px_24px_rgba(7,20,38,0.22)]'
+          ? 'bg-navy/95 backdrop-blur-md border-b-gold/25 shadow-[0_8px_24px_rgb(var(--navy-rgb)/0.22)]'
           : 'bg-navy border-b-white/10'
       }`}
     >
@@ -115,7 +115,7 @@ const Navbar: React.FC = () => {
 
             <Link
               to="/contact"
-              className="h-9 px-3 xl:px-4 inline-flex items-center bg-gold text-navy font-medium text-xs xl:text-[13px] rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-gold-light active:scale-[0.98] transition-[background-color,transform] duration-150 shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="h-9 px-3 xl:px-4 inline-flex items-center bg-gold text-navy font-medium text-xs xl:text-[13px] rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-gold/90 active:scale-[0.98] transition-[background-color,transform] duration-150 shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Contact Us
             </Link>
@@ -175,7 +175,7 @@ const Navbar: React.FC = () => {
                 <Link
                   to="/contact"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center h-11 px-4 text-sm font-medium rounded-lg bg-gold text-navy hover:bg-gold-light transition-colors duration-150"
+                  className="flex items-center justify-center h-11 px-4 text-sm font-medium rounded-lg bg-gold text-navy hover:bg-gold/90 transition-colors duration-150"
                 >
                   Contact Us
                 </Link>
