@@ -22,7 +22,7 @@ const CampusLife: React.FC = () => {
   const clubs = [
     {
       icon: Cpu,
-      title: 'Robotics & STEM Club',
+      title: 'Robotics & STEAM Club',
       desc: 'Build, code, and compete. Students design robots, participate in inter-school challenges, and explore engineering through hands-on making.',
     },
     {

@@ -37,9 +37,9 @@ const Careers: React.FC = () => {
     },
     {
       title: 'Head of Robotics, AI & Computational Inquiry',
-      dept: 'STEM & Innovation Lab',
+      dept: 'STEAM & Innovation Lab',
       type: 'Full-time',
-      experience: 'B.Tech / M.Sc with hands-on STEM coaching experience',
+      experience: 'B.Tech / M.Sc with hands-on STEAM coaching experience',
     },
     {
       title: 'Performing Arts & Visual Expression Mentor',

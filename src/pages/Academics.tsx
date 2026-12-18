@@ -105,7 +105,7 @@ const Academics: React.FC = () => {
       {
         id: 'early',
         title: 'Early Years',
-        levels: 'Playgroup – Senior KG',
+        levels: 'Playgroup · Nursery · Jr KG · Sr KG',
         desc: 'Play-based discovery, sensory exploration, and the joy of first questions. Where curiosity takes root.',
         accent: 'border-t-gold',
         image: '/academics/early-years.webp',
@@ -293,7 +293,7 @@ const Academics: React.FC = () => {
           { name: 'Science', desc: 'Ecosystems, food webs, human body systems, the water cycle, light and sound.' },
           { name: 'Social Studies', desc: 'Ancient civilisations, Indian history, government structures, economic concepts.' },
           { name: 'Third Language', desc: 'Introduction to Sanskrit or regional language with basic vocabulary and grammar.' },
-          { name: 'STEM Integration', desc: 'Design challenges, building bridges, coding with Scratch, STEM problem-solving.' },
+          { name: 'STEAM Integration', desc: 'Design challenges, building bridges, coding with Scratch, STEAM problem-solving.' },
         ],
         skills: ['Critical analysis', 'Data interpretation', 'Creative problem-solving', 'Historical thinking', 'Scratch coding'],
       },
@@ -432,7 +432,7 @@ const Academics: React.FC = () => {
   };
 
   const enrichment = [
-    { icon: Cpu, title: 'STEM & Robotics', desc: 'Dedicated robotics lab, coding from Grade 1, science exhibitions, and innovation challenges across all grades.' },
+    { icon: Cpu, title: 'STEAM & Robotics', desc: 'Dedicated robotics lab, coding from Grade 1, science exhibitions, and innovation challenges across all grades.' },
     { icon: Palette, title: 'Arts Integration', desc: 'Music, visual arts, dance, and drama woven into academics—not treated as extras, but as modes of deep learning.' },
     { icon: Trophy, title: 'Sports & Fitness', desc: 'Structured sports programme across all ages—athletics, team sports, yoga, and physical education with qualified coaches.' },
     { icon: Globe, title: 'Global Perspectives', desc: 'MUN, international exchange awareness, global issues curriculum, and multilingual education throughout the journey.' },
@@ -448,7 +448,7 @@ const Academics: React.FC = () => {
         eyebrow="Academic Excellence with Purpose"
         title="Learning designed for"
         titleAccent="real life"
-        description="A comprehensive academic roadmap from early childhood to Grade 12, mapping every milestone with clarity and academic intent."
+        description="A complete grade-by-grade roadmap from Playgroup through Grade 12 so you always know exactly what your child is learning, and why."
       />
 
       {/* ── FOUR STAGES OVERVIEW ── */}
@@ -525,7 +525,7 @@ const Academics: React.FC = () => {
               What your child learns at every stage
             </h2>
             <p className="text-muted text-sm leading-relaxed">
-              Select a stage and grade below to inspect core subjects, key skills, and developmental milestones.
+              Click any stage or grade below to see a detailed breakdown of subjects, key skills, and learning milestones — designed to give parents full visibility into their child's educational journey.
             </p>
           </div>
 

@@ -11,14 +11,14 @@ const About: React.FC = () => {
   const pageRef = useRef<HTMLDivElement | null>(null);
   useGsapReveal(pageRef);
   const values = [
-    { num: '01', title: 'Excellence', desc: 'Striving for the highest standards in academics, character, creativity, and personal growth.' },
-    { num: '02', title: 'Integrity', desc: 'Cultivating honesty, responsibility, and ethical behaviour in every child, every day.' },
-    { num: '03', title: 'Curiosity', desc: 'Inspiring children to question, explore, discover, and develop a lifelong love of learning.' },
-    { num: '04', title: 'Compassion', desc: 'Encouraging empathy, kindness, inclusion, and genuine respect for every individual.' },
-    { num: '05', title: 'Creativity', desc: 'Nurturing imagination, innovation, and the confidence to think independently.' },
-    { num: '06', title: 'Resilience', desc: 'Teaching children to embrace challenges with courage, patience, and a growth mindset.' },
-    { num: '07', title: 'Collaboration', desc: 'Building communication skills and a spirit of community through teamwork and shared purpose.' },
-    { num: '08', title: 'Holistic Growth', desc: 'Equal focus on intellectual, emotional, physical, social, and creative development.' },
+    { icon: '/icons/excellence.svg', title: 'Excellence', desc: 'Striving for the highest standards in academics, character, creativity, and personal growth.' },
+    { icon: '/icons/integrity.svg', title: 'Integrity', desc: 'Cultivating honesty, responsibility, and ethical behaviour in every child, every day.' },
+    { icon: '/icons/curiosity.svg', title: 'Curiosity', desc: 'Inspiring children to question, explore, discover, and develop a lifelong love of learning.' },
+    { icon: '/icons/compassion.svg', title: 'Compassion', desc: 'Encouraging empathy, kindness, inclusion, and genuine respect for every individual.' },
+    { icon: '/icons/creativity.svg', title: 'Creativity', desc: 'Nurturing imagination, innovation, and the confidence to think independently.' },
+    { icon: '/icons/resilience.svg', title: 'Resilience', desc: 'Teaching children to embrace challenges with courage, patience, and a growth mindset.' },
+    { icon: '/icons/collaboration.svg', title: 'Collaboration', desc: 'Building communication skills and a spirit of community through teamwork and shared purpose.' },
+    { icon: '/icons/holistic-growth.svg', title: 'Holistic Growth', desc: 'Equal focus on intellectual, emotional, physical, social, and creative development.' },
   ];
 
   const philosophy = [
@@ -77,7 +77,7 @@ const About: React.FC = () => {
                 Intellectual &amp; Physical Mastery
               </h3>
               <p className="text-muted text-[13px] leading-relaxed">
-                Balancing cognitive agility and STEM innovation with sportsmanship and physical grit.
+                Balancing cognitive agility and STEAM innovation with sportsmanship and physical grit.
               </p>
             </div>
           </div>
@@ -255,25 +255,46 @@ const About: React.FC = () => {
             </div>
           </div>
 
-          <div className="max-w-md mb-8">
-            <h3 className="font-serif-display text-2xl font-medium text-navy mb-2">Core Values</h3>
-            <p className="text-muted text-sm leading-relaxed">
-              Eight enduring standards that define our culture, scholarship, and community.
-            </p>
-          </div>
+          <div className="pt-8 border-t border-bordercream/80">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+              <h3 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                Core Values
+              </h3>
+              <p className="text-muted text-sm sm:text-[15px] leading-relaxed max-w-md md:text-right">
+                Eight enduring standards that define our culture, scholarship, and community.
+              </p>
+            </div>
 
-          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {values.map((val) => (
-              <div
-                key={val.num}
-                data-gsap="item"
-                className="bg-cream p-6 border border-bordercream border-t-2 border-t-gold rounded-xl"
-              >
-                <span className="font-mono text-xs text-gold tabular-nums block mb-2">{val.num}</span>
-                <h4 className="font-serif-display text-lg font-medium text-navy mb-2">{val.title}</h4>
-                <p className="text-muted text-[13px] leading-relaxed">{val.desc}</p>
-              </div>
-            ))}
+            <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {values.map((val) => (
+                <div
+                  key={val.title}
+                  data-gsap="item"
+                  className="group relative bg-cream/60 hover:bg-cream p-5 sm:p-6 xl:p-7 border border-bordercream hover:border-gold/70 rounded-2xl shadow-[0_1px_2px_rgb(var(--navy-rgb)/0.03)] hover:shadow-[0_12px_28px_rgb(var(--navy-rgb)/0.07)] hover:-translate-y-0.5 transition-[background-color,border-color,box-shadow,transform] duration-300 ease-smooth flex flex-col justify-between overflow-hidden motion-reduce:transition-none motion-reduce:transform-none"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gold origin-left scale-x-0 transition-transform duration-300 ease-smooth group-hover:scale-x-100 motion-reduce:transition-none"
+                  />
+                  <div>
+                    <div className="mb-5">
+                      <img
+                        src={val.icon}
+                        alt=""
+                        aria-hidden="true"
+                        width={48}
+                        height={48}
+                        className="w-12 h-12 rounded-full ring-1 ring-gold/35 shadow-[0_2px_8px_rgb(var(--navy-rgb)/0.04)] transition-transform duration-300 ease-smooth group-hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none"
+                      />
+                    </div>
+                    <h4 className="font-serif-display text-xl xl:text-2xl font-medium text-navy leading-[1.15] mb-2.5">
+                      {val.title}
+                    </h4>
+                    <p className="text-muted text-[13.5px] leading-relaxed">{val.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

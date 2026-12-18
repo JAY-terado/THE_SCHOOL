@@ -28,38 +28,38 @@ const Parents: React.FC = () => {
     {
       icon: BarChart3,
       title: 'Digital Progress Tracking',
-      desc: "Access your child's academic progress, attendance record, homework submissions, and teacher remarks through our parent portal—anytime, from any device.",
-      benefit: 'Stay informed throughout the term, not only at report card time',
+      desc: "Access your child's academic progress, attendance record, homework submissions, and teacher remarks through our secure parent portal — anytime, from any device.",
+      benefit: 'Always know how your child is doing, not just at report card time',
     },
     {
       icon: Users,
       title: 'Parent-Teacher Meetings',
-      desc: 'Scheduled face-to-face PTMs every term, plus the ability to book one-on-one meetings with any teacher through our scheduling system.',
-      benefit: 'Meaningful conversations beyond brief grade reviews',
+      desc: 'Scheduled face-to-face PTMs every term, plus the ability to book one-on-one meetings with any teacher at any time through our online scheduling system.',
+      benefit: 'Meaningful conversations, not just report-reading sessions',
     },
     {
       icon: MessageSquare,
       title: 'Real-Time Communication',
-      desc: 'Direct messaging with class teachers via our parent app, school-wide announcements, and a dedicated WhatsApp channel for urgent updates.',
-      benefit: 'Clear, same-day responses from faculty',
+      desc: 'Direct messaging with class teachers via our parent app, school-wide announcements, and a dedicated WhatsApp channel for urgent communications.',
+      benefit: 'No more wondering — get answers the same day',
     },
     {
       icon: Brain,
       title: 'Parenting Workshops',
-      desc: 'Monthly sessions led by educators and child psychologists covering screen habits, exam composure, emotional regulation, and adolescent development.',
-      benefit: 'Practical frameworks to support your child at home',
+      desc: 'Monthly sessions led by educators, child psychologists, and specialists covering topics like screen time, exam stress, emotional regulation, and adolescent development.',
+      benefit: 'Practical tools to support your child at home',
     },
     {
       icon: Heart,
       title: 'Family Counselling Support',
-      desc: "Our school counsellors are available to parents as well as students when navigating learning or emotional transitions.",
-      benefit: 'Guidance whenever a family needs an experienced ear',
+      desc: "Our school counsellors are available to parents as well as students. If you're navigating a challenge with your child, we're here to help you navigate it together.",
+      benefit: "You don't have to figure it out alone",
     },
     {
       icon: Calendar,
       title: 'Parent Community Events',
-      desc: 'Annual family day, grade-level parent socials, volunteering opportunities, and cultural celebrations where our parent community connects.',
-      benefit: 'Build lasting relationships across families',
+      desc: 'Annual family day, grade-specific parent socials, volunteering opportunities, and celebration events where our parent community connects and grows together.',
+      benefit: 'Build friendships, not just school connections',
     },
   ];
 
@@ -152,7 +152,7 @@ const Parents: React.FC = () => {
         eyebrow="Parent Partnership"
         title="You are not just parents—"
         titleAccent="you are partners"
-        description="The best education happens when school and home work together. Here is how we keep every family informed, involved, and connected."
+        description="At TSE, we believe the best education happens when school and home work together. Here's everything you need to stay informed, involved, and connected."
       />
 
       {/* ── PARTNERSHIP PHILOSOPHY ── */}
@@ -178,21 +178,21 @@ const Parents: React.FC = () => {
             <div data-gsap="item" className="bg-cream p-5 border border-bordercream border-t-[3px] border-t-teal rounded-xl">
               <strong className="text-xs text-teal-dark font-medium block mb-1.5">Our Commitment to You</strong>
               <p className="text-muted text-[13px] leading-relaxed">
-                Transparent, timely communication about your child's progress, wellbeing, and school life.
+                Transparent, timely communication about your child&apos;s progress, wellbeing, and school life — always.
               </p>
             </div>
 
             <div data-gsap="item" className="bg-cream p-5 border border-bordercream border-t-[3px] border-t-gold rounded-xl">
               <strong className="text-xs text-gold font-medium block mb-1.5">Your Role</strong>
               <p className="text-muted text-[13px] leading-relaxed">
-                Attend parent-teacher meetings, engage with school communications, and reinforce values at home.
+                Attend parent-teacher meetings, engage with school communications, and reinforce values and learning at home.
               </p>
             </div>
 
             <div data-gsap="item" className="bg-cream p-5 border border-bordercream border-t-[3px] border-t-navy rounded-xl">
               <strong className="text-xs text-navy font-medium block mb-1.5">Together</strong>
               <p className="text-muted text-[13px] leading-relaxed">
-                When school and home are aligned, children feel secure, motivated, and supported to do their best work.
+                When school and home are aligned, children feel secure, motivated, and supported to become their best selves.
               </p>
             </div>
           </div>

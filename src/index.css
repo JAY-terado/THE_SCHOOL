@@ -71,4 +71,24 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  .animate-highlights-marquee {
+    animation: highlights-marquee 26s linear infinite;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-highlights-marquee {
+      animation: none;
+    }
+  }
+}
+
+@keyframes highlights-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }

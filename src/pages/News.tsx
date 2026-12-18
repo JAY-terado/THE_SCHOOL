@@ -59,10 +59,10 @@ const News: React.FC = () => {
     },
     {
       id: 2,
-      tag: 'STEM & Innovation',
+      tag: 'STEAM & Innovation',
       date: 'November 2, 2025',
       title: 'Inaugural Computational & Robotics Exposition Celebrates Young Inventors',
-      desc: 'Students from Grades 4 through 9 demonstrated self-navigating robotics, environmental sensor networks, and interactive AI models developed in our STEM Makerspace.',
+      desc: 'Students from Grades 4 through 9 demonstrated self-navigating robotics, environmental sensor networks, and interactive AI models developed in our STEAM Makerspace.',
       body: [
         'Over forty student teams from Grades 4 through 9 showcased functional prototypes at TSE’s inaugural Computational and Robotics Exposition.',
         'Highlights included autonomous line-following rovers built with Lego Mindstorms and Arduino controllers, soil moisture alert sensors designed for campus gardens, and early coding projects from our Primary Scratch cohort.',
@@ -70,7 +70,7 @@ const News: React.FC = () => {
       ],
       readTime: '3 min read',
       image: '/campus/robotics-stem.webp',
-      imageAlt: 'Two students assembling and testing an ultrasonic robotics rover in the STEM Makerspace',
+      imageAlt: 'Two students assembling and testing an ultrasonic robotics rover in the STEAM Makerspace',
     },
     {
       id: 3,
@@ -165,7 +165,7 @@ const News: React.FC = () => {
             aspectClass="aspect-[4/3] lg:aspect-auto lg:flex-1"
             objectPosition="object-top"
             framed={false}
-            caption="STEM Makerspace · Autonomous robotics prototype showcase"
+            caption="STEAM Makerspace · Autonomous robotics prototype showcase"
             className="h-full flex flex-col justify-between"
           />
         </div>

@@ -99,7 +99,7 @@ const Facilities: React.FC = () => {
       items: [
         {
           icon: Cpu,
-          name: 'Robotics & STEM Lab',
+          name: 'Robotics & STEAM Lab',
           desc: 'A makerspace equipped with 3D printers, electronics workbench kits, and robotics modules where students learn design thinking and coding.',
           metric: '25+ Robotics Kits',
           features: ['Dual-extruder 3D printer', 'Arduino & Raspberry Pi boards', 'Soldering & assembly zones'],

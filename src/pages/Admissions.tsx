@@ -162,20 +162,24 @@ const Admissions: React.FC = () => {
 
   const faqs = [
     {
+      q: 'What curriculum does The School of Excellence follow?',
+      a: 'We follow the Cambridge International (IGCSE) curriculum, enhanced with our own SOE Learning Framework that integrates 21st century skills, experiential learning, values education, and holistic development across all grades.',
+    },
+    {
       q: 'What is the student-teacher ratio?',
-      a: 'We maintain a low student-teacher ratio to ensure every child receives personalised attention. For Early Years and Primary sections, our ratio is approximately 10:1, and for Middle and Secondary sections, 15:1. This allows teachers to truly know, support, and challenge each learner.',
+      a: 'We maintain a low student-teacher ratio to ensure every child receives personalised attention. For Early Years and Primary sections, our ratio is approximately 10:1, and for Middle and Secondary sections, 15:1. This allows teachers to truly know and support each learner.',
     },
     {
       q: 'Do you provide transport facilities?',
-      a: 'Yes, we offer school bus services across key residential sectors in and around Vasai West. Our buses are GPS-tracked, accompanied by a trained attendant, and operate on fixed, reliable routes. Detailed route plans and safety guidelines are shared during enrolment.',
+      a: 'Yes, we offer school bus services across key residential sectors in and around Vasai West. Our buses are GPS-tracked, accompanied by a trained attendant, and operate on fixed, reliable routes. Please contact our transport coordinator at admissions@schoolofexcellence.edu or +91 98765 43210 for route-specific details.',
     },
     {
       q: 'How do you ensure the safety of students on campus?',
-      a: 'Student safety is our highest priority. Our campus is secured with 24/7 CCTV surveillance covering all areas, trained security personnel at all entry and exit gates, a strict visitor verification protocol, a fully equipped medical clinic with a qualified nurse, and regular safety drills. All staff undergo thorough background verification.',
+      a: 'Student safety is our highest priority. Our campus is secured with CCTV surveillance covering all areas, trained security personnel at all entry and exit points, a strict visitor verification policy, a fully equipped medical room with a trained nurse, and regular safety drills. All staff undergo background verification.',
     },
     {
       q: 'What extracurricular activities are available?',
-      a: 'We offer robotics, debate, visual arts, music, dance, drama, coding, eco club, sports, student council, MUN, and more. Every child is encouraged to explore their interests beyond academics—these are considered integral to holistic development.',
+      a: 'We offer a wide range of activities including robotics, debate, visual arts, music, dance, drama, coding, eco club, sports, student council, MUN, and more. Every child is encouraged to explore their interests beyond academics — these are considered integral to holistic development, not optional add-ons.',
     },
     {
       q: 'Is a mid-year admission possible?',
@@ -183,25 +187,49 @@ const Admissions: React.FC = () => {
     },
     {
       q: 'What meal and cafeteria facilities are available?',
-      a: 'Our school cafeteria serves nutritionally balanced, hygienic meals prepared fresh daily. We offer vegetarian options as standard, with special dietary requirements accommodated. Menus are reviewed by a nutrition consultant, and we promote healthy tiffin habits.',
+      a: 'Our school cafeteria serves nutritionally balanced, hygienic meals prepared fresh daily. We offer vegetarian options as standard, with special dietary requirements accommodated. Menus are reviewed by a nutrition consultant. We also promote healthy tiffin habits and regularly educate students about nutrition.',
     },
     {
       q: 'How do you support children with different learning needs?',
-      a: 'We believe every child can learn when properly supported. Our trained special educators, school counsellors, and differentiated learning approach ensure that children with varied learning profiles receive appropriate guidance.',
+      a: 'We believe every child can learn when properly supported. Our trained special educators, school counsellors, and differentiated learning approach ensure children with varied learning profiles — including dyslexia, ADHD, or processing differences — receive the support they need to thrive.',
     },
   ];
 
-  const documentsAll = [
-    "Child's birth certificate (original + copy)",
-    '2 passport-size photographs of the child and 1 each of the parents',
-    'Aadhaar card (child & parents)',
-    'PAN Card (parents)',
-    'Fitness Certificate',
-  ];
-
-  const documentsUpper = [
-    "Previous school's Transfer Certificate (TC)",
-    "Last year's academic report card",
+  const documentGroups = [
+    {
+      title: 'For All Students',
+      borderClass: 'border-t-teal',
+      accentClass: 'text-teal-dark',
+      items: [
+        "Child's birth certificate (original + copy)",
+        '4 passport-size photographs',
+        'Aadhar card (child & parent)',
+        'Address proof',
+        'Medical/immunisation records',
+      ],
+    },
+    {
+      title: 'For Grades 1–12',
+      borderClass: 'border-t-gold',
+      accentClass: 'text-gold',
+      items: [
+        "Previous school's Transfer Certificate (TC)",
+        "Last 2 years' report cards",
+        'Character certificate from previous school',
+        'Any learning assessment reports',
+      ],
+    },
+    {
+      title: 'Additional',
+      borderClass: 'border-t-navy',
+      accentClass: 'text-navy',
+      items: [
+        'Any special needs / support documentation',
+        'Sports or arts achievement certificates',
+        'Completed application form',
+        'Registration fee (as advised)',
+      ],
+    },
   ];
 
   return (
@@ -210,16 +238,17 @@ const Admissions: React.FC = () => {
         eyebrow="Admissions Open 2027–28"
         title="Begin your child's"
         titleAccent="excellence journey"
-        description="A clear, transparent admissions process designed to help us understand your child—and help you understand us."
+        description="A simple, transparent admissions process designed to help us understand your child and help you understand us."
       />
 
       {/* ── WHY FAMILIES ENTRUST US ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
-            <SectionEyebrow>Why Families Entrust Us</SectionEyebrow>
+            <SectionEyebrow>Why Parents Choose SOE</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              A definitive foundation for a complex world
+              What you&apos;re choosing<br />
+              <span className="italic text-gold font-normal">when you choose us</span>
             </h2>
           </div>
 
@@ -250,13 +279,14 @@ const Admissions: React.FC = () => {
           <div data-gsap="reveal" className="lg:col-span-5 space-y-5">
             <SectionEyebrow>The Process</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              Your Pathway <span className="text-teal-dark font-normal">to Enrolment</span>
+              Five simple steps<br />
+              <span className="italic text-gold font-normal">to enrolment</span>
             </h2>
             <p className="text-muted text-[15px] leading-relaxed">
-              We designed our admissions process to be warm, transparent, and focused on understanding your child as a whole person—not just assessing academic readiness.
+              We&apos;ve designed our admissions process to be warm, transparent, and focused on understanding your child as a whole person — not just assessing academic readiness.
             </p>
             <p className="text-muted text-[15px] leading-relaxed">
-              From your first enquiry to your child's first day, our admissions team guides your family at every step.
+              From your first enquiry to your child&apos;s first day, our admissions team is here to guide you every step of the way.
             </p>
 
             <EditorialPhoto
@@ -634,47 +664,36 @@ const Admissions: React.FC = () => {
 
       {/* ── DOCUMENTS REQUIRED ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <SectionEyebrow>Documents Required</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              What you need to bring
+              What to bring<br />
+              <span className="italic text-gold font-normal">for enrolment</span>
             </h2>
-            <p className="text-muted text-sm leading-relaxed">
-              Please bring self-attested copies of the following documents at the time of verification.
-            </p>
           </div>
 
-          <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div data-gsap="item" className="bg-white p-8 border border-bordercream border-t-[3px] border-t-teal rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
-              <h3 className="font-serif-display text-xl font-medium text-navy mb-5 flex items-center gap-2.5">
-                <FileText size={18} strokeWidth={1.5} className="text-teal-dark" />
-                <span>For All Students</span>
-              </h3>
-              <ul className="space-y-3 text-[13px] text-muted">
-                {documentsAll.map((doc) => (
-                  <li key={doc} className="flex gap-2.5 items-start">
-                    <Check size={15} strokeWidth={1.5} className="text-teal-dark shrink-0 mt-0.5" />
-                    <span>{doc}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div data-gsap="item" className="bg-white p-8 border border-bordercream border-t-[3px] border-t-gold rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
-              <h3 className="font-serif-display text-xl font-medium text-navy mb-5 flex items-center gap-2.5">
-                <FileText size={18} strokeWidth={1.5} className="text-gold" />
-                <span>For Grades 2–12</span>
-              </h3>
-              <ul className="space-y-3 text-[13px] text-muted">
-                {documentsUpper.map((doc) => (
-                  <li key={doc} className="flex gap-2.5 items-start">
-                    <Check size={15} strokeWidth={1.5} className="text-gold shrink-0 mt-0.5" />
-                    <span>{doc}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+            {documentGroups.map((group) => (
+              <div
+                key={group.title}
+                data-gsap="item"
+                className={`bg-white p-6 sm:p-8 border border-bordercream border-t-[3px] ${group.borderClass} rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)]`}
+              >
+                <h3 className="font-serif-display text-xl font-medium text-navy mb-5 flex items-center gap-2.5">
+                  <FileText size={18} strokeWidth={1.5} className={group.accentClass} />
+                  <span>{group.title}</span>
+                </h3>
+                <ul className="space-y-3 text-[13px] text-muted">
+                  {group.items.map((doc) => (
+                    <li key={doc} className="flex gap-2.5 items-start">
+                      <Check size={15} strokeWidth={1.5} className={`${group.accentClass} shrink-0 mt-0.5`} />
+                      <span>{doc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -682,10 +701,11 @@ const Admissions: React.FC = () => {
       {/* ── FAQS ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white" id="faq">
         <div className="max-w-3xl mx-auto">
-          <div className="mb-12 space-y-3">
+          <div className="mb-12 space-y-3 text-center">
             <SectionEyebrow>Frequently Asked Questions</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              Your questions, answered
+              Your questions,<br />
+              <span className="italic text-gold font-normal">answered</span>
             </h2>
           </div>
 
