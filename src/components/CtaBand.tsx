@@ -29,7 +29,7 @@ const CtaBand: React.FC<CtaBandProps> = ({
   const bgClass =
     surface === 'cream'
       ? 'bg-cream border-t border-bordercream'
-      : 'bg-white border-t border-bordercream';
+      : 'bg-ivory border-t border-bordercream';
 
   const renderAction = (action: ActionLink, isPrimary: boolean) => {
     const className = isPrimary

@@ -85,7 +85,7 @@ const About: React.FC = () => {
       </section>
 
       {/* ── OUR STORY ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div data-gsap="reveal" className="lg:col-span-7 space-y-5">
             <SectionEyebrow>Our Story</SectionEyebrow>
@@ -154,10 +154,10 @@ const About: React.FC = () => {
       </section>
 
       {/* ── OUR MASCOT ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white border-b border-bordercream">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory border-b border-bordercream">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div data-gsap="reveal" className="lg:col-span-4 flex justify-center">
-            <div className="w-40 h-40 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-full bg-navy flex items-center justify-center p-6 sm:p-8 border-2 border-gold/80 ring-1 ring-gold/30 ring-offset-4 ring-offset-white">
+            <div className="w-40 h-40 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-full bg-navy flex items-center justify-center p-6 sm:p-8 border-2 border-gold/80 ring-1 ring-gold/30 ring-offset-4 ring-offset-ivory">
               <img
                 src="/brand/tse-emblem.webp"
                 alt="The School of Excellence Torch and Laurel Crest"
@@ -230,7 +230,7 @@ const About: React.FC = () => {
       </section>
 
       {/* ── FOUNDATION: MISSION, VISION & VALUES ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <SectionEyebrow>Our Foundation</SectionEyebrow>

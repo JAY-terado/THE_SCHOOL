@@ -190,7 +190,7 @@ const Careers: React.FC = () => {
       />
 
       {/* ── WHY JOIN ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <SectionEyebrow>Faculty Experience</SectionEyebrow>
@@ -264,7 +264,7 @@ const Careers: React.FC = () => {
       </section>
 
       {/* ── APPLICATION FORM ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white" id="apply-faculty">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory" id="apply-faculty">
         <div className="max-w-3xl mx-auto">
           <div className="bg-cream p-6 sm:p-8 md:p-10 border border-bordercream rounded-2xl">
             <SectionEyebrow className="mb-2">Faculty Application</SectionEyebrow>

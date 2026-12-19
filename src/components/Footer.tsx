@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -32,9 +32,9 @@ const Footer: React.FC = () => {
   ];
 
   const socials = [
-    { label: 'Facebook', href: 'https://www.facebook.com' },
-    { label: 'Instagram', href: 'https://www.instagram.com' },
-    { label: 'YouTube', href: 'https://www.youtube.com' },
+    { label: 'Facebook', href: 'https://www.facebook.com', icon: '/icons/facebook.svg' },
+    { label: 'Instagram', href: 'https://www.instagram.com', icon: '/icons/instagram.svg' },
+    { label: 'YouTube', href: 'https://www.youtube.com', icon: '/icons/youtube.svg' },
   ];
 
   return (
@@ -42,7 +42,7 @@ const Footer: React.FC = () => {
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10">
           {/* Brand Column */}
-          <div className="md:col-span-2 lg:col-span-4 space-y-4">
+          <div className="md:col-span-2 lg:col-span-4 flex flex-col items-start">
             <Link
               to="/"
               className="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
@@ -53,24 +53,33 @@ const Footer: React.FC = () => {
                 alt="The School of Excellence"
                 width={254}
                 height={101}
-                className="h-12 sm:h-14 w-auto object-contain transition-opacity duration-150 hover:opacity-90"
+                className="h-16 sm:h-20 lg:h-24 w-auto object-contain transition-opacity duration-150 hover:opacity-90"
               />
             </Link>
 
-            <p className="font-serif-display italic text-gold text-[15px]">
-              Where Potential Becomes Excellence
+            <p className="mt-1 pl-1 text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-gold">
+              FOUNDATION FOR LIFE
             </p>
 
-            <div className="pt-1 flex flex-wrap items-center gap-5 text-[13px]">
+            <div className="mt-5 pl-1 flex items-center gap-5">
               {socials.map((soc) => (
                 <a
                   key={soc.label}
                   href={soc.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-white/65 hover:text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+                  aria-label={soc.label}
+                  title={soc.label}
+                  className="inline-flex items-center justify-center p-1 rounded-md opacity-90 hover:opacity-100 hover:-translate-y-0.5 transition-[opacity,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
-                  {soc.label}
+                  <img
+                    src={soc.icon}
+                    alt=""
+                    aria-hidden="true"
+                    width={24}
+                    height={24}
+                    className="w-6 h-6 object-contain"
+                  />
                 </a>
               ))}
             </div>
@@ -134,7 +143,14 @@ const Footer: React.FC = () => {
                 rel="noreferrer"
                 className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
-                <MessageCircle size={15} strokeWidth={1.75} />
+                <img
+                  src="/icons/whatsapp.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width={16}
+                  height={16}
+                  className="w-4 h-4 object-contain shrink-0"
+                />
                 <span>WhatsApp Us</span>
               </a>
             </div>

@@ -17,7 +17,8 @@ export default {
           DEFAULT: 'rgb(var(--cream-rgb) / <alpha-value>)',
           light: 'var(--white)',
         },
-        offwhite: 'var(--white)',
+        offwhite: 'var(--ivory)',
+        ivory: 'var(--ivory)',
         teal: {
           DEFAULT: 'rgb(var(--navy-rgb) / <alpha-value>)',
           light: 'rgb(var(--navy-rgb) / <alpha-value>)',

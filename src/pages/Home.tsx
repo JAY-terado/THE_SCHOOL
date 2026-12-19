@@ -258,7 +258,7 @@ const Home: React.FC = () => {
       </div>
 
       {/* ── PHILOSOPHY ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white overflow-hidden">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory overflow-hidden">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div data-gsap="reveal" className="lg:col-span-6 space-y-6">
             <SectionEyebrow>Our Philosophy</SectionEyebrow>
@@ -341,7 +341,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── PILLARS ── */}
-        <section className="py-10 sm:py-12 xl:py-16 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+        <section className="py-10 sm:py-12 xl:py-16 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
           <div className="max-w-6xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div className="max-w-2xl space-y-2.5">
@@ -397,7 +397,7 @@ const Home: React.FC = () => {
         </section>
 
         {/* ── PROGRAMMES OVERVIEW ── */}
-        <section className="relative overflow-hidden py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+        <section className="relative overflow-hidden py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
           {/* Smooth layered cream contour planes rising subtly behind the staircase */}
           <svg
             aria-hidden="true"
@@ -491,7 +491,7 @@ const Home: React.FC = () => {
         </section>
 
         {/* ── FACILITIES EXPLORER ── */}
-        <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+        <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
           <div className="max-w-6xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
               <div className="max-w-xl space-y-3">

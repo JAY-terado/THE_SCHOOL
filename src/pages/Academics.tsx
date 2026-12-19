@@ -452,7 +452,7 @@ const Academics: React.FC = () => {
       />
 
       {/* ── FOUR STAGES OVERVIEW ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <SectionEyebrow>Four Stages of Learning</SectionEyebrow>
@@ -656,7 +656,7 @@ const Academics: React.FC = () => {
       </section>
 
       {/* ── BEYOND THE CORE ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <SectionEyebrow>Beyond the Core</SectionEyebrow>

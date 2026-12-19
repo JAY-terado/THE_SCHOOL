@@ -76,7 +76,7 @@ const Layout: React.FC = () => {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="flex flex-col min-h-screen bg-white">
+    <div className="flex flex-col min-h-screen bg-ivory">
       <Navbar />
 
       <main id="main-content" className="flex-grow">

@@ -5,7 +5,7 @@ import SectionEyebrow from '../components/SectionEyebrow';
 
 const NotFound: React.FC = () => {
   return (
-    <section className="py-20 md:py-28 px-4 md:px-8 bg-white">
+    <section className="py-20 md:py-28 px-4 md:px-8 bg-ivory">
       <div className="max-w-xl mx-auto text-center space-y-6">
         <SectionEyebrow className="justify-center">Page Not Found · 404</SectionEyebrow>
         <h1 className="font-serif-display text-3xl sm:text-4xl md:text-5xl font-medium text-navy leading-tight">

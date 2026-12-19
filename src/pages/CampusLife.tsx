@@ -110,7 +110,7 @@ const CampusLife: React.FC = () => {
       />
 
       {/* ── CO-CURRICULAR CLUBS ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-14">
             <div className="lg:col-span-6 space-y-3">
@@ -204,7 +204,7 @@ const CampusLife: React.FC = () => {
       </section>
 
       {/* ── STUDENT LEADERSHIP ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div data-gsap="reveal" className="lg:col-span-6 space-y-5">
             <SectionEyebrow>Student Leadership</SectionEyebrow>

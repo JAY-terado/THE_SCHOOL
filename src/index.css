@@ -8,6 +8,7 @@
 @layer base {
   :root {
     --white: #FFFFFF;
+    --ivory: #F7F5F2;
     --navy: #0B1C34;
     --navy-rgb: 11 28 52;
     --gold: #E6BF6F;
@@ -31,7 +32,8 @@
   }
 
   body {
-    @apply font-sans bg-white text-charcoal antialiased leading-relaxed;
+    @apply font-sans text-charcoal antialiased leading-relaxed;
+    background-color: var(--ivory);
     overflow-x: clip;
   }
 
@@ -70,6 +72,14 @@
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  .bg-ivory {
+    background-color: var(--ivory);
+  }
+
+  .ring-offset-ivory {
+    --tw-ring-offset-color: var(--ivory);
   }
 
   .animate-highlights-marquee {

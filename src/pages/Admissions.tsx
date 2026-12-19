@@ -163,7 +163,7 @@ const Admissions: React.FC = () => {
   const faqs = [
     {
       q: 'What curriculum does The School of Excellence follow?',
-      a: 'We follow the Cambridge International (IGCSE) curriculum, enhanced with our own SOE Learning Framework that integrates 21st century skills, experiential learning, values education, and holistic development across all grades.',
+      a: 'We follow the Cambridge International (IGCSE) curriculum, enhanced with our own TSE Learning Framework that integrates 21st century skills, experiential learning, values education, and holistic development across all grades.',
     },
     {
       q: 'What is the student-teacher ratio?',
@@ -242,10 +242,10 @@ const Admissions: React.FC = () => {
       />
 
       {/* ── WHY FAMILIES ENTRUST US ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
-            <SectionEyebrow>Why Parents Choose SOE</SectionEyebrow>
+            <SectionEyebrow>Why Parents Choose TSE</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               What you&apos;re choosing<br />
               <span className="italic text-gold font-normal">when you choose us</span>
@@ -333,7 +333,7 @@ const Admissions: React.FC = () => {
       </section>
 
       {/* ── ENQUIRY FORM ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white" id="apply">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory" id="apply">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div data-gsap="reveal" className="lg:col-span-5 space-y-5">
             <SectionEyebrow>Apply Now</SectionEyebrow>
@@ -699,7 +699,7 @@ const Admissions: React.FC = () => {
       </section>
 
       {/* ── FAQS ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white" id="faq">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory" id="faq">
         <div className="max-w-3xl mx-auto">
           <div className="mb-12 space-y-3 text-center">
             <SectionEyebrow>Frequently Asked Questions</SectionEyebrow>

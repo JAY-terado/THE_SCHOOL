@@ -1,7 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { startLenis, stopLenis } from '../utils/scroll';
 
 export interface FacilitySpace {
   name: string;
@@ -42,7 +40,7 @@ const FACILITY_SPACES: FacilitySpace[] = [
   {
     name: 'Language Lab',
     cat: 'Academic',
-    purpose: 'Where a second language becomes a living skill.',
+    purpose: 'Where language(s) become a living skill.',
     desc: 'Immersive audio-visual language learning with small-group conversation practice.',
     age: 'Grade 1+',
     tags: ['Languages', 'Communication'],
@@ -244,25 +242,6 @@ const FACILITY_SPACES: FacilitySpace[] = [
 const FacilitiesExplorer: React.FC = () => {
   const [query, setQuery] = useState('');
   const [activeCat, setActiveCat] = useState<'All' | FacilitySpace['cat']>('All');
-  const [selected, setSelected] = useState<FacilitySpace | null>(null);
-
-  useEffect(() => {
-    if (!selected) {
-      startLenis();
-      return;
-    }
-    stopLenis();
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setSelected(null);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      startLenis();
-    };
-  }, [selected]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -350,11 +329,9 @@ const FacilitiesExplorer: React.FC = () => {
       {filtered.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {filtered.map((fac) => (
-            <button
+            <article
               key={fac.name}
-              type="button"
-              onClick={() => setSelected(fac)}
-              className="group text-left bg-white border border-bordercream rounded-xl p-5 sm:p-6 flex flex-col justify-between transition-[border-color,box-shadow,transform] duration-200 ease-smooth hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_10px_24px_rgb(var(--navy-rgb)/0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold motion-reduce:transition-none motion-reduce:transform-none"
+              className="bg-white border border-bordercream rounded-xl p-5 sm:p-6 flex flex-col justify-between transition-[border-color,box-shadow,transform] duration-200 ease-smooth hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_10px_24px_rgb(var(--navy-rgb)/0.07)] motion-reduce:transition-none motion-reduce:transform-none"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2.5">
@@ -365,7 +342,7 @@ const FacilitiesExplorer: React.FC = () => {
                     {fac.age}
                   </span>
                 </div>
-                <h3 className="font-serif-display text-xl font-medium text-navy leading-snug mb-2 group-hover:text-navy/85">
+                <h3 className="font-serif-display text-xl font-medium text-navy leading-snug mb-2">
                   {fac.name}
                 </h3>
                 <p className="font-serif-display italic text-[14.5px] text-charcoal/90 leading-snug mb-4">
@@ -383,7 +360,7 @@ const FacilitiesExplorer: React.FC = () => {
                   </span>
                 ))}
               </div>
-            </button>
+            </article>
           ))}
         </div>
       ) : (
@@ -398,104 +375,6 @@ const FacilitiesExplorer: React.FC = () => {
           </button>
         </div>
       )}
-
-      {/* Facility Details Modal */}
-      <AnimatePresence>
-        {selected && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="facility-modal-title"
-            data-lenis-prevent
-            className="fixed inset-0 z-[100] flex items-start sm:items-center [@media(max-height:680px)]:items-start justify-center p-3 sm:p-6 overflow-y-auto"
-          >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => setSelected(null)}
-              className="fixed inset-0 bg-navy/65 backdrop-blur-sm"
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.98, y: 10 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="relative bg-white w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] overflow-y-auto rounded-2xl border border-bordercream shadow-[0_18px_48px_rgb(var(--navy-rgb)/0.24)] z-10 my-auto"
-            >
-              <div className="h-1 w-full bg-gold sticky top-0 z-20" />
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                aria-label="Close facility details"
-                className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-cream hover:bg-bordercream/70 text-muted hover:text-navy flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-              >
-                <X size={16} strokeWidth={1.5} />
-              </button>
-
-              <div className="p-6 sm:p-8 space-y-5">
-                <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gold block mb-1.5">
-                    {selected.cat}
-                  </span>
-                  <h3
-                    id="facility-modal-title"
-                    className="font-serif-display text-2xl sm:text-3xl font-medium text-navy leading-tight pr-8"
-                  >
-                    {selected.name}
-                  </h3>
-                  <p className="text-xs font-medium text-muted mt-1 tabular-nums">{selected.age}</p>
-                </div>
-
-                <div className="space-y-4 pt-4 border-t border-bordercream">
-                  <div>
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-muted mb-1">
-                      Purpose
-                    </span>
-                    <p className="font-serif-display italic text-base text-navy leading-relaxed">
-                      &ldquo;{selected.purpose}&rdquo;
-                    </p>
-                  </div>
-
-                  <div>
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-muted mb-1">
-                      About this space
-                    </span>
-                    <p className="text-sm text-charcoal/90 leading-relaxed">{selected.desc}</p>
-                  </div>
-
-                  <div>
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-muted mb-2">
-                      Related activities
-                    </span>
-                    <div className="flex flex-wrap gap-2">
-                      {selected.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-xs font-medium px-3 py-1 rounded-full bg-cream text-navy border border-bordercream"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-2 flex justify-end">
-                  <button
-                    type="button"
-                    onClick={() => setSelected(null)}
-                    className="h-10 px-6 rounded-full bg-navy text-white text-xs font-medium hover:bg-navy/90 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                  >
-                    Close
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
     </>
   );
 };

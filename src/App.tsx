@@ -11,7 +11,6 @@ import CampusLife from './pages/CampusLife';
 import Parents from './pages/Parents';
 import Contact from './pages/Contact';
 import Careers from './pages/Careers';
-import News from './pages/News';
 import NotFound from './pages/NotFound';
 
 const App: React.FC = () => {
@@ -29,7 +28,6 @@ const App: React.FC = () => {
             <Route path="campus-life" element={<CampusLife />} />
             <Route path="parents" element={<Parents />} />
             <Route path="careers" element={<Careers />} />
-            <Route path="news" element={<News />} />
             <Route path="contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Route>

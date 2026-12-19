@@ -156,7 +156,7 @@ const Parents: React.FC = () => {
       />
 
       {/* ── PARTNERSHIP PHILOSOPHY ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div data-gsap="reveal" className="lg:col-span-7 space-y-5">
             <SectionEyebrow>Our Partnership Philosophy</SectionEyebrow>
@@ -236,7 +236,7 @@ const Parents: React.FC = () => {
       </section>
 
       {/* ── ACADEMIC YEAR AT A GLANCE ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <SectionEyebrow>Academic Year at a Glance</SectionEyebrow>
@@ -305,7 +305,7 @@ const Parents: React.FC = () => {
       </section>
 
       {/* ── PARENT FAQS ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
         <div className="max-w-3xl mx-auto">
           <div className="mb-12 space-y-3">
             <SectionEyebrow>Parent FAQs</SectionEyebrow>

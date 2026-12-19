@@ -13,7 +13,6 @@ import {
   BookOpen,
   Building2,
   Users,
-  MessageCircle,
 } from 'lucide-react';
 import {
   validateName,
@@ -146,7 +145,7 @@ const Contact: React.FC = () => {
       />
 
       {/* ── CONTACT MAIN ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Info Column */}
           <div data-gsap="reveal" className="lg:col-span-5 space-y-6">
@@ -214,7 +213,14 @@ const Contact: React.FC = () => {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 h-10 bg-gold text-navy text-[13px] font-medium px-4 rounded-lg hover:bg-gold/90 transition-colors duration-150"
               >
-                <MessageCircle size={15} strokeWidth={1.5} />
+                <img
+                  src="/icons/whatsapp-navy.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width={16}
+                  height={16}
+                  className="w-4 h-4 object-contain shrink-0"
+                />
                 <span>Chat on WhatsApp</span>
               </a>
             </div>
@@ -510,7 +516,7 @@ const Contact: React.FC = () => {
       </section>
 
       {/* ── QUICK LINKS GRID ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-white">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-10 space-y-2.5">
             <SectionEyebrow>Looking for something specific?</SectionEyebrow>

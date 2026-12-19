@@ -201,7 +201,7 @@ const Facilities: React.FC = () => {
       />
 
       {/* ── INTERACTIVE FACILITY SHOWCASE ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-offwhite">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div
             role="tablist"
