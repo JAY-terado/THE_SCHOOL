@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
   Check,
-  ArrowRight,
+  ChevronRight,
   BookOpen,
   Compass,
   Layers,
@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
-import EditorialPhoto from '../components/EditorialPhoto';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 import { scrollToTarget } from '../utils/scroll';
 import SectionEyebrow from '../components/SectionEyebrow';
@@ -54,16 +53,21 @@ const Academics: React.FC = () => {
   const initialStage = getStageFromHash(location.hash) ?? 'early';
   const [prevHash, setPrevHash] = useState(location.hash);
   const [activeStage, setActiveStage] = useState<StageKey>(initialStage);
+  const [savedGradeByStage, setSavedGradeByStage] = useState<Record<StageKey, string>>(() => ({
+    ...defaultGradeByStage,
+  }));
   const [activeGrade, setActiveGrade] = useState<string>(defaultGradeByStage[initialStage]);
+  const [legacyStage, setLegacyStage] = useState<StageKey>('early');
+  const [legacyGrade, setLegacyGrade] = useState<string>(defaultGradeByStage.early);
 
-  useGsapReveal(pageRef, `${activeStage}-${activeGrade}`);
+  useGsapReveal(pageRef);
 
   if (location.hash !== prevHash) {
     setPrevHash(location.hash);
     const nextStage = getStageFromHash(location.hash);
     if (nextStage) {
       setActiveStage(nextStage);
-      setActiveGrade(defaultGradeByStage[nextStage]);
+      setActiveGrade(savedGradeByStage[nextStage]);
     }
   }
 
@@ -80,18 +84,21 @@ const Academics: React.FC = () => {
 
   const handleStageChange = (stage: StageKey, shouldScroll = false) => {
     setActiveStage(stage);
-    setActiveGrade(defaultGradeByStage[stage]);
+    setActiveGrade(savedGradeByStage[stage]);
     if (shouldScroll && roadmapRef.current) {
       scrollToTarget(roadmapRef.current, -88);
     }
   };
 
-  const stages: { id: StageKey; name: string }[] = [
-    { id: 'early', name: 'Early Years' },
-    { id: 'primary', name: 'Primary (1–5)' },
-    { id: 'middle', name: 'Middle (6–8)' },
-    { id: 'secondary', name: 'Secondary (9–12)' },
-  ];
+  const handleGradeChange = (gradeId: string) => {
+    setActiveGrade(gradeId);
+    setSavedGradeByStage((prev) => ({ ...prev, [activeStage]: gradeId }));
+  };
+
+  const handleLegacyStageChange = (stage: StageKey) => {
+    setLegacyStage(stage);
+    setLegacyGrade(defaultGradeByStage[stage]);
+  };
 
   const stageCards: {
     id: StageKey;
@@ -441,6 +448,7 @@ const Academics: React.FC = () => {
   ];
 
   const selectedData = roadmapData[activeStage][activeGrade];
+  const legacySelectedData = roadmapData[legacyStage][legacyGrade];
 
   return (
     <div ref={pageRef}>
@@ -451,75 +459,173 @@ const Academics: React.FC = () => {
         description="A complete grade-by-grade roadmap from Playgroup through Grade 12 so you always know exactly what your child is learning, and why."
       />
 
-      {/* ── FOUR STAGES OVERVIEW ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
-        <div className="max-w-6xl mx-auto">
-          <div className="max-w-xl mb-12 space-y-3">
-            <SectionEyebrow>Four Stages of Learning</SectionEyebrow>
-            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              A complete journey, <span className="text-teal-dark font-normal">thoughtfully sequenced</span>
+      {/* ── GRADE-BY-GRADE ROADMAP ── */}
+      <section
+        ref={roadmapRef}
+        className="py-10 sm:py-14 xl:py-20 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory border-b border-bordercream"
+        id="roadmap"
+      >
+        <div className="max-w-[1216px] mx-auto">
+          <header className="mb-4 min-[601px]:mb-[26px]">
+            <div className="mb-2.5">
+              <SectionEyebrow>Grade-by-Grade Roadmap</SectionEyebrow>
+            </div>
+            <h2 className="font-serif-display text-[clamp(25px,6.7vw,32px)] min-[601px]:text-[clamp(32px,3.25vw,48px)] font-normal text-navy leading-[1.18] tracking-[-0.03em]">
+              What your child learns at every stage
             </h2>
-          </div>
+          </header>
 
-          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {stageCards.map((card) => {
-              const isSelected = activeStage === card.id;
-              return (
-                <div
-                  key={card.id}
-                  data-gsap="item"
-                  className={`bg-white border rounded-xl overflow-hidden flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 ${isSelected ? 'border-navy ring-1 ring-navy/20' : 'border-bordercream hover:border-gold'
+          <div className="grid grid-cols-1 min-[901px]:grid-cols-[29%_minmax(0,1fr)] min-[1081px]:grid-cols-[31%_minmax(0,1fr)] gap-4 min-[901px]:gap-[clamp(18px,2.2vw,36px)] items-start [overflow-anchor:none]">
+            {/* Left stage selector */}
+            <div
+              role="group"
+              aria-label="Choose a learning stage"
+              className="grid grid-cols-2 min-[901px]:grid-cols-1 gap-2 min-[601px]:gap-2.5 min-[901px]:gap-3.5 mb-1 min-[601px]:mb-2 min-[901px]:mb-0"
+            >
+              {stageCards.map((card) => {
+                const isSelected = activeStage === card.id;
+                return (
+                  <button
+                    key={card.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => handleStageChange(card.id)}
+                    className={`group grid grid-cols-[33%_1fr] min-[601px]:grid-cols-[30%_1fr_auto] min-[901px]:grid-cols-[36%_1fr_auto] items-center text-left rounded-[9px] min-[601px]:rounded-[13px] border border-l-0 h-[69px] min-[601px]:h-[76px] min-[901px]:h-[100px] min-[1081px]:h-[clamp(110px,10.2vw,139px)] overflow-hidden transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px] ${
+                      isSelected
+                        ? 'bg-navy text-white border-navy shadow-[inset_0_-4px_0_#E6BF6F]'
+                        : 'bg-white text-navy border-[#0b1c3424] hover:border-gold'
                     }`}
-                >
-                  <div>
-                    <EditorialPhoto
+                  >
+                    <img
                       src={card.image}
                       alt={card.imageAlt}
                       width={1200}
                       height={900}
-                      aspectClass="aspect-[4/3]"
-                      objectPosition="object-top"
-                      framed={false}
-                      className="border-b border-bordercream"
+                      className="w-full h-full min-h-0 object-cover object-[50%_40%] rounded-l-[9px] min-[601px]:rounded-l-[13px] row-start-1 self-start"
                     />
-                    <div className={`p-5 xl:p-6 border-t-[3px] ${card.accent}`}>
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <h3 className="font-serif-display text-xl font-medium text-navy">
-                          {card.title}
-                        </h3>
-                        {isSelected && (
-                          <span className="text-[11px] font-medium text-navy bg-navy/10 px-2 py-0.5 rounded-md">
-                            Viewing
-                          </span>
-                        )}
-                      </div>
-                      <span className="block text-xs text-muted font-medium border-b border-bordercream pb-3 mb-4">
+                    <span className="pl-2 pr-1 min-[601px]:pr-0 min-[601px]:pl-[clamp(12px,1.35vw,23px)] min-w-0">
+                      <strong
+                        className={`block leading-[1.25] tracking-[-0.02em] text-[clamp(13px,3.55vw,16px)] font-bold min-[601px]:font-normal min-[601px]:font-serif-display min-[601px]:text-[20px] min-[901px]:text-[clamp(18px,1.55vw,24px)] ${
+                          isSelected ? 'text-white' : 'text-navy'
+                        }`}
+                      >
+                        {card.title}
+                      </strong>
+                      <small
+                        className={`block text-[11px] min-[601px]:text-[12px] min-[1081px]:text-[13px] mt-0.5 min-[901px]:mt-1.5 leading-snug ${
+                          isSelected ? 'text-white/95' : 'text-[#38495e]'
+                        }`}
+                      >
                         {card.levels}
-                      </span>
-                      <p className="text-muted text-[13px] leading-relaxed">{card.desc}</p>
-                    </div>
-                  </div>
-                  <div className="px-5 xl:px-6 pb-5 xl:pb-6">
+                      </small>
+                    </span>
+                    <ChevronRight
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                      className={`hidden min-[601px]:block w-[15px] min-[1081px]:w-[18px] h-[18px] mr-2 min-[1081px]:mr-[15px] shrink-0 ${
+                        isSelected ? 'text-white' : 'text-[#b09360]'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right grade details panel */}
+            <article
+              aria-label="Grade details"
+              className="bg-white rounded-2xl border border-[#0b1c3424] px-3.5 min-[601px]:px-[clamp(19px,2.2vw,32px)] pb-[15px] min-[601px]:pb-[25px] shadow-[0_8px_28px_rgba(11,28,52,0.02)]"
+            >
+              <div
+                role="group"
+                aria-label="Choose a grade"
+                className="flex items-stretch justify-between min-[601px]:justify-start gap-0.5 min-[601px]:gap-0 overflow-x-auto scrollbar-none whitespace-nowrap border-b border-[#0b1c3424]"
+              >
+                {gradeTabs[activeStage].map((tab) => {
+                  const isSelected = activeGrade === tab.id;
+                  return (
                     <button
+                      key={tab.id}
                       type="button"
-                      onClick={() => handleStageChange(card.id, true)}
-                      className="min-h-[36px] text-teal-dark text-[13px] font-medium inline-flex items-center gap-1.5 hover:text-navy text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md"
+                      aria-pressed={isSelected}
+                      onClick={() => handleGradeChange(tab.id)}
+                      className={`relative py-[15px] min-[601px]:pt-[17px] min-[601px]:pb-[15px] px-px min-[601px]:px-[3px] min-[601px]:[&+button]:ml-[clamp(10px,2.15vw,31px)] text-[clamp(11px,3.25vw,14px)] min-[601px]:text-[15px] shrink-0 transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px] after:content-[''] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[3px] after:bg-[#b09360] after:transition-opacity after:duration-150 ${
+                        isSelected
+                          ? 'text-navy font-bold after:opacity-100'
+                          : 'text-[#38495e] font-normal hover:text-navy after:opacity-0 hover:after:opacity-60'
+                      }`}
                     >
-                      <span>View roadmap</span>
-                      <ArrowRight size={14} strokeWidth={1.5} />
+                      {tab.name}
                     </button>
+                  );
+                })}
+              </div>
+
+              <div aria-live="polite" aria-atomic="true">
+                <h3 className="font-serif-display text-[25px] min-[601px]:text-[32px] font-normal text-navy leading-[1.18] tracking-[-0.03em] mt-4 min-[601px]:mt-5 mb-[3px]">
+                  {selectedData.title}
+                </h3>
+                <p className="text-[#38495e] text-[13px] min-[601px]:text-[15px]">
+                  {selectedData.subtitle}
+                </p>
+              </div>
+
+              <h4 className="font-serif-display text-[19px] min-[601px]:text-[21px] font-normal text-navy tracking-[-0.02em] mt-[17px] min-[601px]:mt-5 mb-2.5 min-[601px]:mb-[13px]">
+                Core curriculum areas
+              </h4>
+
+              <div className="grid grid-cols-1 min-[601px]:grid-cols-2 min-[1081px]:grid-cols-3 gap-y-[11px] min-[601px]:gap-y-[18px] min-[601px]:gap-x-[22px]">
+                {selectedData.subjects.map((sub) => (
+                  <div
+                    key={sub.name}
+                    className="border-t border-[#b09360]/45 pt-2.5 min-[601px]:pt-[11px]"
+                  >
+                    <strong className="block text-navy text-[15px] font-semibold leading-[1.3] mb-[3px] min-[601px]:mb-[5px]">
+                      {sub.name}
+                    </strong>
+                    <p className="text-[#38495e] text-[14px] leading-[1.45]">{sub.desc}</p>
                   </div>
+                ))}
+              </div>
+
+              {(selectedData.skills || selectedData.milestones) && (
+                <div className="bg-[#b09360]/[0.08] rounded-[10px] mt-5 p-3.5 min-[601px]:pt-[15px] min-[601px]:px-[19px] min-[601px]:pb-[18px]">
+                  <h4 className="font-serif-display text-[19px] min-[601px]:text-[21px] font-normal text-navy tracking-[-0.02em] mb-2.5">
+                    {selectedData.milestones ? 'Key milestones' : 'Key skills developed'}
+                  </h4>
+                  <ul className="grid grid-cols-1 min-[601px]:grid-cols-2 gap-y-[11px] min-[601px]:gap-y-1.5 min-[601px]:gap-x-[21px] list-none p-0 m-0">
+                    {(selectedData.milestones ?? selectedData.skills ?? []).map((item) => (
+                      <li key={item} className="flex items-start text-[14px] text-navy leading-snug">
+                        <Check
+                          size={16}
+                          strokeWidth={2}
+                          aria-hidden="true"
+                          className="text-[#967536] shrink-0 mt-0.5 mr-2"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              );
-            })}
+              )}
+
+              {selectedData.note && (
+                <p className="mt-3.5 text-[14px] text-[#38495e] leading-[1.45]">
+                  {selectedData.note}
+                </p>
+              )}
+            </article>
           </div>
         </div>
       </section>
 
-      {/* ── GRADE-BY-GRADE ROADMAP ── */}
-      <section ref={roadmapRef} className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream" id="roadmap">
+      {/* ── PREVIOUS GRADE-BY-GRADE ROADMAP (COMPARISON VIEW) ── */}
+      <section
+        className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-b border-bordercream"
+        id="roadmap-classic"
+      >
         <div className="max-w-6xl mx-auto">
-          <div className="max-w-2xl mb-10 space-y-3">
+          <div className="max-w-2xl mb-8 space-y-2.5">
             <SectionEyebrow>Grade-by-Grade Roadmap</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               What your child learns at every stage
@@ -529,23 +635,65 @@ const Academics: React.FC = () => {
             </p>
           </div>
 
-          {/* Stage selector */}
-          <div role="tablist" aria-label="Academic Stages" className="flex gap-2 overflow-x-auto scrollbar-none whitespace-nowrap pb-4 mb-6 border-b border-bordercream">
-            {stages.map((stage) => {
-              const isSelected = activeStage === stage.id;
+          {/* Compact 4 Image Stage Cards Selector */}
+          <div
+            role="tablist"
+            aria-label="Academic Stages"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 pb-6 border-b border-bordercream"
+          >
+            {stageCards.map((card) => {
+              const isSelected = legacyStage === card.id;
               return (
                 <button
-                  key={stage.id}
+                  key={card.id}
+                  type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  type="button"
-                  onClick={() => handleStageChange(stage.id)}
-                  className={`h-10 sm:h-11 px-4 text-xs sm:text-[13px] font-medium rounded-lg transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${isSelected
-                    ? 'bg-navy text-white'
-                    : 'bg-white text-navy border border-bordercream hover:bg-cream'
+                  onClick={() => handleLegacyStageChange(card.id)}
+                  className={`group text-left border rounded-xl overflow-hidden flex flex-col transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${isSelected
+                    ? 'bg-navy text-white border-navy'
+                    : 'bg-white text-navy border-bordercream hover:border-gold'
                     }`}
                 >
-                  {stage.name}
+                  <div className="relative aspect-[16/9] w-full bg-cream overflow-hidden">
+                    <img
+                      src={card.image}
+                      alt={card.imageAlt}
+                      width={1200}
+                      height={900}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div
+                    className={`p-3.5 sm:p-4 flex-1 border-t-[3px] ${isSelected ? 'border-t-gold' : card.accent
+                      }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-0.5">
+                      <h3
+                        className={`font-serif-display text-lg font-medium leading-tight ${isSelected ? 'text-white' : 'text-navy'
+                          }`}
+                      >
+                        {card.title}
+                      </h3>
+                      {isSelected && (
+                        <span className="text-[11px] font-medium text-navy bg-gold px-2 py-0.5 rounded-md shrink-0">
+                          Selected
+                        </span>
+                      )}
+                    </div>
+                    <span
+                      className={`block text-xs font-medium mb-2 ${isSelected ? 'text-gold' : 'text-muted'
+                        }`}
+                    >
+                      {card.levels}
+                    </span>
+                    <p
+                      className={`text-xs leading-relaxed line-clamp-2 ${isSelected ? 'text-white/80' : 'text-muted'
+                        }`}
+                    >
+                      {card.desc}
+                    </p>
+                  </div>
                 </button>
               );
             })}
@@ -553,15 +701,15 @@ const Academics: React.FC = () => {
 
           {/* Grade tabs */}
           <div role="tablist" aria-label="Grades" className="flex gap-1 overflow-x-auto scrollbar-none whitespace-nowrap border-b border-bordercream mb-8">
-            {gradeTabs[activeStage].map((tab) => {
-              const isSelected = activeGrade === tab.id;
+            {gradeTabs[legacyStage].map((tab) => {
+              const isSelected = legacyGrade === tab.id;
               return (
                 <button
                   key={tab.id}
                   role="tab"
                   aria-selected={isSelected}
                   type="button"
-                  onClick={() => setActiveGrade(tab.id)}
+                  onClick={() => setLegacyGrade(tab.id)}
                   className={`h-11 px-4 sm:px-5 text-xs sm:text-[13px] font-medium transition-colors duration-150 border-b-2 -mb-px shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${isSelected
                     ? 'border-gold text-navy font-semibold'
                     : 'border-transparent text-muted hover:text-navy'
@@ -578,12 +726,12 @@ const Academics: React.FC = () => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-bordercream pb-6 mb-8">
               <div>
                 <h3 className="font-serif-display text-2xl md:text-3xl font-medium text-navy leading-tight mb-1">
-                  {selectedData.title}
+                  {legacySelectedData.title}
                 </h3>
-                <p className="text-muted text-sm">{selectedData.subtitle}</p>
+                <p className="text-muted text-sm">{legacySelectedData.subtitle}</p>
               </div>
               <div className="bg-navy text-gold font-mono font-medium text-sm px-4 py-2 rounded-lg tabular-nums shrink-0">
-                {selectedData.badge}
+                {legacySelectedData.badge}
               </div>
             </div>
 
@@ -593,7 +741,7 @@ const Academics: React.FC = () => {
                 <span>Core Curriculum Areas</span>
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {selectedData.subjects.map((sub) => (
+                {legacySelectedData.subjects.map((sub) => (
                   <div
                     key={sub.name}
                     className="bg-white p-5 border border-bordercream border-l-[3px] border-l-teal rounded-xl"
@@ -607,14 +755,14 @@ const Academics: React.FC = () => {
               </div>
             </div>
 
-            {selectedData.skills && (
+            {legacySelectedData.skills && (
               <div className="mb-4">
                 <h4 className="font-serif-display text-xl font-medium text-navy mb-3 flex items-center gap-2">
                   <Compass size={18} strokeWidth={1.5} className="text-gold" />
                   <span>Key Skills Developed</span>
                 </h4>
                 <div className="flex flex-wrap gap-2">
-                  {selectedData.skills.map((skill) => (
+                  {legacySelectedData.skills.map((skill) => (
                     <span
                       key={skill}
                       className="bg-cream border border-bordercream text-navy text-xs font-medium px-3 py-1.5 rounded-lg"
@@ -626,14 +774,14 @@ const Academics: React.FC = () => {
               </div>
             )}
 
-            {selectedData.milestones && (
+            {legacySelectedData.milestones && (
               <div className="mb-4">
                 <h4 className="font-serif-display text-xl font-medium text-navy mb-3 flex items-center gap-2">
                   <BookOpen size={18} strokeWidth={1.5} className="text-gold" />
                   <span>Key Milestones</span>
                 </h4>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {selectedData.milestones.map((ms) => (
+                  {legacySelectedData.milestones.map((ms) => (
                     <li key={ms} className="text-muted text-[13px] flex items-start gap-2.5 leading-normal">
                       <Check size={15} strokeWidth={1.5} className="text-teal-dark shrink-0 mt-0.5" />
                       <span>{ms}</span>
@@ -643,12 +791,12 @@ const Academics: React.FC = () => {
               </div>
             )}
 
-            {selectedData.note && (
+            {legacySelectedData.note && (
               <div className="bg-navy text-white p-6 rounded-xl border-l-4 border-gold mt-6">
                 <h4 className="font-serif-display text-gold text-lg font-medium mb-2">
                   Grade Outcome &amp; Readiness
                 </h4>
-                <p className="text-white/80 text-[13px] leading-relaxed">{selectedData.note}</p>
+                <p className="text-white/80 text-[13px] leading-relaxed">{legacySelectedData.note}</p>
               </div>
             )}
           </div>
