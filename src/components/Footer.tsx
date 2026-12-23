@@ -10,6 +10,7 @@ const Footer: React.FC = () => {
       heading: 'School',
       links: [
         { label: 'About Us', to: '/about' },
+        { label: 'Our Mascot', to: '/mascot' },
         { label: 'Academics', to: '/academics' },
         { label: 'Facilities', to: '/infrastructure' },
         { label: 'Campus Life', to: '/campus-life' },

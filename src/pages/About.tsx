@@ -179,6 +179,15 @@ const About: React.FC = () => {
             <p className="text-muted text-[15px] leading-relaxed">
               We chose this symbol because true education does not fill vessels—it lights fires. The torch is a sacred trust passed from mentor to scholar, illuminating curiosity, encouraging self-discipline, and inspiring young leaders to shape our world with courage and integrity.
             </p>
+            <div className="pt-1">
+              <Link
+                to="/mascot"
+                className="inline-flex items-center gap-2 text-sm font-medium text-navy hover:text-gold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md"
+              >
+                <span>Meet The TSE Wolf</span>
+                <ArrowRight size={15} strokeWidth={1.5} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
