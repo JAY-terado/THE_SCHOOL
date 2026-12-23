@@ -78,37 +78,31 @@ const Home2: React.FC = () => {
 
   const pillars = [
     {
-      num: '01',
       icon: Award,
       title: 'Holistic Development',
       desc: 'Balanced focus on academics, creativity, leadership, sports, and emotional intelligence — because the whole child matters.',
     },
     {
-      num: '02',
       icon: Compass,
       title: 'Experiential Learning',
       desc: 'Hands-on projects, real-world problem-solving, and discovery-led education that makes learning genuinely meaningful.',
     },
     {
-      num: '03',
       icon: BookOpen,
       title: 'Future-Ready Curriculum',
       desc: 'Critical thinking, digital literacy, communication, and collaboration woven into every grade and subject.',
     },
     {
-      num: '04',
       icon: Star,
       title: 'Passionate Educators',
       desc: 'Dedicated mentors who see teaching as a calling — inspiring curiosity, building confidence, and knowing each child by name.',
     },
     {
-      num: '05',
       icon: ShieldCheck,
       title: 'Safe & Nurturing Campus',
       desc: 'A child-friendly environment where every student feels emotionally safe, valued, and seen.',
     },
     {
-      num: '06',
       icon: Heart,
       title: 'Individual Attention',
       desc: 'Low student-teacher ratios and personalised learning plans ensure no child is left behind or held back.',
@@ -117,28 +111,24 @@ const Home2: React.FC = () => {
 
   const programmes = [
     {
-      num: '01',
       stage: 'Early Years',
       levels: 'Playgroup · Nursery · Jr KG · Sr KG',
       desc: 'Play-based discovery, sensory richness, and joyful beginnings—where curiosity is born.',
       tag: 'early',
     },
     {
-      num: '02',
       stage: 'Primary School',
       levels: 'Grades 1–5',
       desc: 'Strong foundations in literacy, numeracy, and inquiry—where a love of learning deepens.',
       tag: 'primary',
     },
     {
-      num: '03',
       stage: 'Middle School',
       levels: 'Grades 6–8',
       desc: 'Analytical thinking, project-based learning, and leadership—where identity and ambition form.',
       tag: 'middle',
     },
     {
-      num: '04',
       stage: 'Secondary School',
       levels: 'Grades 9–12',
       desc: 'Academic excellence, career readiness, and university pathways—where futures are built.',
@@ -148,7 +138,6 @@ const Home2: React.FC = () => {
 
   const framework = [
     {
-      num: '01',
       icon: Search,
       category: 'Active Pedagogy',
       title: 'Inquiry-Based Learning',
@@ -156,7 +145,6 @@ const Home2: React.FC = () => {
       facets: ['Student Questions', 'Open Investigation', 'Guided Discovery'],
     },
     {
-      num: '02',
       icon: Users,
       category: 'Social Learning',
       title: 'Collaborative Classrooms',
@@ -164,7 +152,6 @@ const Home2: React.FC = () => {
       facets: ['Peer Dialogue', 'Group Projects', 'Shared Expression'],
     },
     {
-      num: '03',
       icon: Palette,
       category: 'Daily Studio Arts',
       title: 'Creative Exploration',
@@ -172,7 +159,6 @@ const Home2: React.FC = () => {
       facets: ['Visual Art & Music', 'Theatre Practice', 'Storytelling'],
     },
     {
-      num: '04',
       icon: Cpu,
       category: 'Applied STEAM',
       title: 'Technology Integration',
@@ -180,7 +166,6 @@ const Home2: React.FC = () => {
       facets: ['Robotics Labs', 'STEAM Studios', 'Digital Literacy'],
     },
     {
-      num: '05',
       icon: Flag,
       category: 'Character & Ethics',
       title: 'Values & Leadership',
@@ -188,7 +173,6 @@ const Home2: React.FC = () => {
       facets: ['Character Education', 'Student Councils', 'Community Service'],
     },
     {
-      num: '06',
       icon: Sun,
       category: 'Pastoral Care',
       title: 'Emotional Wellbeing',
@@ -243,7 +227,7 @@ const Home2: React.FC = () => {
               {highlights.map((item) => (
                 <span
                   key={item}
-                  className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/[0.06] border border-white/15 text-[11px] font-medium text-white/90 whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.06] border border-white/15 text-xs font-medium text-white/90 whitespace-nowrap"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true" />
                   <span>{item}</span>
@@ -259,8 +243,8 @@ const Home2: React.FC = () => {
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Photography Showcase + Crest Medallion */}
           <div data-gsap="reveal" className="lg:col-span-6 order-2 lg:order-1">
-            <div className="relative bg-white border border-bordercream rounded-2xl p-3 sm:p-4 shadow-[0_14px_36px_rgb(var(--navy-rgb)/0.08)]">
-              <div className="aspect-[4/3] w-full rounded-xl overflow-hidden">
+            <div className="bg-white border border-bordercream rounded-2xl p-2">
+              <div className="aspect-[4/3] w-full rounded-lg overflow-hidden">
                 <img
                   src="/home/our-philosophy.webp"
                   alt="An educator mentoring two students as they discuss a structural bridge model in class"
@@ -270,7 +254,7 @@ const Home2: React.FC = () => {
                   className="w-full h-full object-cover object-top"
                 />
               </div>
-              <div className="mt-3 pt-3 border-t border-bordercream flex items-center justify-between gap-3 px-1">
+              <div className="p-3 border-t border-bordercream flex items-center justify-between gap-3">
                 <p className="text-xs text-muted">
                   Intellectual mentorship &amp; character formation
                 </p>
@@ -295,7 +279,7 @@ const Home2: React.FC = () => {
               <span className="text-[#8A6318] font-normal">beyond</span> the classroom
             </h2>
 
-            <p className="text-muted text-[15px] leading-relaxed max-w-lg">
+            <p className="text-muted text-sm sm:text-base leading-relaxed max-w-lg">
               At The School of Excellence, we do not view education as a passive pursuit. We view it as the cultivation of intellect, character, and vision.
             </p>
 
@@ -305,31 +289,29 @@ const Home2: React.FC = () => {
                 { icon: GraduationCap, label: 'Holistic Development' },
                 { icon: Users, label: 'Expert Faculty' },
                 { icon: Trophy, label: 'Future-Ready Skills' },
-              ].map((item, idx) => {
+              ].map((item) => {
                 const Icon = item.icon;
                 return (
                   <div key={item.label} className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3.5">
+                    <div className="flex items-center gap-3">
                       <span className="w-9 h-9 rounded-lg bg-cream border border-bordercream grid place-items-center text-navy shrink-0">
                         <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
                       </span>
                       <span className="text-sm font-medium text-navy">{item.label}</span>
                     </div>
-                    <span className="font-mono text-xs text-muted tabular-nums">
-                      0{idx + 1}
-                    </span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true" />
                   </div>
                 );
               })}
             </div>
 
-            <div className="pt-1">
+            <div className="pt-2">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2.5 h-11 px-6 rounded-xl bg-navy text-white font-medium text-sm hover:bg-navy/90 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-navy text-white font-medium text-sm hover:bg-navy/90 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
               >
                 <span>Our Story &amp; Philosophy</span>
-                <ArrowRight size={15} strokeWidth={1.5} />
+                <ArrowRight size={16} strokeWidth={1.5} />
               </Link>
             </div>
           </div>
@@ -340,7 +322,7 @@ const Home2: React.FC = () => {
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-navy text-white border-b border-white/10">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div className="max-w-2xl space-y-2.5">
+            <div className="max-w-2xl space-y-3">
               <SectionEyebrow>Why Families Choose Us</SectionEyebrow>
               <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-white leading-[1.1] tracking-[-0.01em]">
                 Six pillars of a{' '}
@@ -385,20 +367,13 @@ const Home2: React.FC = () => {
                     }`}
                   >
                     <span className="flex items-center gap-3 min-w-0">
-                      <span
-                        className={`font-mono text-xs tabular-nums shrink-0 ${
-                          selected ? 'text-navy/80' : 'text-gold'
-                        }`}
-                      >
-                        {pillar.num}
-                      </span>
-                      <Icon size={17} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
+                      <Icon size={18} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
                       <span className="font-serif-display text-lg sm:text-xl font-medium truncate">
                         {pillar.title}
                       </span>
                     </span>
                     <ArrowRight
-                      size={15}
+                      size={16}
                       strokeWidth={1.5}
                       className={`shrink-0 transition-transform duration-150 ${
                         selected ? 'translate-x-0.5' : 'opacity-50'
@@ -415,14 +390,9 @@ const Home2: React.FC = () => {
               className="lg:col-span-7 bg-white/[0.05] border border-gold/30 rounded-2xl p-6 sm:p-10 flex flex-col justify-between gap-8"
             >
               <div className="space-y-6">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="w-12 h-12 rounded-xl bg-gold/15 border border-gold/40 grid place-items-center text-gold">
-                    <CurrentPillarIcon size={22} strokeWidth={1.5} aria-hidden="true" />
-                  </span>
-                  <span className="font-mono text-xs text-gold tabular-nums">
-                    Pillar {currentPillar.num} / 06
-                  </span>
-                </div>
+                <span className="w-12 h-12 rounded-xl bg-gold/15 border border-gold/40 grid place-items-center text-gold">
+                  <CurrentPillarIcon size={20} strokeWidth={1.5} aria-hidden="true" />
+                </span>
 
                 <div className="space-y-3">
                   <h3 className="font-serif-display text-3xl sm:text-4xl font-medium text-white leading-tight">
@@ -440,7 +410,7 @@ const Home2: React.FC = () => {
                   onClick={() => setActivePillarIdx((prev) => (prev - 1 + pillars.length) % pillars.length)}
                   className="inline-flex items-center gap-2 text-xs font-medium text-white/80 hover:text-gold transition-colors"
                 >
-                  <ArrowRight size={14} strokeWidth={1.5} className="rotate-180" />
+                  <ArrowRight size={16} strokeWidth={1.5} className="rotate-180" />
                   <span>Previous pillar</span>
                 </button>
                 <button
@@ -449,7 +419,7 @@ const Home2: React.FC = () => {
                   className="inline-flex items-center gap-2 text-xs font-medium text-gold hover:text-white transition-colors"
                 >
                   <span>Next pillar</span>
-                  <ArrowRight size={14} strokeWidth={1.5} />
+                  <ArrowRight size={16} strokeWidth={1.5} />
                 </button>
               </div>
             </div>
@@ -457,7 +427,7 @@ const Home2: React.FC = () => {
         </div>
       </section>
 
-      {/* ── PROGRAMMES: HORIZONTAL STEPPER & INTERACTIVE STAGE LEDGER ── */}
+      {/* ── PROGRAMMES: INTERACTIVE STAGE LEDGER ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory border-b border-bordercream">
         <div className="max-w-6xl mx-auto space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -468,7 +438,7 @@ const Home2: React.FC = () => {
                 <span className="text-[#8A6318] font-normal">thoughtfully designed</span>
               </h2>
             </div>
-            <p className="text-muted text-[15px] leading-relaxed max-w-md">
+            <p className="text-muted text-sm sm:text-base leading-relaxed max-w-md">
               Four progressive stages tailored to how students think, question, and mature—from Playgroup foundations to Grade 12 university readiness.
             </p>
           </div>
@@ -490,22 +460,13 @@ const Home2: React.FC = () => {
                     }`}
                   >
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2.5 mb-1">
-                        <span
-                          className={`font-mono text-xs tabular-nums ${
-                            selected ? 'text-gold' : 'text-muted'
-                          }`}
-                        >
-                          {prog.num}
-                        </span>
-                        <span
-                          className={`text-xs font-medium ${
-                            selected ? 'text-white/80' : 'text-[#8A6318]'
-                          }`}
-                        >
-                          {prog.levels}
-                        </span>
-                      </div>
+                      <span
+                        className={`text-xs font-medium block mb-1 ${
+                          selected ? 'text-gold' : 'text-[#8A6318]'
+                        }`}
+                      >
+                        {prog.levels}
+                      </span>
                       <span className="font-serif-display text-2xl font-medium block leading-tight">
                         {prog.stage}
                       </span>
@@ -527,8 +488,8 @@ const Home2: React.FC = () => {
                   <span className="inline-block rounded-lg bg-navy text-gold px-3.5 py-1.5 text-xs font-medium">
                     {currentProg.levels}
                   </span>
-                  <span className="font-mono text-xs text-muted tabular-nums">
-                    Stage {currentProg.num} of 04
+                  <span className="text-xs text-muted">
+                    Cambridge-Aligned Stage
                   </span>
                 </div>
 
@@ -547,11 +508,11 @@ const Home2: React.FC = () => {
                   className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-navy text-white text-sm font-medium hover:bg-navy/90 transition-colors duration-150"
                 >
                   <span>Explore stage</span>
-                  <ArrowRight size={15} strokeWidth={1.5} />
+                  <ArrowRight size={16} strokeWidth={1.5} />
                 </Link>
 
                 <span className="text-xs text-muted">
-                  Cambridge-Aligned Continuum · Playgroup to Grade 12
+                  Playgroup to Grade 12 Continuum
                 </span>
               </div>
             </div>
@@ -559,20 +520,20 @@ const Home2: React.FC = () => {
         </div>
       </section>
 
-      {/* ── LEARNING FRAMEWORK: STICKY PHOTO + CHAPTER INDEX ── */}
+      {/* ── LEARNING FRAMEWORK: STICKY PHOTO + ARCHITECTURAL CHAPTERS ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-b border-bordercream">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Sticky Left Header + Photo */}
           <div data-gsap="reveal" className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
             <div className="space-y-3">
               <SectionEyebrow>Our Learning Framework</SectionEyebrow>
-              <h2 className="font-serif-display text-3xl sm:text-4xl md:text-[42px] font-medium text-navy leading-[1.12]">
+              <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-navy leading-[1.12]">
                 Learning Beyond Textbooks
               </h2>
             </div>
 
-            <div className="bg-white border border-bordercream rounded-2xl p-2.5 shadow-[0_12px_30px_rgb(var(--navy-rgb)/0.07)]">
-              <div className="aspect-[16/10] w-full rounded-xl overflow-hidden">
+            <div className="bg-white border border-bordercream rounded-2xl p-2">
+              <div className="aspect-[16/10] w-full rounded-lg overflow-hidden">
                 <img
                   src="/campus/library-lounge.webp"
                   alt="Students reading in the sunlit Central Library and Reading Lounge"
@@ -589,27 +550,22 @@ const Home2: React.FC = () => {
               const Icon = item.icon;
               return (
                 <article
-                  key={item.num}
+                  key={item.title}
                   data-gsap="item"
-                  className="bg-white border border-bordercream rounded-2xl p-5 sm:p-6 space-y-4 transition-colors duration-150 hover:border-gold"
+                  className="bg-white border border-bordercream rounded-2xl p-6 space-y-4 transition-colors duration-150 hover:border-gold"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="w-9 h-9 rounded-lg bg-navy text-gold grid place-items-center shrink-0">
-                        <Icon size={17} strokeWidth={1.5} aria-hidden="true" />
-                      </span>
-                      <div>
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8A6318] block">
-                          {item.category}
-                        </span>
-                        <h3 className="font-serif-display text-xl sm:text-2xl font-medium text-navy leading-snug">
-                          {item.title}
-                        </h3>
-                      </div>
-                    </div>
-                    <span className="font-mono text-xs text-muted tabular-nums">
-                      {item.num}
+                  <div className="flex items-center gap-3">
+                    <span className="w-9 h-9 rounded-lg bg-navy text-gold grid place-items-center shrink-0">
+                      <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
                     </span>
+                    <div>
+                      <span className="text-xs font-medium text-[#8A6318] block">
+                        {item.category}
+                      </span>
+                      <h3 className="font-serif-display text-xl sm:text-2xl font-medium text-navy leading-snug">
+                        {item.title}
+                      </h3>
+                    </div>
                   </div>
 
                   <p className="text-muted text-sm leading-relaxed">
@@ -620,7 +576,7 @@ const Home2: React.FC = () => {
                     {item.facets.map((facet) => (
                       <span
                         key={facet}
-                        className="inline-flex items-center gap-1.5 text-[11px] font-medium text-navy bg-ivory border border-bordercream rounded-md px-2.5 py-1"
+                        className="inline-flex items-center gap-2 text-xs font-medium text-navy bg-ivory border border-bordercream rounded-md px-3 py-1"
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true" />
                         <span>{facet}</span>
@@ -640,7 +596,7 @@ const Home2: React.FC = () => {
           <div className="max-w-2xl space-y-3 mb-10">
             <div className="flex flex-wrap items-center gap-3">
               <SectionEyebrow>Campus &amp; Facilities</SectionEyebrow>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/25 border border-gold px-3 py-0.5 text-[11px] font-medium tracking-[0.04em] text-navy">
+              <span className="inline-flex items-center gap-2 rounded-md bg-cream border border-gold/60 px-3 py-1 text-xs font-medium text-navy">
                 <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true" />
                 <span>Coming Soon</span>
               </span>
@@ -649,7 +605,7 @@ const Home2: React.FC = () => {
               A campus designed{' '}
               <span className="text-[#8A6318] font-normal">for growth</span>
             </h2>
-            <p className="text-muted text-[15px] leading-relaxed">
+            <p className="text-muted text-sm sm:text-base leading-relaxed">
               Every space at TSE exists for a reason. Search or filter to see what happens here, who uses it, and why it matters.
             </p>
           </div>
@@ -661,17 +617,12 @@ const Home2: React.FC = () => {
       {/* ── TESTIMONIALS: FEATURED EDITORIAL QUOTE STAGE ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-navy text-white border-b border-white/10">
         <div className="max-w-5xl mx-auto space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2.5">
-              <SectionEyebrow>Parent Voices</SectionEyebrow>
-              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-white leading-[1.15]">
-                What families say{' '}
-                <span className="text-gold font-normal">about us</span>
-              </h2>
-            </div>
-            <span className="font-mono text-xs text-white/60 tabular-nums">
-              0{activeTestimonialIdx + 1} / 03
-            </span>
+          <div className="space-y-3">
+            <SectionEyebrow>Parent Voices</SectionEyebrow>
+            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-white leading-[1.15]">
+              What families say{' '}
+              <span className="text-gold font-normal">about us</span>
+            </h2>
           </div>
 
           <div className="bg-white/[0.04] border border-white/15 rounded-2xl p-6 sm:p-10 space-y-8">
@@ -680,7 +631,7 @@ const Home2: React.FC = () => {
             </blockquote>
 
             <div className="pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-              <div className="flex items-center gap-3.5">
+              <div className="flex items-center gap-3">
                 <span className="w-11 h-11 rounded-full bg-gold text-navy font-serif-display font-medium text-base flex items-center justify-center shrink-0">
                   {currentTestimonial.initial}
                 </span>
@@ -688,7 +639,7 @@ const Home2: React.FC = () => {
                   <strong className="block text-sm font-medium text-white">
                     {currentTestimonial.author}
                   </strong>
-                  <span className="text-xs text-gold tabular-nums block mt-0.5">
+                  <span className="text-xs text-gold tabular-nums block mt-1">
                     {currentTestimonial.year}
                   </span>
                 </div>
@@ -722,7 +673,7 @@ const Home2: React.FC = () => {
 
       {/* ── ADMISSIONS CTA: FRAMED ARCHITECTURAL INVITATION CARD ── */}
       <section className="py-12 sm:py-16 xl:py-20 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
-        <div className="max-w-5xl mx-auto bg-cream border border-gold/45 rounded-3xl p-6 sm:p-10 md:p-12 text-center space-y-6">
+        <div className="max-w-5xl mx-auto bg-cream border border-gold/45 rounded-2xl p-6 sm:p-10 md:p-12 text-center space-y-6">
           <div className="flex justify-center">
             <SectionEyebrow>Academic Year 2027–28</SectionEyebrow>
           </div>
@@ -731,7 +682,7 @@ const Home2: React.FC = () => {
             Admissions Open for 2027–28
           </h2>
 
-          <p className="text-sm sm:text-[15px] text-muted max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-muted max-w-2xl mx-auto leading-relaxed">
             Join a learning community where every child is known, valued, and challenged to become the best version of themselves.
           </p>
 
@@ -752,7 +703,7 @@ const Home2: React.FC = () => {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('open-admission-modal'))}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-gold text-navy font-medium text-sm hover:bg-gold/90 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-ivory border border-bordercream text-navy font-medium text-sm hover:border-navy/40 hover:bg-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <span>Download Brochure</span>
             </button>

@@ -38,16 +38,16 @@ const Home2FacilitiesDirectory: React.FC = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Left Midnight Navy Filter Workspace */}
-      <aside className="lg:col-span-4 bg-navy text-white rounded-2xl p-5 sm:p-6 border border-gold/25 lg:sticky lg:top-24 space-y-5">
+      <aside className="lg:col-span-4 bg-navy text-white rounded-2xl p-6 border border-gold/25 lg:sticky lg:top-24 space-y-6">
         <div className="space-y-2">
           <label htmlFor="home2-facility-search" className="text-xs font-medium text-gold block">
-            Directory Search
+            Directory search
           </label>
           <div className="relative">
             <Search
               size={16}
-              strokeWidth={1.6}
-              className="text-white/55 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              strokeWidth={1.5}
+              className="text-white/55 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -55,17 +55,17 @@ const Home2FacilitiesDirectory: React.FC = () => {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search robotics, swimming, library…"
-              className="w-full h-11 pl-10 pr-9 rounded-xl bg-white/[0.07] border border-white/15 text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-colors duration-150"
+              placeholder="Search spaces"
+              className="w-full h-11 pl-10 pr-9 rounded-lg bg-white/[0.07] border border-white/15 text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-colors duration-150"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear facility search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-md flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
               >
-                <X size={14} strokeWidth={1.75} />
+                <X size={16} strokeWidth={1.5} />
               </button>
             )}
           </div>
@@ -73,12 +73,12 @@ const Home2FacilitiesDirectory: React.FC = () => {
 
         <div className="space-y-2">
           <span className="text-xs font-medium text-white/65 block">
-            Filter by Zone
+            Filter by zone
           </span>
           <div
             role="tablist"
             aria-label="Filter facilities by category"
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5"
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2"
           >
             {CATEGORIES.map((cat) => {
               const selected = activeCat === cat;
@@ -89,7 +89,7 @@ const Home2FacilitiesDirectory: React.FC = () => {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveCat(cat)}
-                  className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                  className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                     selected
                       ? 'bg-gold text-navy'
                       : 'bg-white/[0.04] text-white/80 hover:bg-white/[0.09] hover:text-white'
@@ -97,7 +97,7 @@ const Home2FacilitiesDirectory: React.FC = () => {
                 >
                   <span className="truncate">{cat}</span>
                   <span
-                    className={`font-mono text-[11px] tabular-nums ${
+                    className={`font-mono text-xs tabular-nums ${
                       selected ? 'text-navy/80' : 'text-gold/80'
                     }`}
                   >
@@ -115,19 +115,19 @@ const Home2FacilitiesDirectory: React.FC = () => {
           </span>
           <Link
             to="/infrastructure"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-gold hover:text-white transition-colors duration-150"
+            className="inline-flex items-center gap-2 text-xs font-medium text-gold hover:text-white transition-colors duration-150"
           >
             <span>Tour Our Facilities</span>
-            <ArrowRight size={14} strokeWidth={1.5} />
+            <ArrowRight size={16} strokeWidth={1.5} />
           </Link>
         </div>
       </aside>
 
       {/* Right Architectural Directory Ledger */}
       <div className="lg:col-span-8 bg-white border border-bordercream rounded-2xl overflow-hidden">
-        <div className="px-5 sm:px-6 py-3.5 bg-cream/70 border-b border-bordercream flex items-center justify-between gap-3 text-xs font-medium text-muted">
-          <span>Space &amp; Purpose</span>
-          <span className="hidden sm:inline">Zone · Age Readiness</span>
+        <div className="px-6 py-4 bg-cream/70 border-b border-bordercream flex items-center justify-between gap-3 text-xs font-medium text-muted">
+          <span>Space &amp; purpose</span>
+          <span className="hidden sm:inline">Zone · Age readiness</span>
         </div>
 
         {filtered.length > 0 ? (
@@ -135,15 +135,13 @@ const Home2FacilitiesDirectory: React.FC = () => {
             {filtered.map((fac) => (
               <li
                 key={fac.name}
-                className="group p-5 sm:px-6 sm:py-5 transition-colors duration-150 hover:bg-ivory/80"
+                className="group p-6 transition-colors duration-150 hover:bg-ivory/80"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                  <div className="space-y-1.5 max-w-xl">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <h3 className="font-serif-display text-xl sm:text-[22px] font-medium text-navy leading-snug">
-                        {fac.name}
-                      </h3>
-                    </div>
+                  <div className="space-y-2 max-w-xl">
+                    <h3 className="font-serif-display text-xl sm:text-2xl font-medium text-navy leading-snug">
+                      {fac.name}
+                    </h3>
                     <p className="text-sm text-charcoal leading-relaxed">
                       {fac.purpose}
                     </p>
@@ -153,7 +151,7 @@ const Home2FacilitiesDirectory: React.FC = () => {
                   </div>
 
                   <div className="sm:text-right shrink-0 flex sm:flex-col items-center sm:items-end gap-2">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-cream border border-bordercream text-[11px] font-medium text-navy">
+                    <span className="inline-flex items-center px-3 py-1 rounded-md bg-cream border border-bordercream text-xs font-medium text-navy">
                       {fac.cat}
                     </span>
                     <span className="text-xs font-medium text-[#8A6318] tabular-nums">
@@ -162,11 +160,11 @@ const Home2FacilitiesDirectory: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mt-3 pt-3 border-t border-bordercream/50 flex flex-wrap gap-1.5">
+                <div className="mt-4 pt-3 border-t border-bordercream/60 flex flex-wrap gap-2">
                   {fac.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-ivory text-muted border border-bordercream/80"
+                      className="text-xs font-medium px-3 py-1 rounded-md bg-ivory text-muted border border-bordercream/80"
                     >
                       {tag}
                     </span>
