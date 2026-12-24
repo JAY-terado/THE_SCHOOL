@@ -36,6 +36,7 @@ const Footer: React.FC = () => {
     { label: 'Facebook', href: 'https://www.facebook.com', icon: '/icons/facebook.svg' },
     { label: 'Instagram', href: 'https://www.instagram.com', icon: '/icons/instagram.svg' },
     { label: 'YouTube', href: 'https://www.youtube.com', icon: '/icons/youtube.svg' },
+    { label: 'WhatsApp', href: 'https://wa.me/919876543210', icon: '/icons/whatsapp-gold.svg' },
   ];
 
   return (
@@ -61,29 +62,6 @@ const Footer: React.FC = () => {
             <p className="mt-1 pl-1 text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-gold">
               FOUNDATION FOR LIFE
             </p>
-
-            <div className="mt-5 pl-1 flex items-center gap-5">
-              {socials.map((soc) => (
-                <a
-                  key={soc.label}
-                  href={soc.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={soc.label}
-                  title={soc.label}
-                  className="inline-flex items-center justify-center p-1 rounded-md opacity-90 hover:opacity-100 hover:-translate-y-0.5 transition-[opacity,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                >
-                  <img
-                    src={soc.icon}
-                    alt=""
-                    aria-hidden="true"
-                    width={24}
-                    height={24}
-                    className="w-6 h-6 object-contain"
-                  />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Link Columns */}
@@ -137,23 +115,27 @@ const Footer: React.FC = () => {
               </li>
             </ul>
 
-            <div className="pt-2">
-              <a
-                href="https://wa.me/919876543210"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-              >
-                <img
-                  src="/icons/whatsapp.svg"
-                  alt=""
-                  aria-hidden="true"
-                  width={16}
-                  height={16}
-                  className="w-4 h-4 object-contain shrink-0"
-                />
-                <span>WhatsApp Us</span>
-              </a>
+            <div className="pt-2 flex items-center gap-5">
+              {socials.map((soc) => (
+                <a
+                  key={soc.label}
+                  href={soc.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={soc.label}
+                  title={soc.label}
+                  className="inline-flex items-center justify-center p-1 rounded-md opacity-90 hover:opacity-100 hover:-translate-y-0.5 transition-[opacity,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                >
+                  <img
+                    src={soc.icon}
+                    alt=""
+                    aria-hidden="true"
+                    width={24}
+                    height={24}
+                    className="w-6 h-6 object-contain"
+                  />
+                </a>
+              ))}
             </div>
           </div>
         </div>

@@ -113,26 +113,46 @@ const Home2: React.FC = () => {
     {
       stage: 'Early Years',
       levels: 'Playgroup · Nursery · Jr KG · Sr KG',
+      focusTag: 'Sensory Discovery',
+      frameLabel: 'Foundational discovery & joyful beginnings',
       desc: 'Play-based discovery, sensory richness, and joyful beginnings—where curiosity is born.',
+      image: '/academics/early-years.webp',
+      imageAlt: 'Young learners exploring wooden geometric shapes with a guiding teacher in Early Years',
       tag: 'early',
+      theme: 'cream' as const,
     },
     {
       stage: 'Primary School',
       levels: 'Grades 1–5',
+      focusTag: 'Core Foundations',
+      frameLabel: 'Literacy, numeracy & guided inquiry',
       desc: 'Strong foundations in literacy, numeracy, and inquiry—where a love of learning deepens.',
+      image: '/academics/primary-school.webp',
+      imageAlt: 'Two primary students reading illustrated storybooks together in the sunlit library',
       tag: 'primary',
+      theme: 'navy' as const,
     },
     {
       stage: 'Middle School',
       levels: 'Grades 6–8',
+      focusTag: 'Inquiry & Leadership',
+      frameLabel: 'Project-based thinking & collaboration',
       desc: 'Analytical thinking, project-based learning, and leadership—where identity and ambition form.',
+      image: '/academics/middle-school.webp',
+      imageAlt: 'Middle school students collaborating around a solar-powered sustainable community model',
       tag: 'middle',
+      theme: 'warm' as const,
     },
     {
       stage: 'Secondary School',
       levels: 'Grades 9–12',
+      focusTag: 'University Pathways',
+      frameLabel: 'Academic mastery & career readiness',
       desc: 'Academic excellence, career readiness, and university pathways—where futures are built.',
+      image: '/academics/secondary-school.webp',
+      imageAlt: 'Secondary students discussing design sketches at an easel in the studio',
       tag: 'secondary',
+      theme: 'navy' as const,
     },
   ];
 
@@ -203,12 +223,10 @@ const Home2: React.FC = () => {
   ];
 
   const [activePillarIdx, setActivePillarIdx] = useState(0);
-  const [activeProgIdx, setActiveProgIdx] = useState(0);
   const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
 
   const currentPillar = pillars[activePillarIdx] ?? pillars[0];
   const CurrentPillarIcon = currentPillar.icon;
-  const currentProg = programmes[activeProgIdx] ?? programmes[0];
   const currentTestimonial = testimonials[activeTestimonialIdx] ?? testimonials[0];
 
   return (
@@ -238,13 +256,23 @@ const Home2: React.FC = () => {
         </section>
       </div>
 
-      {/* ── PHILOSOPHY: REVERSED EDITORIAL SPLIT + HORIZONTAL FEATURE LIST ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-b border-bordercream">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Photography Showcase + Crest Medallion */}
-          <div data-gsap="reveal" className="lg:col-span-6 order-2 lg:order-1">
-            <div className="bg-white border border-bordercream rounded-2xl p-2">
-              <div className="aspect-[4/3] w-full rounded-lg overflow-hidden">
+      {/* ── PHILOSOPHY: ORGANIC EDITORIAL SPLIT + HAIRLINE ICON COLUMNS ── */}
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory border-b border-bordercream overflow-hidden">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[43%_minmax(0,1fr)] gap-10 lg:gap-12 xl:gap-16 items-center">
+          {/* Left Organic Photography Showcase */}
+          <div data-gsap="reveal" className="order-2 lg:order-1">
+            <div className="relative max-w-[500px] mx-auto lg:mx-0">
+              {/* Soft organic sand backdrop + golden hairline offset */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-5 -left-4 w-[78%] h-[78%] rounded-[110px_44px_90px_48px] bg-[#EFE8DA]/80"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-2.5 -left-2.5 right-3 top-3 rounded-[96px_48px_24px_64px] border border-gold/45"
+              />
+
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[96px_48px_24px_64px] shadow-[0_14px_36px_rgba(11,28,52,0.08)] bg-cream">
                 <img
                   src="/home/our-philosophy.webp"
                   alt="An educator mentoring two students as they discuss a structural bridge model in class"
@@ -254,37 +282,33 @@ const Home2: React.FC = () => {
                   className="w-full h-full object-cover object-top"
                 />
               </div>
-              <div className="p-3 border-t border-bordercream flex items-center justify-between gap-3">
-                <p className="text-xs text-muted">
-                  Intellectual mentorship &amp; character formation
-                </p>
-                <div className="w-9 h-9 rounded-lg bg-navy p-1.5 shrink-0 flex items-center justify-center">
-                  <img
-                    src="/Artboard%201100.png"
-                    alt=""
-                    aria-hidden="true"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-              </div>
             </div>
+            <p className="mt-4 text-xs text-muted text-center max-w-[500px] mx-auto lg:mx-0">
+              Intellectual mentorship &amp; character formation
+            </p>
           </div>
 
-          {/* Right Philosophy Copy + Stacked Row Strips */}
-          <div data-gsap="reveal" className="lg:col-span-6 order-1 lg:order-2 space-y-6">
-            <SectionEyebrow>Our Philosophy</SectionEyebrow>
+          {/* Right Philosophy Copy + Hairline-Divided Icon Pillars */}
+          <div data-gsap="reveal" className="order-1 lg:order-2 text-center">
+            <div className="inline-flex items-center justify-center gap-3.5 sm:gap-5 mb-4">
+              <span className="w-10 sm:w-16 h-px bg-[#C49E54]/70" aria-hidden="true" />
+              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#8A6318] whitespace-nowrap">
+                Our Philosophy
+              </span>
+              <span className="w-10 sm:w-16 h-px bg-[#C49E54]/70" aria-hidden="true" />
+            </div>
 
-            <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+            <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em] mb-4">
               Education that goes{' '}
               <span className="text-[#8A6318] font-normal">beyond</span> the classroom
             </h2>
 
-            <p className="text-muted text-sm sm:text-base leading-relaxed max-w-lg">
+            <p className="text-[#38495e] text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-8 sm:mb-10">
               At The School of Excellence, we do not view education as a passive pursuit. We view it as the cultivation of intellect, character, and vision.
             </p>
 
-            {/* Horizontal Stacked Highlight Rows */}
-            <div className="bg-white border border-bordercream rounded-2xl divide-y divide-bordercream">
+            {/* Horizontal Hairline-Divided Feature Columns */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#C49E54]/30 max-w-xl mx-auto">
               {[
                 { icon: GraduationCap, label: 'Holistic Development' },
                 { icon: Users, label: 'Expert Faculty' },
@@ -292,20 +316,25 @@ const Home2: React.FC = () => {
               ].map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.label} className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="w-9 h-9 rounded-lg bg-cream border border-bordercream grid place-items-center text-navy shrink-0">
-                        <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
-                      </span>
-                      <span className="text-sm font-medium text-navy">{item.label}</span>
-                    </div>
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true" />
+                  <div
+                    key={item.label}
+                    className="py-4 sm:py-1 px-4 flex flex-col items-center justify-start text-center"
+                  >
+                    <Icon
+                      size={30}
+                      strokeWidth={1.35}
+                      aria-hidden="true"
+                      className="text-navy mb-3 shrink-0"
+                    />
+                    <span className="font-serif-display text-lg sm:text-[19px] font-medium text-navy leading-snug">
+                      {item.label}
+                    </span>
                   </div>
                 );
               })}
             </div>
 
-            <div className="pt-2">
+            <div className="pt-8 flex justify-center">
               <Link
                 to="/about"
                 className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-navy text-white font-medium text-sm hover:bg-navy/90 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
@@ -360,11 +389,10 @@ const Home2: React.FC = () => {
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActivePillarIdx(idx)}
-                    className={`w-full text-left px-4 py-3.5 rounded-xl border flex items-center justify-between gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
-                      selected
-                        ? 'bg-gold text-navy border-gold'
-                        : 'bg-white/[0.04] text-white/85 border-white/10 hover:bg-white/[0.08] hover:text-white'
-                    }`}
+                    className={`w-full text-left px-4 py-3.5 rounded-xl border flex items-center justify-between gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${selected
+                      ? 'bg-gold text-navy border-gold'
+                      : 'bg-white/[0.04] text-white/85 border-white/10 hover:bg-white/[0.08] hover:text-white'
+                      }`}
                   >
                     <span className="flex items-center gap-3 min-w-0">
                       <Icon size={18} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
@@ -375,9 +403,8 @@ const Home2: React.FC = () => {
                     <ArrowRight
                       size={16}
                       strokeWidth={1.5}
-                      className={`shrink-0 transition-transform duration-150 ${
-                        selected ? 'translate-x-0.5' : 'opacity-50'
-                      }`}
+                      className={`shrink-0 transition-transform duration-150 ${selected ? 'translate-x-0.5' : 'opacity-50'
+                        }`}
                     />
                   </button>
                 );
@@ -427,9 +454,9 @@ const Home2: React.FC = () => {
         </div>
       </section>
 
-      {/* ── PROGRAMMES: INTERACTIVE STAGE LEDGER ── */}
+      {/* ── PROGRAMMES: ARCHITECTURAL STACKED STAGE SHOWCASE ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory border-b border-bordercream">
-        <div className="max-w-6xl mx-auto space-y-10">
+        <div className="max-w-6xl mx-auto space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-xl space-y-3">
               <SectionEyebrow>From First Steps to Final Year</SectionEyebrow>
@@ -443,79 +470,117 @@ const Home2: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Left Compact Stage List */}
-            <div className="lg:col-span-5 bg-white border border-bordercream rounded-2xl divide-y divide-bordercream overflow-hidden">
-              {programmes.map((prog, idx) => {
-                const selected = idx === activeProgIdx;
-                return (
-                  <button
-                    key={prog.tag}
-                    type="button"
-                    onClick={() => setActiveProgIdx(idx)}
-                    className={`w-full text-left p-5 flex items-center justify-between gap-4 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
-                      selected
-                        ? 'bg-navy text-white'
-                        : 'bg-white text-navy hover:bg-cream/65'
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <span
-                        className={`text-xs font-medium block mb-1 ${
-                          selected ? 'text-gold' : 'text-[#8A6318]'
-                        }`}
-                      >
-                        {prog.levels}
-                      </span>
-                      <span className="font-serif-display text-2xl font-medium block leading-tight">
+          <div className="space-y-8 lg:space-y-12">
+            {programmes.map((prog, idx) => {
+              const isDarkMat = prog.theme === 'navy';
+              const matBgClass =
+                prog.theme === 'navy'
+                  ? 'bg-navy text-white'
+                  : prog.theme === 'warm'
+                    ? 'bg-[var(--cream-warm)] text-navy'
+                    : 'bg-cream text-navy';
+              const stickyOffsetClass =
+                idx === 0
+                  ? '[@media(min-width:1024px)_and_(min-height:780px)]:top-24'
+                  : idx === 1
+                    ? '[@media(min-width:1024px)_and_(min-height:780px)]:top-28'
+                    : idx === 2
+                      ? '[@media(min-width:1024px)_and_(min-height:780px)]:top-32'
+                      : '[@media(min-width:1024px)_and_(min-height:780px)]:top-36';
+
+              return (
+                <article
+                  key={prog.tag}
+                  className={`bg-ivory border-t border-bordercream pt-6 [@media(min-width:1024px)_and_(min-height:780px)]:sticky ${stickyOffsetClass}`}
+                >
+                  {/* Top Editorial Row (Title + Tags left, Description right) */}
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start mb-6">
+                    <div className="md:col-span-6 space-y-3">
+                      <h3 className="font-serif-display text-3xl sm:text-4xl font-medium text-navy leading-tight">
                         {prog.stage}
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        <span className="inline-flex items-center px-3 py-1 rounded-md bg-white border border-bordercream text-xs font-medium text-navy">
+                          {prog.levels}
+                        </span>
+                        <span className="inline-flex items-center px-3 py-1 rounded-md bg-white border border-bordercream text-xs font-medium text-[#8A6318]">
+                          {prog.focusTag}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="md:col-span-6 md:pt-1">
+                      <p className="text-muted text-sm sm:text-base leading-relaxed max-w-md md:ml-auto">
+                        {prog.desc}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Chamfered Showcase Container + Framed Stage Preview */}
+                  <Link
+                    to={`/academics#${prog.tag}`}
+                    className={`group block relative px-5 sm:px-8 lg:px-12 pt-5 sm:pt-6 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${matBgClass}`}
+                    style={{
+                      clipPath:
+                        'polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)',
+                    }}
+                  >
+                    {/* Top Frame Caption + Action */}
+                    <div className="flex items-center justify-between gap-4 mb-5 sm:mb-6">
+                      <span
+                        className={`text-xs font-medium ${isDarkMat ? 'text-white/75' : 'text-muted'
+                          }`}
+                      >
+                        {prog.frameLabel}
+                      </span>
+                      <span
+                        className={`inline-flex items-center gap-2 text-xs font-medium transition-colors duration-150 shrink-0 ${isDarkMat
+                          ? 'text-gold group-hover:text-white'
+                          : 'text-navy group-hover:text-[#8A6318]'
+                          }`}
+                      >
+                        <span>Explore stage</span>
+                        <ArrowRight
+                          size={16}
+                          strokeWidth={1.5}
+                          className="transition-transform duration-200 ease-smooth group-hover:translate-x-1"
+                        />
                       </span>
                     </div>
-                    <ArrowRight
-                      size={16}
-                      strokeWidth={1.5}
-                      className={`shrink-0 ${selected ? 'text-gold' : 'text-muted'}`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
 
-            {/* Right Active Stage Brief Sheet */}
-            <div className="lg:col-span-7 bg-cream border border-bordercream rounded-2xl p-6 sm:p-10 flex flex-col justify-between gap-8">
-              <div className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-bordercream">
-                  <span className="inline-block rounded-lg bg-navy text-gold px-3.5 py-1.5 text-xs font-medium">
-                    {currentProg.levels}
-                  </span>
-                  <span className="text-xs text-muted">
-                    Cambridge-Aligned Stage
-                  </span>
-                </div>
+                    {/* Framed Window Card Rising from Bottom Edge */}
+                    <div className="max-w-4xl mx-auto">
+                      <div className="bg-white border border-b-0 border-bordercream rounded-t-xl overflow-hidden transition-transform duration-300 ease-smooth group-hover:-translate-y-1 motion-reduce:transform-none">
+                        <div className="px-4 py-2.5 bg-cream/70 border-b border-bordercream flex items-center justify-between gap-3">
+                          <div className="flex items-center gap-1.5" aria-hidden="true">
+                            <span className="w-2 h-2 rounded-full bg-bordercream" />
+                            <span className="w-2 h-2 rounded-full bg-bordercream" />
+                            <span className="w-2 h-2 rounded-full bg-bordercream" />
+                          </div>
+                          <span className="text-xs font-medium text-muted truncate">
+                            The School of Excellence · {prog.stage}
+                          </span>
+                          <span className="text-xs font-medium text-navy hidden sm:inline">
+                            {prog.levels}
+                          </span>
+                        </div>
 
-                <h3 className="font-serif-display text-3xl sm:text-4xl font-medium text-navy leading-tight">
-                  {currentProg.stage}
-                </h3>
-
-                <p className="text-charcoal text-base sm:text-lg leading-relaxed max-w-xl">
-                  {currentProg.desc}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-bordercream">
-                <Link
-                  to={`/academics#${currentProg.tag}`}
-                  className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-navy text-white text-sm font-medium hover:bg-navy/90 transition-colors duration-150"
-                >
-                  <span>Explore stage</span>
-                  <ArrowRight size={16} strokeWidth={1.5} />
-                </Link>
-
-                <span className="text-xs text-muted">
-                  Playgroup to Grade 12 Continuum
-                </span>
-              </div>
-            </div>
+                        <div className="aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden bg-cream">
+                          <img
+                            src={prog.image}
+                            alt={prog.imageAlt}
+                            width={1200}
+                            height={800}
+                            loading="lazy"
+                            className="w-full h-full object-cover object-[center_22%]"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -655,11 +720,10 @@ const Home2: React.FC = () => {
                       role="tab"
                       aria-selected={selected}
                       onClick={() => setActiveTestimonialIdx(idx)}
-                      className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
-                        selected
-                          ? 'bg-gold text-navy'
-                          : 'bg-white/[0.06] text-white/75 border border-white/15 hover:text-white hover:bg-white/[0.1]'
-                      }`}
+                      className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${selected
+                        ? 'bg-gold text-navy'
+                        : 'bg-white/[0.06] text-white/75 border border-white/15 hover:text-white hover:bg-white/[0.1]'
+                        }`}
                     >
                       {t.year}
                     </button>
