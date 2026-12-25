@@ -207,10 +207,10 @@ const Home2: React.FC = () => {
       cardClass:
         'bg-[var(--ivory)] border-white/80 hover:border-[var(--ey-warm-mustard)]/60 xl:min-h-[296px] shadow-[-10px_-10px_22px_rgba(255,255,255,0.92),12px_12px_26px_rgba(16,20,48,0.12),inset_1px_1px_2px_rgba(255,255,255,0.9)] hover:shadow-[-12px_-12px_26px_rgba(255,255,255,0.96),16px_16px_34px_rgba(16,20,48,0.16),inset_1px_1px_2px_rgba(255,255,255,1)] active:shadow-[inset_6px_6px_14px_rgba(16,20,48,0.12),inset_-6px_-6px_14px_rgba(255,255,255,0.92)]',
       badgeClass:
-        'bg-[#E1B660]/20 text-[var(--brand-charcoal)] shadow-[inset_3px_3px_6px_rgba(40,47,58,0.1),inset_-3px_-3px_6px_rgba(255,255,255,0.9)]',
-      titleClass: 'text-[var(--brand-charcoal)]',
-      descClass: 'text-[#4A5263]',
-      footerBorderClass: 'border-[#7A9A7A]/30',
+        'bg-[#F7F5F2]/85 backdrop-blur-sm text-[var(--midnight-navy)] shadow-[inset_2px_2px_5px_rgba(40,47,58,0.08),inset_-2px_-2px_5px_rgba(255,255,255,0.88)]',
+      titleClass: 'text-[var(--midnight-navy)]',
+      descClass: 'text-[var(--midnight-navy)]/90 font-medium',
+      footerBorderClass: 'border-[var(--midnight-navy)]/20',
       ctaClass: 'text-[var(--midnight-navy)] font-semibold group-hover:opacity-80',
       tag: 'early',
     },
@@ -686,25 +686,23 @@ const Home2: React.FC = () => {
                   e.currentTarget.style.removeProperty('--rx');
                   e.currentTarget.style.removeProperty('--ry');
                 }}
-                className={`group relative stair-card-3d border rounded-2xl flex flex-col justify-between min-h-[248px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${prog.cardClass}`}
+                className={`group relative stair-card-3d p-5 border rounded-2xl flex flex-col justify-between min-h-[248px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${prog.cardClass}`}
               >
                 {prog.eyAccent && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-1.5 grid grid-cols-5 rounded-t-2xl overflow-hidden"
+                    className="pointer-events-none absolute inset-0 rounded-2xl overflow-hidden"
                   >
-                    {[
-                      'var(--ey-sage-green)',
-                      'var(--ey-soft-sky-blue)',
-                      'var(--ey-warm-mustard)',
-                      'var(--ey-terracotta)',
-                      'var(--ey-muted-coral)',
-                    ].map((color) => (
-                      <span key={color} style={{ backgroundColor: color }} />
-                    ))}
+                    <img
+                      src="/home/early-years-pattern.jpg"
+                      alt=""
+                      loading="lazy"
+                      className="w-full h-full object-cover object-center"
+                    />
+                    <span className="absolute inset-0 bg-[#F7F5F2]/35" />
                   </span>
                 )}
-                <div className="stair-card-3d-inner p-5 pb-0">
+                <div className="relative z-10 stair-card-3d-inner">
                   <div className="mb-4">
                     <span className={`inline-block rounded-full px-3 py-1 text-[11px] font-medium leading-snug ${prog.badgeClass}`}>
                       {prog.levels}
@@ -729,47 +727,14 @@ const Home2: React.FC = () => {
                   )}
                 </div>
 
-                {prog.eyAccent ? (
-                  <div className="relative mt-6 px-5 py-4 rounded-b-2xl overflow-hidden">
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 grid grid-cols-5"
-                    >
-                      {[
-                        'var(--ey-sage-green)',
-                        'var(--ey-soft-sky-blue)',
-                        'var(--ey-warm-mustard)',
-                        'var(--ey-terracotta)',
-                        'var(--ey-muted-coral)',
-                      ].map((color) => (
-                        <span key={color} style={{ backgroundColor: color }} />
-                      ))}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-white/25"
-                    />
-                    <div className={`relative z-10 stair-card-3d-inner flex items-center justify-between text-[13px] transition-opacity duration-200 motion-reduce:transition-none ${prog.ctaClass}`}>
-                      <span>Explore stage</span>
-                      <ArrowRight
-                        size={15}
-                        strokeWidth={1.75}
-                        className="transition-transform duration-200 ease-smooth group-hover:translate-x-1 motion-reduce:transition-none"
-                      />
-                    </div>
-                  </div>
-                ) : (
-                  <div className="stair-card-3d-inner mt-6 px-5 pb-5">
-                    <div className={`pt-4 border-t flex items-center justify-between text-[13px] font-medium transition-colors duration-200 motion-reduce:transition-none ${prog.footerBorderClass} ${prog.ctaClass}`}>
-                      <span>Explore stage</span>
-                      <ArrowRight
-                        size={15}
-                        strokeWidth={1.5}
-                        className="transition-transform duration-200 ease-smooth group-hover:translate-x-1 motion-reduce:transition-none"
-                      />
-                    </div>
-                  </div>
-                )}
+                <div className={`relative z-10 stair-card-3d-inner mt-6 pt-4 border-t flex items-center justify-between text-[13px] font-medium transition-colors duration-200 motion-reduce:transition-none ${prog.footerBorderClass} ${prog.ctaClass}`}>
+                  <span>Explore stage</span>
+                  <ArrowRight
+                    size={15}
+                    strokeWidth={1.5}
+                    className="transition-transform duration-200 ease-smooth group-hover:translate-x-1 motion-reduce:transition-none"
+                  />
+                </div>
               </Link>
             ))}
           </div>
