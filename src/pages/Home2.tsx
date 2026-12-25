@@ -352,7 +352,7 @@ const Home2: React.FC = () => {
             </p>
 
             {/* Horizontal Hairline-Divided Feature Columns */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#C49E54]/30 max-w-xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#C49E54]/30 max-w-2xl mx-auto">
               {[
                 { icon: GraduationCap, label: 'Holistic Development' },
                 { icon: Users, label: 'Expert Faculty' },
@@ -362,7 +362,7 @@ const Home2: React.FC = () => {
                 return (
                   <div
                     key={item.label}
-                    className="py-4 sm:py-1 px-4 flex flex-col items-center justify-start text-center"
+                    className="py-4 sm:py-1 px-2 sm:px-3 flex flex-col items-center justify-start text-center"
                   >
                     <Icon
                       size={30}
@@ -370,7 +370,7 @@ const Home2: React.FC = () => {
                       aria-hidden="true"
                       className="text-navy mb-3 shrink-0"
                     />
-                    <span className="font-serif-display text-lg sm:text-[19px] font-medium text-navy leading-snug">
+                    <span className="font-serif-display text-lg lg:text-[17px] xl:text-[18px] font-medium text-navy leading-snug sm:whitespace-nowrap">
                       {item.label}
                     </span>
                   </div>
@@ -498,10 +498,10 @@ const Home2: React.FC = () => {
         </div>
       </section>
 
-      {/* ── PROGRAMMES: ARCHITECTURAL STACKED STAGE SHOWCASE ── */}
+      {/* ── PROGRAMMES: MINIMAL ARCHITECTURAL 2x2 STAGE GALLERY ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory border-b border-bordercream">
-        <div className="max-w-6xl mx-auto space-y-12">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
             <div className="max-w-xl space-y-3">
               <SectionEyebrow>From First Steps to Final Year</SectionEyebrow>
               <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
@@ -514,117 +514,61 @@ const Home2: React.FC = () => {
             </p>
           </div>
 
-          <div className="space-y-8 lg:space-y-12">
-            {programmes.map((prog, idx) => {
-              const isDarkMat = prog.theme === 'navy';
-              const matBgClass =
-                prog.theme === 'navy'
-                  ? 'bg-navy text-white'
-                  : prog.theme === 'warm'
-                    ? 'bg-[var(--cream-warm)] text-navy'
-                    : 'bg-cream text-navy';
-              const stickyOffsetClass =
-                idx === 0
-                  ? '[@media(min-width:1024px)_and_(min-height:780px)]:top-24'
-                  : idx === 1
-                    ? '[@media(min-width:1024px)_and_(min-height:780px)]:top-28'
-                    : idx === 2
-                      ? '[@media(min-width:1024px)_and_(min-height:780px)]:top-32'
-                      : '[@media(min-width:1024px)_and_(min-height:780px)]:top-36';
+          <div
+            data-gsap="stagger"
+            className="grid grid-cols-1 xl:grid-cols-2 gap-5 sm:gap-6"
+          >
+            {programmes.map((prog) => (
+              <Link
+                key={prog.tag}
+                to={`/academics#${prog.tag}`}
+                data-gsap="item"
+                className="group bg-white border border-bordercream rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-[240px_1fr] md:grid-cols-[280px_1fr] xl:grid-cols-[41%_1fr] transition-[border-color,box-shadow,transform] duration-200 ease-smooth hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_12px_28px_rgb(var(--navy-rgb)/0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold motion-reduce:transition-none"
+              >
+                <div className="aspect-[16/10] sm:aspect-auto sm:h-full w-full overflow-hidden bg-cream">
+                  <img
+                    src={prog.image}
+                    alt={prog.imageAlt}
+                    width={1200}
+                    height={800}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-[center_22%] transition-transform duration-500 ease-smooth group-hover:scale-[1.03] motion-reduce:transform-none"
+                  />
+                </div>
 
-              return (
-                <article
-                  key={prog.tag}
-                  className={`bg-ivory border-t border-bordercream pt-6 [@media(min-width:1024px)_and_(min-height:780px)]:sticky ${stickyOffsetClass}`}
-                >
-                  {/* Top Editorial Row (Title + Tags left, Description right) */}
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start mb-6">
-                    <div className="md:col-span-6 space-y-3">
-                      <h3 className="font-serif-display text-3xl sm:text-4xl font-medium text-navy leading-tight">
-                        {prog.stage}
-                      </h3>
-                      <div className="flex flex-wrap gap-2">
-                        <span className="inline-flex items-center px-3 py-1 rounded-md bg-white border border-bordercream text-xs font-medium text-navy">
-                          {prog.levels}
-                        </span>
-                        <span className="inline-flex items-center px-3 py-1 rounded-md bg-white border border-bordercream text-xs font-medium text-[#8A6318]">
-                          {prog.focusTag}
-                        </span>
-                      </div>
+                <div className="p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0">
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs leading-snug">
+                      <span className="font-medium text-navy">{prog.levels}</span>
+                      <span className="text-bordercream" aria-hidden="true">
+                        /
+                      </span>
+                      <span className="font-medium text-[#8A6318]">{prog.focusTag}</span>
                     </div>
 
-                    <div className="md:col-span-6 md:pt-1">
-                      <p className="text-muted text-sm sm:text-base leading-relaxed max-w-md md:ml-auto">
-                        {prog.desc}
-                      </p>
-                    </div>
+                    <h3 className="font-serif-display text-2xl sm:text-[26px] font-medium text-navy leading-tight group-hover:text-[#8A6318] transition-colors duration-200">
+                      {prog.stage}
+                    </h3>
+
+                    <p className="text-muted text-sm leading-relaxed">
+                      {prog.desc}
+                    </p>
                   </div>
 
-                  {/* Chamfered Showcase Container + Framed Stage Preview */}
-                  <Link
-                    to={`/academics#${prog.tag}`}
-                    className={`group block relative px-5 sm:px-8 lg:px-12 pt-5 sm:pt-6 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${matBgClass}`}
-                    style={{
-                      clipPath:
-                        'polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)',
-                    }}
-                  >
-                    {/* Top Frame Caption + Action */}
-                    <div className="flex items-center justify-between gap-4 mb-5 sm:mb-6">
-                      <span
-                        className={`text-xs font-medium ${isDarkMat ? 'text-white/75' : 'text-muted'
-                          }`}
-                      >
-                        {prog.frameLabel}
-                      </span>
-                      <span
-                        className={`inline-flex items-center gap-2 text-xs font-medium transition-colors duration-150 shrink-0 ${isDarkMat
-                          ? 'text-gold group-hover:text-white'
-                          : 'text-navy group-hover:text-[#8A6318]'
-                          }`}
-                      >
-                        <span>Explore stage</span>
-                        <ArrowRight
-                          size={16}
-                          strokeWidth={1.5}
-                          className="transition-transform duration-200 ease-smooth group-hover:translate-x-1"
-                        />
-                      </span>
-                    </div>
-
-                    {/* Framed Window Card Rising from Bottom Edge */}
-                    <div className="max-w-4xl mx-auto">
-                      <div className="bg-white border border-b-0 border-bordercream rounded-t-xl overflow-hidden transition-transform duration-300 ease-smooth group-hover:-translate-y-1 motion-reduce:transform-none">
-                        <div className="px-4 py-2.5 bg-cream/70 border-b border-bordercream flex items-center justify-between gap-3">
-                          <div className="flex items-center gap-1.5" aria-hidden="true">
-                            <span className="w-2 h-2 rounded-full bg-bordercream" />
-                            <span className="w-2 h-2 rounded-full bg-bordercream" />
-                            <span className="w-2 h-2 rounded-full bg-bordercream" />
-                          </div>
-                          <span className="text-xs font-medium text-muted truncate">
-                            The School of Excellence · {prog.stage}
-                          </span>
-                          <span className="text-xs font-medium text-navy hidden sm:inline">
-                            {prog.levels}
-                          </span>
-                        </div>
-
-                        <div className="aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden bg-cream">
-                          <img
-                            src={prog.image}
-                            alt={prog.imageAlt}
-                            width={1200}
-                            height={800}
-                            loading="lazy"
-                            className="w-full h-full object-cover object-[center_22%]"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                </article>
-              );
-            })}
+                  <div className="pt-3.5 border-t border-bordercream/80 flex items-center justify-between gap-3 text-xs font-medium text-navy">
+                    <span className="text-muted truncate">{prog.frameLabel}</span>
+                    <span className="inline-flex items-center gap-1.5 text-navy group-hover:text-[#8A6318] shrink-0 transition-colors duration-150">
+                      <span>Explore stage</span>
+                      <ArrowRight
+                        size={15}
+                        strokeWidth={1.5}
+                        className="transition-transform duration-200 ease-smooth group-hover:translate-x-0.5"
+                      />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
