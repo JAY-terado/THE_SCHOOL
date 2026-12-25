@@ -10,6 +10,8 @@ export interface HeroSlide {
   mobileImage?: string;
   imageAlt: string;
   objectPosition?: string;
+  headlineTop?: string;
+  headlineBottom?: string;
 }
 
 interface HeroCarouselProps {
@@ -25,6 +27,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
 
   const bgRef = useRef<HTMLDivElement | null>(null);
   const fixedContentRef = useRef<HTMLDivElement | null>(null);
+  const headlineRef = useRef<HTMLDivElement | null>(null);
   const [reducedMotion] = useState(() => prefersReducedMotion());
 
   const nextSlide = useCallback(() => {
@@ -89,6 +92,30 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
   };
 
   const currentSlide = slides[activeIndex];
+  const headlineTop = currentSlide.headlineTop ?? 'WHERE POTENTIAL';
+  const headlineBottom = currentSlide.headlineBottom ?? 'BECOMES EXCELLENCE';
+  const headlineKey = `${headlineTop}|${headlineBottom}`;
+  const prevHeadlineKeyRef = useRef<string>(headlineKey);
+
+  useEffect(() => {
+    if (prevHeadlineKeyRef.current === headlineKey) return;
+    prevHeadlineKeyRef.current = headlineKey;
+    if (reducedMotion || !headlineRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        headlineRef.current,
+        { y: 8, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.45,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        }
+      );
+    });
+    return () => ctx.revert();
+  }, [headlineKey, reducedMotion]);
 
   return (
     <section
@@ -176,13 +203,13 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
         ref={fixedContentRef}
         className="relative z-10 max-w-5xl mx-auto w-full space-y-3.5 sm:space-y-5 [@media(max-height:680px)]:space-y-3"
       >
-        <div className="text-center max-w-3xl mx-auto">
+        <div ref={headlineRef} className="text-center max-w-3xl mx-auto">
           <h1 className="font-serif-display font-medium leading-[1.04] tracking-[-0.02em] text-white [text-shadow:0_2px_18px_rgb(var(--navy-rgb)/0.65)]">
             <span className="block text-lg sm:text-3xl md:text-3xl lg:text-4xl [@media(max-height:680px)]:text-2xl text-white/95">
-              WHERE POTENTIAL
+              {headlineTop}
             </span>
             <span className="block text-[30px] sm:text-5xl md:text-[52px] lg:text-[56px] xl:text-[64px] [@media(max-height:680px)]:text-[36px] text-gold mt-0.5">
-              BECOMES EXCELLENCE
+              {headlineBottom}
             </span>
           </h1>
         </div>

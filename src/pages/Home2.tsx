@@ -35,6 +35,8 @@ const Home2: React.FC = () => {
       mobileImage: '/home/hero-mobile.webp',
       imageAlt: 'Students in navy and gold blazers walking through the sunlit colonnade at The School of Excellence',
       objectPosition: 'object-[center_20%]',
+      headlineTop: 'WHERE POTENTIAL',
+      headlineBottom: 'BECOMES EXCELLENCE',
     },
     {
       id: 'academics',
@@ -42,6 +44,8 @@ const Home2: React.FC = () => {
       desktopImage: '/academics/middle-school.webp',
       imageAlt: 'Middle school students collaborating around a solar-powered sustainable community model',
       objectPosition: 'object-[center_18%]',
+      headlineTop: 'WHERE CURIOSITY',
+      headlineBottom: 'SHAPES THE FUTURE',
     },
     {
       id: 'spaces',
@@ -49,6 +53,8 @@ const Home2: React.FC = () => {
       desktopImage: '/campus/library-lounge.webp',
       imageAlt: 'Students reading in the sunlit Central Library and Reading Lounge',
       objectPosition: 'object-[center_28%]',
+      headlineTop: 'WHERE READING',
+      headlineBottom: 'IGNITES IMAGINATION',
     },
     {
       id: 'community',
@@ -56,6 +62,8 @@ const Home2: React.FC = () => {
       desktopImage: '/pages/campus-life.webp',
       imageAlt: 'Students smiling together in conversation across the sunlit courtyard',
       objectPosition: 'object-[center_20%]',
+      headlineTop: 'WHERE CHARACTER',
+      headlineBottom: 'LEADS WITH PURPOSE',
     },
   ];
 
@@ -235,22 +243,58 @@ const Home2: React.FC = () => {
       <div className="min-h-[calc(100dvh-64px-49px-max(0.5rem,env(safe-area-inset-bottom)))] md:min-h-[calc(100dvh-68px)] xl:min-h-[calc(100dvh-76px)] [@media(max-height:660px)]:md:min-h-[calc(100dvh-64px)] flex flex-col">
         <HeroCarousel slides={heroSlides} facts={heroFacts} />
 
-        {/* ── HIGHLIGHTS: ARCHITECTURAL NAVY PILL RAIL ── */}
+        {/* ── HIGHLIGHTS: ARCHITECTURAL NAVY HAIRLINE RIBBON ── */}
         <section
-          className="bg-navy py-3 px-4 sm:px-6 md:pr-14 xl:px-8 border-t border-white/10 border-b border-gold/25 shrink-0"
+          className="bg-navy py-2.5 border-t border-gold/25 border-b border-gold/40 shrink-0"
           aria-label="School Highlights"
         >
-          <div className="max-w-6xl mx-auto">
-            <div className="flex flex-wrap items-center justify-center xl:justify-between gap-2">
-              {highlights.map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.06] border border-white/15 text-xs font-medium text-white/90 whitespace-nowrap"
+          {/* Mobile, Tablet & Nest Hub (<1280px): seamless single-line ticker */}
+          <div className="xl:hidden relative overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-navy to-transparent z-10"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-navy to-transparent z-10"
+            />
+            <div className="flex w-max animate-highlights-marquee hover:[animation-play-state:paused] active:[animation-play-state:paused] motion-reduce:overflow-x-auto motion-reduce:w-full motion-reduce:scrollbar-none">
+              {[0, 1].map((dupIdx) => (
+                <div
+                  key={dupIdx}
+                  aria-hidden={dupIdx === 1}
+                  className="flex shrink-0 items-center gap-4 sm:gap-5 pr-4 sm:pr-5 text-[11px] font-medium text-white/90 uppercase tracking-[0.07em] whitespace-nowrap"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true" />
-                  <span>{item}</span>
-                </span>
+                  {highlights.map((item) => (
+                    <React.Fragment key={item}>
+                      <span className="inline-flex items-center gap-2">
+                        <span className="w-1 h-1 rotate-45 bg-gold shrink-0" aria-hidden="true" />
+                        <span>{item}</span>
+                      </span>
+                      <span className="h-3 w-px bg-gold/30 shrink-0" aria-hidden="true" />
+                    </React.Fragment>
+                  ))}
+                </div>
               ))}
+            </div>
+          </div>
+
+          {/* Desktop & Nest Hub Max (1280px+): single-row typographic hairline rail */}
+          <div className="hidden xl:block px-12 2xl:px-8">
+            <div className="max-w-7xl mx-auto">
+              <div className="flex items-center justify-between gap-x-2 text-[11px] font-medium uppercase tracking-[0.06em]">
+                {highlights.map((item, idx) => (
+                  <React.Fragment key={item}>
+                    {idx > 0 && (
+                      <span className="h-3 w-px bg-gold/30 shrink-0" aria-hidden="true" />
+                    )}
+                    <span className="inline-flex items-center gap-2 text-white/90 hover:text-gold transition-colors duration-200 whitespace-nowrap cursor-default">
+                      <span className="w-1 h-1 rotate-45 bg-gold/80 shrink-0" aria-hidden="true" />
+                      <span>{item}</span>
+                    </span>
+                  </React.Fragment>
+                ))}
+              </div>
             </div>
           </div>
         </section>
