@@ -105,13 +105,27 @@ const Home: React.FC = () => {
     },
   ];
 
-  const programmes = [
+  const programmes: {
+    num: string;
+    stage: string;
+    levels: string;
+    desc?: string;
+    bullets?: string[];
+    cardClass: string;
+    badgeClass: string;
+    numClass: string;
+    titleClass: string;
+    descClass: string;
+    footerBorderClass: string;
+    ctaClass: string;
+    tag: string;
+  }[] = [
     {
       num: '01',
       stage: 'Early Years',
       levels: 'Playgroup · Nursery · Jr KG · Sr KG',
       desc: 'Play-based discovery, sensory richness, and joyful beginnings—where curiosity is born.',
-      cardClass: 'bg-white border-bordercream hover:border-gold lg:min-h-[268px] xl:min-h-[296px]',
+      cardClass: 'bg-white border-bordercream hover:border-gold xl:min-h-[268px]',
       badgeClass: 'bg-cream text-navy',
       numClass: 'text-muted/60',
       titleClass: 'text-navy',
@@ -125,7 +139,7 @@ const Home: React.FC = () => {
       stage: 'Primary School',
       levels: 'Grades 1–5',
       desc: 'Strong foundations in literacy, numeracy, and inquiry—where a love of learning deepens.',
-      cardClass: 'bg-cream border-[var(--cream-border-warm)] hover:border-gold lg:min-h-[308px] xl:min-h-[348px]',
+      cardClass: 'bg-cream border-[var(--cream-border-warm)] hover:border-gold xl:min-h-[304px]',
       badgeClass: 'bg-[var(--cream-badge)] text-navy',
       numClass: 'text-muted/60',
       titleClass: 'text-navy',
@@ -136,10 +150,10 @@ const Home: React.FC = () => {
     },
     {
       num: '03',
-      stage: 'Middle School',
+      stage: 'Lower Secondary',
       levels: 'Grades 6–8',
       desc: 'Analytical thinking, project-based learning, and leadership—where identity and ambition form.',
-      cardClass: 'bg-navy border-navy hover:border-gold/80 lg:min-h-[348px] xl:min-h-[400px]',
+      cardClass: 'bg-navy border-navy hover:border-gold/80 xl:min-h-[344px]',
       badgeClass: 'bg-white/15 text-white',
       numClass: 'text-white/50',
       titleClass: 'text-white',
@@ -150,14 +164,31 @@ const Home: React.FC = () => {
     },
     {
       num: '04',
-      stage: 'Secondary School',
-      levels: 'Grades 9–12',
+      stage: 'Upper Secondary',
+      levels: 'Grades 9–10',
       desc: 'Academic excellence, career readiness, and university pathways—where futures are built.',
-      cardClass: 'bg-navy border-navy hover:border-gold/80 lg:min-h-[388px] xl:min-h-[452px]',
+      cardClass: 'bg-navy border-navy hover:border-gold/80 xl:min-h-[384px]',
       badgeClass: 'bg-white/15 text-white',
       numClass: 'text-white/50',
       titleClass: 'text-white',
       descClass: 'text-white/80',
+      footerBorderClass: 'border-white/15',
+      ctaClass: 'text-gold group-hover:text-white',
+      tag: 'secondary',
+    },
+    {
+      num: '05',
+      stage: 'Advance (AS & A Level)',
+      levels: 'Grades 11–12',
+      bullets: [
+        'AS Level — Advanced Subsidiary Level, typically completed in one year (Grade 11).',
+        'A Level — Advanced Level, typically completed over two years (Grades 11–12).',
+      ],
+      cardClass: 'bg-navy border-gold/45 hover:border-gold sm:col-span-2 lg:col-span-2 xl:col-span-1 xl:min-h-[428px]',
+      badgeClass: 'bg-gold text-navy font-semibold',
+      numClass: 'text-gold/80',
+      titleClass: 'text-white',
+      descClass: 'text-white/85',
       footerBorderClass: 'border-white/15',
       ctaClass: 'text-gold group-hover:text-white',
       tag: 'secondary',
@@ -417,7 +448,7 @@ const Home: React.FC = () => {
             />
           </svg>
 
-          <div className="relative z-10 max-w-6xl mx-auto">
+          <div className="relative z-10 max-w-7xl mx-auto">
             <div className="max-w-xl mb-10 space-y-3">
               <SectionEyebrow>From First Steps to Final Year</SectionEyebrow>
               <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
@@ -425,20 +456,20 @@ const Home: React.FC = () => {
                 <span className="italic text-gold font-normal">thoughtfully designed</span>
               </h2>
               <p className="text-muted text-[15px] leading-relaxed pt-1 max-w-md">
-                Four progressive stages tailored to how students think, question, and mature—from Playgroup foundations to Grade 12 university readiness.
+                Five progressive stages tailored to how students think, question, and mature—from Playgroup foundations to Grade 12 university readiness.
               </p>
             </div>
 
-            <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:items-end">
+            <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 xl:gap-5 xl:items-end">
               {programmes.map((prog) => (
                 <Link
-                  key={prog.tag}
+                  key={prog.stage}
                   to={`/academics#${prog.tag}`}
                   data-gsap="item"
-                  className={`group p-6 border rounded-2xl flex flex-col justify-between min-h-[248px] transition-[transform,border-color,box-shadow] duration-200 ease-smooth hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgb(var(--navy-rgb)/0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold motion-reduce:transition-none ${prog.cardClass}`}
+                  className={`group p-5 xl:p-5 border rounded-2xl flex flex-col justify-between min-h-[248px] transition-[transform,border-color,box-shadow] duration-200 ease-smooth hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgb(var(--navy-rgb)/0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold motion-reduce:transition-none ${prog.cardClass}`}
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-3 mb-5">
+                    <div className="flex items-start justify-between gap-2.5 mb-5">
                       <span className={`inline-block rounded-full px-3 py-1 text-xs font-medium leading-snug ${prog.badgeClass}`}>
                         {prog.levels}
                       </span>
@@ -449,9 +480,20 @@ const Home: React.FC = () => {
                     <h3 className={`font-serif-display text-2xl font-medium leading-[1.15] mb-3 ${prog.titleClass}`}>
                       {prog.stage}
                     </h3>
-                    <p className={`text-sm leading-relaxed ${prog.descClass}`}>
-                      {prog.desc}
-                    </p>
+                    {prog.bullets ? (
+                      <ul className={`space-y-2 text-[13px] leading-relaxed list-none p-0 m-0 ${prog.descClass}`}>
+                        {prog.bullets.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <span className="text-gold shrink-0 mt-0.5" aria-hidden="true">–</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className={`text-sm leading-relaxed ${prog.descClass}`}>
+                        {prog.desc}
+                      </p>
+                    )}
                   </div>
 
                   <div className={`mt-6 pt-4 border-t flex items-center justify-between text-[13px] font-medium transition-colors duration-200 motion-reduce:transition-none ${prog.footerBorderClass} ${prog.ctaClass}`}>

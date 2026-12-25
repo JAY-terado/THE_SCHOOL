@@ -117,50 +117,161 @@ const Home2: React.FC = () => {
     },
   ];
 
-  const programmes = [
+  const programmes: {
+    stage: string;
+    levels: string;
+    focusTag: string;
+    frameLabel: string;
+    desc?: string;
+    bullets?: string[];
+    image: string;
+    imageAlt: string;
+    tag: string;
+    featured?: boolean;
+  }[] = [
+      {
+        stage: 'Early Years',
+        levels: 'Playgroup · Nursery · Jr KG · Sr KG',
+        focusTag: 'Sensory Discovery',
+        frameLabel: 'Foundational discovery & joyful beginnings',
+        desc: 'Play-based discovery, sensory richness, and joyful beginnings—where curiosity is born.',
+        image: '/academics/early-years.webp',
+        imageAlt: 'Young learners exploring wooden geometric shapes with a guiding teacher in Early Years',
+        tag: 'early',
+      },
+      {
+        stage: 'Primary School',
+        levels: 'Grades 1–5',
+        focusTag: 'Core Foundations',
+        frameLabel: 'Literacy, numeracy & guided inquiry',
+        desc: 'Strong foundations in literacy, numeracy, and inquiry—where a love of learning deepens.',
+        image: '/academics/primary-school.webp',
+        imageAlt: 'Two primary students reading illustrated storybooks together in the sunlit library',
+        tag: 'primary',
+      },
+      {
+        stage: 'Lower Secondary',
+        levels: 'Grades 6–8',
+        focusTag: 'Inquiry & Leadership',
+        frameLabel: 'Project-based thinking & collaboration',
+        desc: 'Analytical thinking, project-based learning, and leadership—where identity and ambition form.',
+        image: '/academics/middle-school.webp',
+        imageAlt: 'Lower secondary students collaborating around a solar-powered sustainable community model',
+        tag: 'middle',
+      },
+      {
+        stage: 'Upper Secondary',
+        levels: 'Grades 9–10',
+        focusTag: 'University Pathways',
+        frameLabel: 'Academic mastery & career readiness',
+        desc: 'Academic excellence, career readiness, and university pathways—where futures are built.',
+        image: '/academics/secondary-school.webp',
+        imageAlt: 'Upper secondary students discussing design sketches at an easel in the studio',
+        tag: 'secondary',
+      },
+      {
+        stage: 'Advance (AS & A Level)',
+        levels: 'Grades 11–12',
+        focusTag: 'Cambridge Pathways',
+        frameLabel: 'Pre-university specialist qualifications',
+        bullets: [
+          'AS Level — Advanced Subsidiary Level, typically completed in one year (Grade 11).',
+          'A Level — Advanced Level, typically completed over two years (Grades 11–12).',
+        ],
+        image: '/campus/science-labs.webp',
+        imageAlt: 'Senior students conducting advanced research and inquiry in the science laboratory',
+        tag: 'secondary',
+        featured: true,
+      },
+    ];
+
+  const staircaseProgrammes: {
+    stage: string;
+    levels: string;
+    desc?: string;
+    bullets?: string[];
+    eyAccent?: boolean;
+    cardClass: string;
+    badgeClass: string;
+    titleClass: string;
+    descClass: string;
+    footerBorderClass: string;
+    ctaClass: string;
+    tag: string;
+  }[] = [
     {
       stage: 'Early Years',
-      levels: 'Playgroup · Nursery · Jr KG · Sr KG',
-      focusTag: 'Sensory Discovery',
-      frameLabel: 'Foundational discovery & joyful beginnings',
+      levels: 'Playgroup – Sr KG',
       desc: 'Play-based discovery, sensory richness, and joyful beginnings—where curiosity is born.',
-      image: '/academics/early-years.webp',
-      imageAlt: 'Young learners exploring wooden geometric shapes with a guiding teacher in Early Years',
+      eyAccent: true,
+      cardClass:
+        'bg-[var(--ivory)] border-white/80 hover:border-[var(--ey-warm-mustard)]/60 xl:min-h-[296px] shadow-[-10px_-10px_22px_rgba(255,255,255,0.92),12px_12px_26px_rgba(16,20,48,0.12),inset_1px_1px_2px_rgba(255,255,255,0.9)] hover:shadow-[-12px_-12px_26px_rgba(255,255,255,0.96),16px_16px_34px_rgba(16,20,48,0.16),inset_1px_1px_2px_rgba(255,255,255,1)] active:shadow-[inset_6px_6px_14px_rgba(16,20,48,0.12),inset_-6px_-6px_14px_rgba(255,255,255,0.92)]',
+      badgeClass:
+        'bg-[#E1B660]/20 text-[var(--brand-charcoal)] shadow-[inset_3px_3px_6px_rgba(40,47,58,0.1),inset_-3px_-3px_6px_rgba(255,255,255,0.9)]',
+      titleClass: 'text-[var(--brand-charcoal)]',
+      descClass: 'text-[#4A5263]',
+      footerBorderClass: 'border-[#7A9A7A]/30',
+      ctaClass: 'text-[var(--midnight-navy)] font-semibold group-hover:opacity-80',
       tag: 'early',
-      theme: 'cream' as const,
     },
     {
       stage: 'Primary School',
       levels: 'Grades 1–5',
-      focusTag: 'Core Foundations',
-      frameLabel: 'Literacy, numeracy & guided inquiry',
       desc: 'Strong foundations in literacy, numeracy, and inquiry—where a love of learning deepens.',
-      image: '/academics/primary-school.webp',
-      imageAlt: 'Two primary students reading illustrated storybooks together in the sunlit library',
+      cardClass:
+        'bg-[var(--stone)] border-white/55 hover:border-[var(--heritage-gold)]/70 xl:min-h-[344px] shadow-[-10px_-10px_22px_rgba(255,255,255,0.85),12px_12px_26px_rgba(40,47,58,0.22),inset_1px_1px_2px_rgba(255,255,255,0.65)] hover:shadow-[-12px_-12px_26px_rgba(255,255,255,0.92),16px_16px_34px_rgba(40,47,58,0.28),inset_1px_1px_2px_rgba(255,255,255,0.8)] active:shadow-[inset_6px_6px_14px_rgba(40,47,58,0.24),inset_-6px_-6px_14px_rgba(255,255,255,0.75)]',
+      badgeClass:
+        'bg-[var(--stone)] text-[var(--brand-charcoal)] shadow-[inset_3px_3px_6px_rgba(40,47,58,0.18),inset_-3px_-3px_6px_rgba(255,255,255,0.78)]',
+      titleClass: 'text-[var(--brand-charcoal)]',
+      descClass: 'text-[#3B4250]',
+      footerBorderClass: 'border-[var(--brand-charcoal)]/15',
+      ctaClass: 'text-[var(--brand-charcoal)] group-hover:text-[var(--midnight-navy)]',
       tag: 'primary',
-      theme: 'navy' as const,
     },
     {
-      stage: 'Middle School',
+      stage: 'Lower Secondary',
       levels: 'Grades 6–8',
-      focusTag: 'Inquiry & Leadership',
-      frameLabel: 'Project-based thinking & collaboration',
       desc: 'Analytical thinking, project-based learning, and leadership—where identity and ambition form.',
-      image: '/academics/middle-school.webp',
-      imageAlt: 'Middle school students collaborating around a solar-powered sustainable community model',
+      cardClass:
+        'bg-[var(--slate-grey)] border-white/25 hover:border-[var(--heritage-gold)]/80 xl:min-h-[392px] shadow-[-9px_-9px_20px_rgba(255,255,255,0.7),12px_14px_28px_rgba(16,20,48,0.28),inset_2px_2px_5px_rgba(255,255,255,0.22),inset_-3px_-3px_7px_rgba(40,47,58,0.45)] hover:shadow-[-11px_-11px_24px_rgba(255,255,255,0.78),16px_18px_36px_rgba(16,20,48,0.34),inset_2px_2px_6px_rgba(255,255,255,0.28),inset_-3px_-3px_8px_rgba(40,47,58,0.52)] active:shadow-[inset_6px_6px_14px_rgba(32,37,48,0.55),inset_-4px_-4px_10px_rgba(145,154,176,0.35)]',
+      badgeClass:
+        'bg-[#62697A] text-white shadow-[inset_3px_3px_6px_rgba(24,28,38,0.45),inset_-2px_-2px_5px_rgba(145,154,176,0.32)]',
+      titleClass: 'text-white',
+      descClass: 'text-white/95',
+      footerBorderClass: 'border-white/25',
+      ctaClass: 'text-white group-hover:text-white/85',
       tag: 'middle',
-      theme: 'warm' as const,
     },
     {
-      stage: 'Secondary School',
-      levels: 'Grades 9–12',
-      focusTag: 'University Pathways',
-      frameLabel: 'Academic mastery & career readiness',
+      stage: 'Upper Secondary',
+      levels: 'Grades 9–10',
       desc: 'Academic excellence, career readiness, and university pathways—where futures are built.',
-      image: '/academics/secondary-school.webp',
-      imageAlt: 'Secondary students discussing design sketches at an easel in the studio',
+      cardClass:
+        'bg-[var(--midnight-navy)] border-white/10 hover:border-[var(--heritage-gold)]/70 xl:min-h-[440px] shadow-[-8px_-8px_20px_rgba(255,255,255,0.62),12px_14px_28px_rgba(16,20,48,0.34),inset_2px_2px_5px_rgba(255,255,255,0.12),inset_-3px_-3px_7px_rgba(6,8,22,0.75)] hover:shadow-[-10px_-10px_24px_rgba(255,255,255,0.72),16px_18px_36px_rgba(16,20,48,0.4),inset_2px_2px_6px_rgba(255,255,255,0.16),inset_-3px_-3px_8px_rgba(6,8,22,0.85)] active:shadow-[inset_7px_7px_16px_rgba(5,7,20,0.85),inset_-5px_-5px_12px_rgba(40,48,96,0.35)]',
+      badgeClass:
+        'bg-[#0D1028] text-white shadow-[inset_3px_3px_7px_rgba(4,5,16,0.9),inset_-2px_-2px_5px_rgba(58,70,130,0.48)]',
+      titleClass: 'text-white',
+      descClass: 'text-white/85',
+      footerBorderClass: 'border-white/15',
+      ctaClass: 'text-[var(--heritage-gold)] group-hover:text-white',
       tag: 'secondary',
-      theme: 'navy' as const,
+    },
+    {
+      stage: 'Advance (AS & A Level)',
+      levels: 'Grades 11–12',
+      bullets: [
+        'AS Level — Advanced Subsidiary Level, typically completed in one year (Grade 11).',
+        'A Level — Advanced Level, typically completed over two years (Grades 11–12).',
+      ],
+      cardClass:
+        'bg-[var(--heritage-gold)] border-[#D5BC8B]/50 hover:border-[var(--midnight-navy)]/40 sm:col-span-2 lg:col-span-2 xl:col-span-1 xl:min-h-[488px] shadow-[-8px_-8px_20px_rgba(255,255,255,0.68),12px_14px_28px_rgba(16,20,48,0.22),inset_2px_2px_5px_rgba(255,244,220,0.35),inset_-3px_-3px_7px_rgba(105,83,42,0.38)] hover:shadow-[-10px_-10px_24px_rgba(255,255,255,0.8),16px_18px_36px_rgba(16,20,48,0.28),inset_2px_2px_6px_rgba(255,244,220,0.45),inset_-3px_-3px_8px_rgba(105,83,42,0.45)] active:shadow-[inset_6px_6px_14px_rgba(105,83,42,0.45),inset_-5px_-5px_12px_rgba(255,244,220,0.4)]',
+      badgeClass:
+        'bg-[#A48856] text-[var(--midnight-navy)] font-semibold shadow-[inset_3px_3px_6px_rgba(84,65,30,0.5),inset_-2px_-2px_5px_rgba(246,229,192,0.48)]',
+      titleClass: 'text-[var(--midnight-navy)]',
+      descClass: 'text-[var(--midnight-navy)]/90',
+      footerBorderClass: 'border-[var(--midnight-navy)]/15',
+      ctaClass: 'text-[var(--midnight-navy)] group-hover:text-[var(--brand-charcoal)]',
+      tag: 'secondary',
     },
   ];
 
@@ -313,7 +424,7 @@ const Home2: React.FC = () => {
                 className="pointer-events-none absolute -bottom-2.5 -left-2.5 right-3 top-3 rounded-[96px_48px_24px_64px] border border-gold/45"
               />
 
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[96px_48px_24px_64px] shadow-[0_14px_36px_rgba(11,28,52,0.08)] bg-cream">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[96px_48px_24px_64px] shadow-[0_14px_36px_rgba(16,20,48,0.08)] bg-cream">
                 <img
                   src="/home/our-philosophy.webp"
                   alt="An educator mentoring two students as they discuss a structural bridge model in class"
@@ -389,9 +500,9 @@ const Home2: React.FC = () => {
       </section>
 
       {/* ── PILLARS: WHY FAMILIES CHOOSE US (NAVY EDITION) ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-navy text-white border-b border-white/10">
+      <section className="py-12 sm:py-16 xl:py-20 px-4 sm:px-6 md:pr-14 xl:px-8 bg-navy text-white border-b border-white/10">
         <div className="max-w-6xl mx-auto">
-          <div data-gsap="reveal" className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <div data-gsap="reveal" className="text-center max-w-2xl mx-auto mb-10">
             <div className="inline-flex items-center justify-center gap-3.5 sm:gap-5 mb-4">
               <span className="w-10 sm:w-16 h-px bg-gold/60" aria-hidden="true" />
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-gold whitespace-nowrap">
@@ -434,29 +545,15 @@ const Home2: React.FC = () => {
               );
             })}
           </div>
-
-          <div className="pt-8 sm:pt-10 flex justify-center">
-            <Link
-              to="/about"
-              className="group inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-gold text-navy font-medium text-sm hover:bg-gold/90 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
-            >
-              <span>Our Heritage &amp; Values</span>
-              <ArrowRight
-                size={16}
-                strokeWidth={1.5}
-                className="transition-transform duration-200 ease-smooth group-hover:translate-x-1 motion-reduce:transition-none"
-              />
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* ── PROGRAMMES: MINIMAL ARCHITECTURAL 2x2 STAGE GALLERY ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory border-b border-bordercream">
-        <div className="max-w-6xl mx-auto">
-          <div data-gsap="reveal" className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+      {/* ── PROGRAMMES: SINGLE-VIEWPORT 5-COLUMN ARCHITECTURAL GALLERY ── */}
+      <section className="py-10 sm:py-12 xl:py-12 px-4 sm:px-6 md:pr-14 xl:px-10 bg-ivory border-b border-bordercream">
+        <div className="max-w-7xl mx-auto">
+          <div data-gsap="reveal" className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
             <div className="max-w-xl">
-              <div className="inline-flex items-center gap-3.5 sm:gap-5 mb-4">
+              <div className="inline-flex items-center gap-3.5 sm:gap-5 mb-3">
                 <span className="w-10 sm:w-16 h-px bg-[#C49E54]/70" aria-hidden="true" />
                 <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#8A6318] whitespace-nowrap">
                   From First Steps to Final Year
@@ -464,29 +561,29 @@ const Home2: React.FC = () => {
                 <span className="w-10 sm:w-16 h-px bg-[#C49E54]/70" aria-hidden="true" />
               </div>
 
-              <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+              <h2 className="font-serif-display text-3xl sm:text-4xl xl:text-[42px] font-medium text-navy leading-[1.08] tracking-[-0.01em]">
                 A complete journey,<br />
                 <span className="italic text-[#8A6318] font-normal">thoughtfully designed</span>
               </h2>
             </div>
 
-            <p className="text-[#38495e] text-sm sm:text-base leading-relaxed max-w-md">
-              Four progressive stages tailored to how students think, question, and mature—from Playgroup foundations to Grade 12 university readiness.
+            <p className="text-[#38495e] text-sm sm:text-[15px] leading-relaxed max-w-md">
+              Five progressive stages tailored to how students think, question, and mature—from Playgroup foundations to Grade 12 university readiness.
             </p>
           </div>
 
           <div
             data-gsap="stagger"
-            className="grid grid-cols-1 xl:grid-cols-2 gap-5 sm:gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 xl:gap-4 items-stretch"
           >
             {programmes.map((prog) => (
               <Link
-                key={prog.tag}
+                key={prog.stage}
                 to={`/academics#${prog.tag}`}
                 data-gsap="item"
-                className="group bg-white border border-bordercream rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-[240px_1fr] md:grid-cols-[280px_1fr] xl:grid-cols-[41%_1fr] transition-[border-color,box-shadow,transform] duration-200 ease-smooth hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_12px_28px_rgb(var(--navy-rgb)/0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold motion-reduce:transition-none"
+                className="group bg-white border border-bordercream rounded-2xl overflow-hidden flex flex-col transition-[border-color,box-shadow,transform] duration-200 ease-smooth hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_12px_28px_rgb(var(--navy-rgb)/0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold motion-reduce:transition-none"
               >
-                <div className="aspect-[16/10] sm:aspect-auto sm:h-full w-full overflow-hidden bg-cream">
+                <div className="aspect-[16/9] w-full overflow-hidden bg-cream shrink-0">
                   <img
                     src={prog.image}
                     alt={prog.imageAlt}
@@ -497,37 +594,182 @@ const Home2: React.FC = () => {
                   />
                 </div>
 
-                <div className="p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0">
-                  <div className="space-y-2.5">
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs leading-snug">
-                      <span className="font-medium text-navy">{prog.levels}</span>
-                      <span className="text-bordercream" aria-hidden="true">
-                        /
-                      </span>
-                      <span className="font-medium text-[#8A6318]">{prog.focusTag}</span>
-                    </div>
+                <div className="p-3.5 xl:p-4 flex-1 flex flex-col justify-between gap-3.5 min-w-0">
+                  <div className="space-y-1.5">
+                    <span className="block text-[11px] font-semibold text-[#8A6318] leading-snug">
+                      {prog.levels}
+                    </span>
 
-                    <h3 className="font-serif-display text-2xl sm:text-[26px] font-medium text-navy leading-tight group-hover:text-[#8A6318] transition-colors duration-200">
+                    <h3 className="font-serif-display text-lg xl:text-[20px] font-medium text-navy leading-tight group-hover:text-[#8A6318] transition-colors duration-200">
                       {prog.stage}
                     </h3>
 
-                    <p className="text-muted text-sm leading-relaxed">
-                      {prog.desc}
-                    </p>
+                    {prog.bullets ? (
+                      <ul className="space-y-1.5 pt-0.5 text-muted text-[11.5px] leading-[1.45] list-none p-0 m-0">
+                        {prog.bullets.map((item) => (
+                          <li key={item} className="flex items-start gap-1.5">
+                            <span className="text-[#8A6318] font-medium shrink-0" aria-hidden="true">–</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-muted text-xs leading-relaxed">
+                        {prog.desc}
+                      </p>
+                    )}
                   </div>
 
-                  <div className="pt-3.5 border-t border-bordercream/80 flex items-center justify-between gap-3 text-xs font-medium text-navy">
-                    <span className="text-muted truncate">{prog.frameLabel}</span>
-                    <span className="inline-flex items-center gap-1.5 text-navy group-hover:text-[#8A6318] shrink-0 transition-colors duration-150">
+                  <div className="pt-2.5 border-t border-bordercream/80 flex items-center justify-between gap-2 text-xs font-medium text-navy group-hover:text-[#8A6318] transition-colors duration-150">
+                    <span>Explore stage</span>
+                    <ArrowRight
+                      size={14}
+                      strokeWidth={1.5}
+                      className="transition-transform duration-200 ease-smooth group-hover:translate-x-0.5"
+                    />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── PROGRAMMES OVERVIEW (FROM HOME COMPARISON) ── */}
+      <section className="relative overflow-hidden py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory border-b border-bordercream">
+        {/* Smooth layered cream contour planes rising subtly behind the staircase */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 720"
+          fill="none"
+          preserveAspectRatio="none"
+          className="pointer-events-none select-none absolute inset-0 w-full h-full"
+        >
+          <path
+            d="M 0 430 C 420 430, 820 225, 1440 195 L 1440 720 L 0 720 Z"
+            fill="var(--cream-contour)"
+          />
+          <path
+            d="M 0 555 C 480 545, 920 345, 1440 295 L 1440 720 L 0 720 Z"
+            fill="var(--cream-warm)"
+            fillOpacity="0.6"
+          />
+        </svg>
+
+        <div className="relative z-10 max-w-7xl mx-auto">
+          <div className="max-w-xl mb-10 space-y-3">
+            <SectionEyebrow>From First Steps to Final Year</SectionEyebrow>
+            <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+              A complete journey,<br />
+              <span className="italic text-gold font-normal">thoughtfully designed</span>
+            </h2>
+            <p className="text-muted text-[15px] leading-relaxed pt-1 max-w-md">
+              Five progressive stages tailored to how students think, question, and mature—from Playgroup foundations to Grade 12 university readiness.
+            </p>
+          </div>
+
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 xl:gap-6 xl:items-end py-4">
+            {staircaseProgrammes.map((prog) => (
+              <Link
+                key={prog.stage}
+                to={`/academics#${prog.tag}`}
+                data-gsap="item"
+                onMouseMove={(e) => {
+                  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const px = (e.clientX - rect.left) / rect.width - 0.5;
+                  const py = (e.clientY - rect.top) / rect.height - 0.5;
+                  e.currentTarget.style.setProperty('--rx', `${(-py * 5.5).toFixed(2)}deg`);
+                  e.currentTarget.style.setProperty('--ry', `${(px * 6.5).toFixed(2)}deg`);
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.removeProperty('--rx');
+                  e.currentTarget.style.removeProperty('--ry');
+                }}
+                className={`group relative stair-card-3d border rounded-2xl flex flex-col justify-between min-h-[248px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${prog.cardClass}`}
+              >
+                {prog.eyAccent && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-1.5 grid grid-cols-5 rounded-t-2xl overflow-hidden"
+                  >
+                    {[
+                      'var(--ey-sage-green)',
+                      'var(--ey-soft-sky-blue)',
+                      'var(--ey-warm-mustard)',
+                      'var(--ey-terracotta)',
+                      'var(--ey-muted-coral)',
+                    ].map((color) => (
+                      <span key={color} style={{ backgroundColor: color }} />
+                    ))}
+                  </span>
+                )}
+                <div className="stair-card-3d-inner p-5 pb-0">
+                  <div className="mb-4">
+                    <span className={`inline-block rounded-full px-3 py-1 text-[11px] font-medium leading-snug ${prog.badgeClass}`}>
+                      {prog.levels}
+                    </span>
+                  </div>
+                  <h3 className={`font-serif-display text-2xl font-medium leading-[1.15] mb-3 ${prog.titleClass}`}>
+                    {prog.stage}
+                  </h3>
+                  {prog.bullets ? (
+                    <ul className={`space-y-2 text-[13px] leading-relaxed list-none p-0 m-0 ${prog.descClass}`}>
+                      {prog.bullets.map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <span className="font-semibold shrink-0 mt-0.5 opacity-80" aria-hidden="true">–</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className={`text-sm leading-relaxed ${prog.descClass}`}>
+                      {prog.desc}
+                    </p>
+                  )}
+                </div>
+
+                {prog.eyAccent ? (
+                  <div className="relative mt-6 px-5 py-4 rounded-b-2xl overflow-hidden">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 grid grid-cols-5"
+                    >
+                      {[
+                        'var(--ey-sage-green)',
+                        'var(--ey-soft-sky-blue)',
+                        'var(--ey-warm-mustard)',
+                        'var(--ey-terracotta)',
+                        'var(--ey-muted-coral)',
+                      ].map((color) => (
+                        <span key={color} style={{ backgroundColor: color }} />
+                      ))}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-white/25"
+                    />
+                    <div className={`relative z-10 stair-card-3d-inner flex items-center justify-between text-[13px] transition-opacity duration-200 motion-reduce:transition-none ${prog.ctaClass}`}>
+                      <span>Explore stage</span>
+                      <ArrowRight
+                        size={15}
+                        strokeWidth={1.75}
+                        className="transition-transform duration-200 ease-smooth group-hover:translate-x-1 motion-reduce:transition-none"
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="stair-card-3d-inner mt-6 px-5 pb-5">
+                    <div className={`pt-4 border-t flex items-center justify-between text-[13px] font-medium transition-colors duration-200 motion-reduce:transition-none ${prog.footerBorderClass} ${prog.ctaClass}`}>
                       <span>Explore stage</span>
                       <ArrowRight
                         size={15}
                         strokeWidth={1.5}
-                        className="transition-transform duration-200 ease-smooth group-hover:translate-x-0.5"
+                        className="transition-transform duration-200 ease-smooth group-hover:translate-x-1 motion-reduce:transition-none"
                       />
-                    </span>
+                    </div>
                   </div>
-                </div>
+                )}
               </Link>
             ))}
           </div>

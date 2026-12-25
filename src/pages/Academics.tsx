@@ -492,8 +492,8 @@ const Academics: React.FC = () => {
                     onClick={() => handleStageChange(card.id)}
                     className={`group grid grid-cols-[33%_1fr] min-[601px]:grid-cols-[30%_1fr_auto] min-[901px]:grid-cols-[36%_1fr_auto] items-center text-left rounded-[9px] min-[601px]:rounded-[13px] border border-l-0 h-[69px] min-[601px]:h-[76px] min-[901px]:h-[100px] min-[1081px]:h-[clamp(110px,10.2vw,139px)] overflow-hidden transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px] ${
                       isSelected
-                        ? 'bg-navy text-white border-navy shadow-[inset_0_-4px_0_#E6BF6F]'
-                        : 'bg-white text-navy border-[#0b1c3424] hover:border-gold'
+                        ? 'bg-navy text-white border-navy shadow-[inset_0_-4px_0_var(--heritage-gold)]'
+                        : 'bg-white text-navy border-[#10143024] hover:border-gold'
                     }`}
                   >
                     <img
@@ -534,12 +534,12 @@ const Academics: React.FC = () => {
             {/* Right grade details panel */}
             <article
               aria-label="Grade details"
-              className="bg-white rounded-2xl border border-[#0b1c3424] px-3.5 min-[601px]:px-[clamp(19px,2.2vw,32px)] pb-[15px] min-[601px]:pb-[25px] shadow-[0_8px_28px_rgba(11,28,52,0.02)]"
+              className="bg-white rounded-2xl border border-[#10143024] px-3.5 min-[601px]:px-[clamp(19px,2.2vw,32px)] pb-[15px] min-[601px]:pb-[25px] shadow-[0_8px_28px_rgba(16,20,48,0.02)]"
             >
               <div
                 role="group"
                 aria-label="Choose a grade"
-                className="flex items-stretch justify-between min-[601px]:justify-start gap-0.5 min-[601px]:gap-0 overflow-x-auto scrollbar-none whitespace-nowrap border-b border-[#0b1c3424]"
+                className="flex items-stretch justify-between min-[601px]:justify-start gap-0.5 min-[601px]:gap-0 overflow-x-auto scrollbar-none whitespace-nowrap border-b border-[#10143024]"
               >
                 {gradeTabs[activeStage].map((tab) => {
                   const isSelected = activeGrade === tab.id;
