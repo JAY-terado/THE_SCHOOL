@@ -230,11 +230,8 @@ const Home2: React.FC = () => {
     },
   ];
 
-  const [activePillarIdx, setActivePillarIdx] = useState(0);
   const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
 
-  const currentPillar = pillars[activePillarIdx] ?? pillars[0];
-  const CurrentPillarIcon = currentPillar.icon;
   const currentTestimonial = testimonials[activeTestimonialIdx] ?? testimonials[0];
 
   return (
@@ -391,109 +388,65 @@ const Home2: React.FC = () => {
         </div>
       </section>
 
-      {/* ── PILLARS: INTERACTIVE DARK SPOTLIGHT MASTER-DETAIL ── */}
+      {/* ── PILLARS: WHY FAMILIES CHOOSE US (NAVY EDITION) ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-navy text-white border-b border-white/10">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div className="max-w-2xl space-y-3">
-              <SectionEyebrow>Why Families Choose Us</SectionEyebrow>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-white leading-[1.1] tracking-[-0.01em]">
-                Six pillars of a{' '}
-                <span className="text-gold font-normal">transformative education</span>
-              </h2>
+          <div data-gsap="reveal" className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <div className="inline-flex items-center justify-center gap-3.5 sm:gap-5 mb-4">
+              <span className="w-10 sm:w-16 h-px bg-gold/60" aria-hidden="true" />
+              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-gold whitespace-nowrap">
+                Why Families Choose Us
+              </span>
+              <span className="w-10 sm:w-16 h-px bg-gold/60" aria-hidden="true" />
             </div>
 
+            <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-white leading-[1.08] tracking-[-0.01em]">
+              Six pillars of a<br />
+              <span className="italic text-gold font-normal">transformative education</span>
+            </h2>
+          </div>
+
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-white/15">
+            {pillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  data-gsap="item"
+                  className="group relative px-5 sm:px-6 py-4 sm:py-5 border-b border-white/15 transition-colors duration-300 ease-smooth hover:bg-white/[0.04] focus-within:bg-white/[0.04] motion-reduce:transition-none sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gold origin-left scale-x-0 transition-transform duration-300 ease-smooth group-hover:scale-x-100 group-focus-within:scale-x-100 motion-reduce:transition-none"
+                  />
+                  <div className="transition-transform duration-300 ease-smooth group-hover:-translate-y-0.5 group-focus-within:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none">
+                    <Icon
+                      size={22}
+                      strokeWidth={1.25}
+                      className="text-gold mb-3 transition-colors duration-300 group-hover:text-white motion-reduce:transition-none"
+                    />
+                    <h3 className="font-serif-display text-xl xl:text-2xl leading-[1.15] font-medium text-white mb-1.5">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-white/75 text-[13px] leading-[1.6]">{pillar.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="pt-8 sm:pt-10 flex justify-center">
             <Link
               to="/about"
-              className="group inline-flex items-center gap-2 text-sm font-medium text-gold hover:text-white transition-colors duration-200 self-start md:self-auto shrink-0"
+              className="group inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-gold text-navy font-medium text-sm hover:bg-gold/90 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
             >
               <span>Our Heritage &amp; Values</span>
               <ArrowRight
                 size={16}
                 strokeWidth={1.5}
-                className="transition-transform duration-200 ease-smooth group-hover:translate-x-1"
+                className="transition-transform duration-200 ease-smooth group-hover:translate-x-1 motion-reduce:transition-none"
               />
             </Link>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Left Selectable Index */}
-            <div
-              role="tablist"
-              aria-label="Six pillars of a transformative education"
-              className="lg:col-span-5 flex flex-col gap-2"
-            >
-              {pillars.map((pillar, idx) => {
-                const Icon = pillar.icon;
-                const selected = idx === activePillarIdx;
-                return (
-                  <button
-                    key={pillar.title}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    onClick={() => setActivePillarIdx(idx)}
-                    className={`w-full text-left px-4 py-3.5 rounded-xl border flex items-center justify-between gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${selected
-                      ? 'bg-gold text-navy border-gold'
-                      : 'bg-white/[0.04] text-white/85 border-white/10 hover:bg-white/[0.08] hover:text-white'
-                      }`}
-                  >
-                    <span className="flex items-center gap-3 min-w-0">
-                      <Icon size={18} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
-                      <span className="font-serif-display text-lg sm:text-xl font-medium truncate">
-                        {pillar.title}
-                      </span>
-                    </span>
-                    <ArrowRight
-                      size={16}
-                      strokeWidth={1.5}
-                      className={`shrink-0 transition-transform duration-150 ${selected ? 'translate-x-0.5' : 'opacity-50'
-                        }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Right Active Spotlight Card */}
-            <div
-              role="tabpanel"
-              className="lg:col-span-7 bg-white/[0.05] border border-gold/30 rounded-2xl p-6 sm:p-10 flex flex-col justify-between gap-8"
-            >
-              <div className="space-y-6">
-                <span className="w-12 h-12 rounded-xl bg-gold/15 border border-gold/40 grid place-items-center text-gold">
-                  <CurrentPillarIcon size={20} strokeWidth={1.5} aria-hidden="true" />
-                </span>
-
-                <div className="space-y-3">
-                  <h3 className="font-serif-display text-3xl sm:text-4xl font-medium text-white leading-tight">
-                    {currentPillar.title}
-                  </h3>
-                  <p className="text-white/80 text-base sm:text-lg leading-relaxed max-w-xl">
-                    {currentPillar.desc}
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-5 border-t border-white/15 flex items-center justify-between gap-4">
-                <button
-                  type="button"
-                  onClick={() => setActivePillarIdx((prev) => (prev - 1 + pillars.length) % pillars.length)}
-                  className="inline-flex items-center gap-2 text-xs font-medium text-white/80 hover:text-gold transition-colors"
-                >
-                  <ArrowRight size={16} strokeWidth={1.5} className="rotate-180" />
-                  <span>Previous pillar</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActivePillarIdx((prev) => (prev + 1) % pillars.length)}
-                  className="inline-flex items-center gap-2 text-xs font-medium text-gold hover:text-white transition-colors"
-                >
-                  <span>Next pillar</span>
-                  <ArrowRight size={16} strokeWidth={1.5} />
-                </button>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -501,15 +454,23 @@ const Home2: React.FC = () => {
       {/* ── PROGRAMMES: MINIMAL ARCHITECTURAL 2x2 STAGE GALLERY ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory border-b border-bordercream">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
-            <div className="max-w-xl space-y-3">
-              <SectionEyebrow>From First Steps to Final Year</SectionEyebrow>
+          <div data-gsap="reveal" className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+            <div className="max-w-xl">
+              <div className="inline-flex items-center gap-3.5 sm:gap-5 mb-4">
+                <span className="w-10 sm:w-16 h-px bg-[#C49E54]/70" aria-hidden="true" />
+                <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#8A6318] whitespace-nowrap">
+                  From First Steps to Final Year
+                </span>
+                <span className="w-10 sm:w-16 h-px bg-[#C49E54]/70" aria-hidden="true" />
+              </div>
+
               <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
-                A complete journey,{' '}
-                <span className="text-[#8A6318] font-normal">thoughtfully designed</span>
+                A complete journey,<br />
+                <span className="italic text-[#8A6318] font-normal">thoughtfully designed</span>
               </h2>
             </div>
-            <p className="text-muted text-sm sm:text-base leading-relaxed max-w-md">
+
+            <p className="text-[#38495e] text-sm sm:text-base leading-relaxed max-w-md">
               Four progressive stages tailored to how students think, question, and mature—from Playgroup foundations to Grade 12 university readiness.
             </p>
           </div>
