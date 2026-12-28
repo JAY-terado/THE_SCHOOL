@@ -88,10 +88,10 @@ const Layout: React.FC = () => {
       <main id="main-content" className="flex-grow">
         <motion.div
           key={location.pathname}
-          initial={reducedMotion ? false : { opacity: 0.9, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={reducedMotion ? false : { opacity: 0.92 }}
+          animate={{ opacity: 1 }}
           transition={{
-            duration: reducedMotion ? 0 : 0.34,
+            duration: reducedMotion ? 0 : 0.28,
             ease: PAGE_EASE,
           }}
         >

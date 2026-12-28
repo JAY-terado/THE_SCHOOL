@@ -17,11 +17,16 @@ export interface HeroSlide {
 interface HeroCarouselProps {
   slides: HeroSlide[];
   facts: { num: string; label: string }[];
+  disableAnimations?: boolean;
 }
 
 const AUTOPLAY_MS = 6000;
 
-const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
+const HeroCarousel: React.FC<HeroCarouselProps> = ({
+  slides,
+  facts,
+  disableAnimations = false,
+}) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHoveredOrFocused, setIsHoveredOrFocused] = useState(false);
 
@@ -29,6 +34,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
   const fixedContentRef = useRef<HTMLDivElement | null>(null);
   const headlineRef = useRef<HTMLDivElement | null>(null);
   const [reducedMotion] = useState(() => prefersReducedMotion());
+  const noMotion = reducedMotion || disableAnimations;
 
   const nextSlide = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % slides.length);
@@ -47,7 +53,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
   }, [isHoveredOrFocused, reducedMotion, nextSlide, slides.length]);
 
   useEffect(() => {
-    if (reducedMotion || !bgRef.current) return;
+    if (noMotion || !bgRef.current) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         bgRef.current,
@@ -61,10 +67,10 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
       );
     });
     return () => ctx.revert();
-  }, [activeIndex, reducedMotion]);
+  }, [activeIndex, noMotion]);
 
   useEffect(() => {
-    if (reducedMotion || !fixedContentRef.current) return;
+    if (noMotion || !fixedContentRef.current) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         fixedContentRef.current,
@@ -79,7 +85,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
       );
     });
     return () => ctx.revert();
-  }, [reducedMotion]);
+  }, [noMotion]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
     if (e.key === 'ArrowRight') {
@@ -100,7 +106,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
   useEffect(() => {
     if (prevHeadlineKeyRef.current === headlineKey) return;
     prevHeadlineKeyRef.current = headlineKey;
-    if (reducedMotion || !headlineRef.current) return;
+    if (noMotion || !headlineRef.current) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         headlineRef.current,
@@ -115,7 +121,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
       );
     });
     return () => ctx.revert();
-  }, [headlineKey, reducedMotion]);
+  }, [headlineKey, noMotion]);
 
   return (
     <section
@@ -130,7 +136,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
         }
       }}
       onKeyDown={handleKeyDown}
-      className="relative flex-1 bg-navy text-white flex flex-col justify-end px-4 md:px-14 pt-20 sm:pt-24 pb-4 sm:pb-6 lg:pb-7 [@media(max-height:680px)]:pt-10 [@media(max-height:680px)]:pb-3.5 overflow-hidden"
+      className="relative w-full flex-1 bg-navy text-white flex flex-col justify-end px-4 md:px-14 pt-20 sm:pt-24 pb-4 sm:pb-6 lg:pb-7 [@media(max-height:680px)]:pt-10 [@media(max-height:680px)]:pb-3.5 overflow-hidden"
     >
       {/* Photography */}
       <div className="absolute inset-0 pointer-events-none">
@@ -176,12 +182,14 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
         type="button"
         onClick={prevSlide}
         aria-label="Previous slide"
-        className="group flex absolute left-2.5 sm:left-4 md:left-6 top-[36%] sm:top-1/2 -translate-y-1/2 z-20 w-9 h-10 sm:w-10 sm:h-12 md:w-11 md:h-14 rounded-xl bg-navy/45 backdrop-blur-md border border-white/20 text-white/90 shadow-[0_8px_24px_rgb(var(--navy-rgb)/0.28)] hover:bg-gold hover:text-navy hover:border-gold active:scale-[0.97] items-center justify-center transition-[background-color,color,border-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        className={`group flex absolute left-2.5 sm:left-4 md:left-6 top-[36%] sm:top-1/2 -translate-y-1/2 z-20 w-9 h-10 sm:w-10 sm:h-12 md:w-11 md:h-14 rounded-xl bg-navy/45 backdrop-blur-md border border-white/20 text-white/90 shadow-[0_8px_24px_rgb(var(--navy-rgb)/0.28)] hover:bg-gold hover:text-navy hover:border-gold items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+          disableAnimations ? '' : 'active:scale-[0.97]'
+        }`}
       >
         <ChevronLeft
           size={18}
           strokeWidth={1.5}
-          className="transition-transform duration-150 group-hover:-translate-x-0.5"
+          className={disableAnimations ? '' : 'transition-transform duration-150 group-hover:-translate-x-0.5'}
         />
       </button>
 
@@ -189,12 +197,14 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, facts }) => {
         type="button"
         onClick={nextSlide}
         aria-label="Next slide"
-        className="group flex absolute right-2.5 sm:right-4 md:right-6 top-[36%] sm:top-1/2 -translate-y-1/2 z-20 w-9 h-10 sm:w-10 sm:h-12 md:w-11 md:h-14 rounded-xl bg-navy/45 backdrop-blur-md border border-white/20 text-white/90 shadow-[0_8px_24px_rgb(var(--navy-rgb)/0.28)] hover:bg-gold hover:text-navy hover:border-gold active:scale-[0.97] items-center justify-center transition-[background-color,color,border-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        className={`group flex absolute right-2.5 sm:right-4 md:right-6 top-[36%] sm:top-1/2 -translate-y-1/2 z-20 w-9 h-10 sm:w-10 sm:h-12 md:w-11 md:h-14 rounded-xl bg-navy/45 backdrop-blur-md border border-white/20 text-white/90 shadow-[0_8px_24px_rgb(var(--navy-rgb)/0.28)] hover:bg-gold hover:text-navy hover:border-gold items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+          disableAnimations ? '' : 'active:scale-[0.97]'
+        }`}
       >
         <ChevronRight
           size={18}
           strokeWidth={1.5}
-          className="transition-transform duration-150 group-hover:translate-x-0.5"
+          className={disableAnimations ? '' : 'transition-transform duration-150 group-hover:translate-x-0.5'}
         />
       </button>
 

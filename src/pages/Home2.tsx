@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Award,
@@ -345,12 +345,10 @@ const Home2: React.FC = () => {
   ];
 
   const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
-  const [testimonialDir, setTestimonialDir] = useState(1);
   const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
   const touchStartXRef = useRef<number | null>(null);
 
-  const goToTestimonial = (nextIdx: number, dir: number) => {
-    setTestimonialDir(dir);
+  const goToTestimonial = (nextIdx: number) => {
     setActiveTestimonialIdx((nextIdx + testimonials.length) % testimonials.length);
   };
 
@@ -360,23 +358,16 @@ const Home2: React.FC = () => {
       return;
     }
     const id = window.setInterval(() => {
-      setTestimonialDir(1);
       setActiveTestimonialIdx((prev) => (prev + 1) % testimonials.length);
     }, 5500);
     return () => window.clearInterval(id);
   }, [isTestimonialPaused, activeTestimonialIdx, testimonials.length]);
 
-  const currentTestimonial = testimonials[activeTestimonialIdx] ?? testimonials[0];
-  const prevTestimonial =
-    testimonials[(activeTestimonialIdx - 1 + testimonials.length) % testimonials.length];
-  const nextTestimonial =
-    testimonials[(activeTestimonialIdx + 1) % testimonials.length];
-
   return (
     <div ref={pageRef}>
       {/* ── FIRST SCREEN: FULL-VIEWPORT HERO CAROUSEL + HIGHLIGHTS BAR ── */}
-      <div className="min-h-[calc(100dvh-64px-49px-max(0.5rem,env(safe-area-inset-bottom)))] md:min-h-[calc(100dvh-68px)] xl:min-h-[calc(100dvh-76px)] [@media(max-height:660px)]:md:min-h-[calc(100dvh-64px)] flex flex-col">
-        <HeroCarousel slides={heroSlides} facts={heroFacts} />
+      <div className="w-full min-h-[clamp(520px,142vw,660px)] md:min-h-[calc(100svh-68px)] xl:min-h-[calc(100svh-76px)] [@media(max-height:660px)]:md:min-h-[calc(100svh-64px)] flex flex-col">
+        <HeroCarousel slides={heroSlides} facts={heroFacts} disableAnimations />
 
         {/* ── HIGHLIGHTS: ARCHITECTURAL NAVY HAIRLINE RIBBON ── */}
         <section
@@ -617,7 +608,7 @@ const Home2: React.FC = () => {
                     width={1200}
                     height={800}
                     loading="lazy"
-                    className="w-full h-full object-cover object-[center_22%] transition-transform duration-500 ease-smooth group-hover:scale-[1.03] motion-reduce:transform-none"
+                    className="w-full h-full object-cover object-[center_22%]"
                   />
                 </div>
 
@@ -758,7 +749,7 @@ const Home2: React.FC = () => {
               <Link
                 key={item.stage}
                 to={`/academics#${item.tag}`}
-                className={`group relative overflow-hidden px-4 py-3.5 border rounded-xl flex items-center justify-between gap-3 min-h-[78px] active:scale-[0.985] transition-transform duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${item.cardClass}`}
+                className={`group relative overflow-hidden px-4 py-3.5 border rounded-xl flex items-center justify-between gap-3 min-h-[78px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${item.cardClass}`}
               >
                 {item.eyAccent && (
                   <>
@@ -1015,7 +1006,7 @@ const Home2: React.FC = () => {
               <button
                 type="button"
                 aria-label="Previous testimonial"
-                onClick={() => goToTestimonial(activeTestimonialIdx - 1, -1)}
+                onClick={() => goToTestimonial(activeTestimonialIdx - 1)}
                 className="w-10 h-10 rounded-full border border-white/20 bg-white/[0.04] text-white/85 flex items-center justify-center hover:border-gold hover:text-gold hover:bg-white/[0.08] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 <ChevronLeft size={18} strokeWidth={1.6} />
@@ -1023,7 +1014,7 @@ const Home2: React.FC = () => {
               <button
                 type="button"
                 aria-label="Next testimonial"
-                onClick={() => goToTestimonial(activeTestimonialIdx + 1, 1)}
+                onClick={() => goToTestimonial(activeTestimonialIdx + 1)}
                 className="w-10 h-10 rounded-full border border-white/20 bg-white/[0.04] text-white/85 flex items-center justify-center hover:border-gold hover:text-gold hover:bg-white/[0.08] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 <ChevronRight size={18} strokeWidth={1.6} />
@@ -1031,9 +1022,9 @@ const Home2: React.FC = () => {
             </div>
           </div>
 
-          {/* Depth-layered auto-sliding carousel stage */}
+          {/* Smooth physical 3-card sliding carousel deck */}
           <div
-            className="relative"
+            className="relative min-h-[320px] sm:min-h-[350px] flex items-center justify-center"
             onTouchStart={(e) => {
               touchStartXRef.current = e.touches[0]?.clientX ?? null;
               setIsTestimonialPaused(true);
@@ -1044,94 +1035,81 @@ const Home2: React.FC = () => {
               touchStartXRef.current = null;
               if (startX !== null && endX !== null) {
                 const delta = endX - startX;
-                if (delta < -45) goToTestimonial(activeTestimonialIdx + 1, 1);
-                else if (delta > 45) goToTestimonial(activeTestimonialIdx - 1, -1);
+                if (delta < -45) goToTestimonial(activeTestimonialIdx + 1);
+                else if (delta > 45) goToTestimonial(activeTestimonialIdx - 1);
               }
               setIsTestimonialPaused(false);
             }}
           >
-            {/* Ghost side peek cards on desktop for physical deck depth */}
-            <div
-              aria-hidden="true"
-              className="hidden lg:flex absolute inset-y-6 left-0 w-[22%] rounded-3xl bg-white/[0.025] border border-white/[0.08] p-6 flex-col justify-between opacity-45 scale-[0.94] -translate-x-4 pointer-events-none select-none overflow-hidden"
-            >
-              <p className="font-serif-display text-base text-white/60 line-clamp-4">
-                {prevTestimonial.quote}
-              </p>
-              <span className="text-[11px] text-gold/70 font-medium truncate">
-                {prevTestimonial.author}
-              </span>
-            </div>
-
-            <div
-              aria-hidden="true"
-              className="hidden lg:flex absolute inset-y-6 right-0 w-[22%] rounded-3xl bg-white/[0.025] border border-white/[0.08] p-6 flex-col justify-between opacity-45 scale-[0.94] translate-x-4 pointer-events-none select-none overflow-hidden"
-            >
-              <p className="font-serif-display text-base text-white/60 line-clamp-4">
-                {nextTestimonial.quote}
-              </p>
-              <span className="text-[11px] text-gold/70 font-medium truncate">
-                {nextTestimonial.author}
-              </span>
-            </div>
-
-            {/* Active centered editorial slide */}
-            <div className="relative z-10 max-w-3xl mx-auto">
-              <div className="relative overflow-hidden bg-gradient-to-br from-[#171C42] via-[#121636] to-[#0B0E24] border border-gold/25 rounded-3xl p-7 sm:p-10 lg:p-12 shadow-[0_28px_70px_rgba(4,6,18,0.52),inset_1px_1px_0_rgba(255,255,255,0.09)] min-h-[290px] sm:min-h-[320px] flex flex-col justify-between">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none select-none font-serif-display text-[120px] sm:text-[160px] leading-none text-gold/[0.14] absolute top-1 right-6 sm:right-8"
+            {testimonials.map((t, idx) => {
+              const rawOffset = (idx - activeTestimonialIdx + testimonials.length) % testimonials.length;
+              const slot = rawOffset === 2 ? -1 : rawOffset;
+              const isActive = slot === 0;
+              return (
+                <motion.article
+                  key={t.author}
+                  initial={false}
+                  animate={{
+                    x: slot === 0 ? '0%' : slot === -1 ? '-58%' : '58%',
+                    scale: isActive ? 1 : 0.85,
+                    opacity: isActive ? 1 : 0.38,
+                    zIndex: isActive ? 20 : 10,
+                  }}
+                  transition={{
+                    duration: 0.72,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  onClick={() => {
+                    if (!isActive) goToTestimonial(idx);
+                  }}
+                  aria-hidden={!isActive}
+                  className={`absolute w-full max-w-3xl rounded-3xl p-7 sm:p-10 lg:p-12 overflow-hidden flex flex-col justify-between min-h-[290px] sm:min-h-[325px] border transition-[border-color,box-shadow] duration-500 ${
+                    isActive
+                      ? 'bg-gradient-to-br from-[#171C42] via-[#121636] to-[#0B0E24] border-gold/30 shadow-[0_28px_70px_rgba(4,6,18,0.55),inset_1px_1px_0_rgba(255,255,255,0.09)]'
+                      : 'hidden lg:flex bg-gradient-to-br from-[#151A3C] to-[#0D1028] border-white/10 shadow-[0_14px_40px_rgba(4,6,18,0.35)] cursor-pointer hover:border-gold/30'
+                  }`}
                 >
-                  &ldquo;
-                </span>
-
-                <AnimatePresence mode="wait" custom={testimonialDir}>
-                  <motion.div
-                    key={currentTestimonial.author}
-                    custom={testimonialDir}
-                    initial={{ opacity: 0, x: testimonialDir > 0 ? 44 : -44 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: testimonialDir > 0 ? -44 : 44 }}
-                    transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative z-10 flex flex-col justify-between h-full gap-8"
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none select-none font-serif-display text-[120px] sm:text-[160px] leading-none text-gold/[0.14] absolute top-1 right-6 sm:right-8"
                   >
-                    <div className="space-y-5">
-                      <div className="flex items-center gap-1 text-gold" aria-label="5 out of 5 stars">
-                        {Array.from({ length: 5 }).map((_, starIdx) => (
-                          <Star
-                            key={starIdx}
-                            size={14}
-                            strokeWidth={1.5}
-                            className="fill-gold text-gold"
-                            aria-hidden="true"
-                          />
-                        ))}
-                      </div>
+                    &ldquo;
+                  </span>
 
-                      <blockquote className="font-serif-display text-2xl sm:text-3xl lg:text-[34px] text-white/95 leading-[1.28] pr-4 sm:pr-12">
-                        {currentTestimonial.quote}
-                      </blockquote>
+                  <div className="relative z-10 space-y-5">
+                    <div className="flex items-center gap-1 text-gold" aria-label="5 out of 5 stars">
+                      {Array.from({ length: 5 }).map((_, starIdx) => (
+                        <Star
+                          key={starIdx}
+                          size={14}
+                          strokeWidth={1.5}
+                          className="fill-gold text-gold"
+                          aria-hidden="true"
+                        />
+                      ))}
                     </div>
 
-                    <div className="pt-6 border-t border-white/12 flex items-center justify-between gap-4">
-                      <div className="flex items-center gap-4">
-                        <span className="w-12 h-12 rounded-full bg-gold text-navy font-serif-display font-semibold text-lg flex items-center justify-center shrink-0 shadow-[0_0_0_4px_rgba(176,147,96,0.18)]">
-                          {currentTestimonial.initial}
-                        </span>
-                        <div>
-                          <strong className="block text-[15px] font-medium text-white">
-                            {currentTestimonial.author}
-                          </strong>
-                          <span className="text-xs font-medium text-gold tabular-nums block mt-0.5">
-                            {currentTestimonial.year}
-                          </span>
-                        </div>
-                      </div>
+                    <blockquote className="font-serif-display text-2xl sm:text-3xl lg:text-[34px] text-white/95 leading-[1.28] pr-4 sm:pr-12">
+                      {t.quote}
+                    </blockquote>
+                  </div>
+
+                  <div className="relative z-10 pt-6 mt-8 border-t border-white/12 flex items-center gap-4">
+                    <span className="w-12 h-12 rounded-full bg-gold text-navy font-serif-display font-semibold text-lg flex items-center justify-center shrink-0 shadow-[0_0_0_4px_rgba(176,147,96,0.18)]">
+                      {t.initial}
+                    </span>
+                    <div>
+                      <strong className="block text-[15px] font-medium text-white">
+                        {t.author}
+                      </strong>
+                      <span className="text-xs font-medium text-gold tabular-nums block mt-0.5">
+                        {t.year}
+                      </span>
                     </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
+                  </div>
+                </motion.article>
+              );
+            })}
           </div>
 
           {/* Auto-advancing progress pill bar */}
@@ -1149,9 +1127,7 @@ const Home2: React.FC = () => {
                   role="tab"
                   aria-selected={selected}
                   aria-label={`View testimonial from ${t.author}`}
-                  onClick={() =>
-                    goToTestimonial(idx, idx >= activeTestimonialIdx ? 1 : -1)
-                  }
+                  onClick={() => goToTestimonial(idx)}
                   className={`relative h-1.5 rounded-full overflow-hidden transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy ${
                     selected ? 'w-14 bg-white/20' : 'w-2.5 bg-white/25 hover:bg-white/45'
                   }`}

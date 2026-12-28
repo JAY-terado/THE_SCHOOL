@@ -17,6 +17,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
   description,
 }) => {
   const contentRef = useRef<HTMLDivElement | null>(null);
+  const ruleRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const el = contentRef.current;
@@ -25,23 +26,38 @@ const PageHeader: React.FC<PageHeaderProps> = ({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el.children,
-        { y: 10, opacity: 0 },
+        { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.4,
-          stagger: 0.05,
-          ease: 'power3.out',
+          duration: 0.78,
+          stagger: 0.1,
+          delay: 0.04,
+          ease: 'power4.out',
           clearProps: 'transform,opacity',
         }
       );
+
+      if (ruleRef.current) {
+        gsap.fromTo(
+          ruleRef.current,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 0.95,
+            delay: 0.12,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          }
+        );
+      }
     }, el);
 
     return () => ctx.revert();
   }, [title, eyebrow]);
 
   return (
-    <section className="bg-navy text-white py-12 sm:py-16 xl:py-20 [@media(max-height:680px)]:py-10 px-4 sm:px-6 xl:px-8 border-b border-gold/20">
+    <section className="relative bg-navy text-white py-12 sm:py-16 xl:py-20 [@media(max-height:680px)]:py-10 px-4 sm:px-6 xl:px-8 border-b border-gold/15 overflow-hidden">
       <div className="max-w-6xl mx-auto">
         <div ref={contentRef} className="max-w-3xl space-y-3 sm:space-y-4">
           <SectionEyebrow>{eyebrow}</SectionEyebrow>
@@ -59,6 +75,12 @@ const PageHeader: React.FC<PageHeaderProps> = ({
           </p>
         </div>
       </div>
+
+      <div
+        ref={ruleRef}
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-gold/60 via-gold/25 to-transparent origin-left"
+      />
     </section>
   );
 };

@@ -23,16 +23,16 @@ export const useGsapReveal = (
       revealEls.forEach((el) => {
         gsap.fromTo(
           el,
-          { y: 12, opacity: 0 },
+          { y: 22, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.45,
+            duration: 0.78,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: el,
-              start: 'top 90%',
+              start: 'top 92%',
               once: true,
             },
           }
@@ -46,17 +46,17 @@ export const useGsapReveal = (
 
         gsap.fromTo(
           items,
-          { y: 12, opacity: 0 },
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.4,
-            stagger: 0.05,
+            duration: 0.72,
+            stagger: 0.07,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: group,
-              start: 'top 90%',
+              start: 'top 92%',
               once: true,
             },
           }
