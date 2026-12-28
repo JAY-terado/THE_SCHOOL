@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import Layout from './components/Layout';
+import AppLoader from './components/AppLoader';
 import Home from './pages/Home';
 import Home2 from './pages/Home2';
 import About from './pages/About';
@@ -18,6 +19,7 @@ import NotFound from './pages/NotFound';
 const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
+      <AppLoader />
       <Router>
         <Routes>
           <Route path="/" element={<Layout />}>
