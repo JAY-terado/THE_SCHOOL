@@ -7,7 +7,7 @@ import Home2 from './pages/Home2';
 import About from './pages/About';
 import Academics from './pages/Academics';
 import Admissions from './pages/Admissions';
-import Facilities from './pages/Facilities';
+// import Facilities from './pages/Facilities'; // Hidden (do not delete)
 import CampusLife from './pages/CampusLife';
 import Parents from './pages/Parents';
 import Contact from './pages/Contact';
@@ -26,8 +26,10 @@ const App: React.FC = () => {
             <Route path="about" element={<About />} />
             <Route path="academics" element={<Academics />} />
             <Route path="admissions" element={<Admissions />} />
+            {/* Hidden Infrastructure / Facilities routes (page file preserved)
             <Route path="infrastructure" element={<Facilities />} />
             <Route path="facilities" element={<Facilities />} />
+            */}
             <Route path="campus-life" element={<CampusLife />} />
             <Route path="mascot" element={<Mascot />} />
             <Route path="parents" element={<Parents />} />

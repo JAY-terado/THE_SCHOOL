@@ -208,19 +208,19 @@ const Home: React.FC = () => {
     {
       quote: '"My daughter came home on the first day and said, \'Mama, school is fun.\' That told me everything I needed to know about this place."',
       author: 'Parent of a Grade 2 Student',
-      year: 'Enrolled 2023',
+      year: 'Enrolled 2027-28',
       initial: 'P',
     },
     {
       quote: '"The teachers here do not just teach—they listen. My son\'s confidence has grown in ways I never anticipated when we first enrolled."',
       author: 'Parent of a Grade 5 Student',
-      year: 'Enrolled 2021',
+      year: 'Enrolled 2027-28',
       initial: 'R',
     },
     {
       quote: '"What sets TSE apart is the balance—academics, sports, arts, values. My child is learning to be a human being, not just a student."',
       author: 'Parent of a Grade 9 Student',
-      year: 'Enrolled 2018',
+      year: 'Enrolled 2027-28',
       initial: 'S',
     },
   ];
@@ -289,7 +289,7 @@ const Home: React.FC = () => {
       </div>
 
       {/* ── PHILOSOPHY ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory overflow-hidden">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory overflow-hidden">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div data-gsap="reveal" className="lg:col-span-6 space-y-6">
             <SectionEyebrow>Our Philosophy</SectionEyebrow>
@@ -372,7 +372,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── PILLARS ── */}
-        <section className="py-10 sm:py-12 xl:py-16 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
+        <section className="py-10 sm:py-12 xl:py-16 px-4 sm:px-6 xl:px-8 bg-ivory">
           <div className="max-w-6xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div className="max-w-2xl space-y-2.5">
@@ -428,7 +428,7 @@ const Home: React.FC = () => {
         </section>
 
         {/* ── PROGRAMMES OVERVIEW ── */}
-        <section className="relative overflow-hidden py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
+        <section className="relative overflow-hidden py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory">
           {/* Smooth layered cream contour planes rising subtly behind the staircase */}
           <svg
             aria-hidden="true"
@@ -511,7 +511,7 @@ const Home: React.FC = () => {
         </section>
 
         {/* ── LEARNING FRAMEWORK ── */}
-        <section className="relative overflow-hidden py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-navy text-white">
+        <section className="relative overflow-hidden py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-navy text-white">
           <img
             src="/campus/library-lounge.webp"
             alt=""
@@ -533,7 +533,7 @@ const Home: React.FC = () => {
         </section>
 
         {/* ── FACILITIES EXPLORER ── */}
-        <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
+        <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory">
           <div className="max-w-6xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
               <div className="max-w-xl space-y-3">
@@ -552,10 +552,10 @@ const Home: React.FC = () => {
                 </p>
               </div>
               <Link
-                to="/infrastructure"
+                to="/campus-life#safety"
                 className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-white border border-bordercream text-navy font-medium text-sm hover:border-navy/40 hover:bg-cream transition-colors duration-150 self-start md:self-auto shrink-0"
               >
-                <span>Tour Our Facilities</span>
+                <span>Safety &amp; Campus Life</span>
                 <ArrowRight size={16} strokeWidth={1.5} />
               </Link>
             </div>
@@ -565,7 +565,7 @@ const Home: React.FC = () => {
         </section>
 
         {/* ── TESTIMONIALS ── */}
-        <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-bordercream">
+        <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-t border-bordercream">
           <div className="max-w-6xl mx-auto">
             <div className="max-w-xl mb-12 space-y-3">
               <SectionEyebrow>Parent Voices</SectionEyebrow>

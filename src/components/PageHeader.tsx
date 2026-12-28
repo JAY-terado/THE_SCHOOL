@@ -41,7 +41,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
   }, [title, eyebrow]);
 
   return (
-    <section className="bg-navy text-white py-12 sm:py-16 xl:py-20 [@media(max-height:680px)]:py-10 px-4 sm:px-6 md:pr-14 xl:px-8 border-b border-gold/20">
+    <section className="bg-navy text-white py-12 sm:py-16 xl:py-20 [@media(max-height:680px)]:py-10 px-4 sm:px-6 xl:px-8 border-b border-gold/20">
       <div className="max-w-6xl mx-auto">
         <div ref={contentRef} className="max-w-3xl space-y-3 sm:space-y-4">
           <SectionEyebrow>{eyebrow}</SectionEyebrow>

@@ -8,7 +8,10 @@ import {
   Leaf,
   Camera,
   BookOpen,
+  Droplets,
   Heart,
+  School,
+  ShieldCheck,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
@@ -19,6 +22,13 @@ import SectionEyebrow from '../components/SectionEyebrow';
 const CampusLife: React.FC = () => {
   const pageRef = useRef<HTMLDivElement | null>(null);
   useGsapReveal(pageRef);
+  const safetyStandards = [
+    { icon: ShieldCheck, name: '24/7 CCTV & Guards', desc: 'Continuous surveillance of corridors, playgrounds, and school gates by trained security staff.' },
+    { icon: Heart, name: 'Infirmary & Nurse', desc: 'Equipped medical room with a registered nurse, first aid, oxygen, and emergency ambulance tie-up.' },
+    { icon: Droplets, name: 'RO Water & Hygiene', desc: 'Multi-stage RO purification plants for drinking water, and classroom sanitisation twice daily.' },
+    { icon: School, name: 'Eco-Friendly & Safe', desc: 'Solar panels, low-VOC wall paint, and rounded child-safe furniture edges across all grades.' },
+  ];
+
   const clubs = [
     {
       icon: Cpu,
@@ -110,7 +120,7 @@ const CampusLife: React.FC = () => {
       />
 
       {/* ── CO-CURRICULAR CLUBS ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-14">
             <div className="lg:col-span-6 space-y-3">
@@ -163,7 +173,7 @@ const CampusLife: React.FC = () => {
       </section>
 
       {/* ── ANNUAL EVENTS CALENDAR ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream" id="events">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-t border-b border-bordercream" id="events">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
             <div className="lg:col-span-6 space-y-3">
@@ -204,7 +214,7 @@ const CampusLife: React.FC = () => {
       </section>
 
       {/* ── STUDENT LEADERSHIP ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div data-gsap="reveal" className="lg:col-span-6 space-y-5">
             <SectionEyebrow>Student Leadership</SectionEyebrow>
@@ -253,8 +263,58 @@ const CampusLife: React.FC = () => {
         </div>
       </section>
 
+      {/* ── SAFETY & HYGIENE STANDARDS ── */}
+      <section
+        id="safety"
+        className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-t border-bordercream"
+      >
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
+            <div className="lg:col-span-6 space-y-3">
+              <SectionEyebrow>Safe &amp; Secure Campus</SectionEyebrow>
+              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                Safety and hygiene standards
+              </h2>
+              <p className="text-muted text-[15px] leading-relaxed">
+                Before learning can happen, comfort and safety must be certain. We maintain strict protocols and a dedicated on-campus infirmary so every student remains healthy and protected.
+              </p>
+            </div>
+            <div className="lg:col-span-6">
+              <EditorialPhoto
+                src="/campus/medical-room.webp"
+                alt="School nurse tending carefully to a young student inside the sunlit campus medical room"
+                width={1200}
+                height={900}
+                aspectClass="aspect-[4/3]"
+                objectPosition="object-top"
+                caption="On-campus infirmary staffed by a qualified nurse during all school hours"
+              />
+            </div>
+          </div>
+
+          <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {safetyStandards.map((std) => {
+              const Icon = std.icon;
+              return (
+                <div
+                  key={std.name}
+                  data-gsap="item"
+                  className="bg-white p-6 border border-bordercream rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] space-y-3"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-navy/10 text-navy flex items-center justify-center">
+                    <Icon size={18} strokeWidth={1.5} />
+                  </div>
+                  <h3 className="font-serif-display text-lg font-medium text-navy">{std.name}</h3>
+                  <p className="text-muted text-[13px] leading-relaxed">{std.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       <CtaBand
-        surface="cream"
+        surface="offwhite"
         title="Ready to be part of this community?"
         description="Bring your child into a campus where every day has meaning and every child matters."
         primaryAction={{ label: 'Apply for Admission', to: '/admissions' }}

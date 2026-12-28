@@ -12,7 +12,6 @@ const Footer: React.FC = () => {
         { label: 'About Us', to: '/about' },
         { label: 'Our Mascot', to: '/mascot' },
         { label: 'Academics', to: '/academics' },
-        { label: 'Facilities', to: '/infrastructure' },
         { label: 'Campus Life', to: '/campus-life' },
       ],
     },
@@ -40,11 +39,11 @@ const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-navy text-white pt-12 sm:pt-14 md:pt-16 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-8 px-4 sm:px-6 md:pr-14 xl:px-8 border-t border-white/10">
+    <footer className="bg-navy text-white pt-12 sm:pt-14 md:pt-16 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-8 px-4 sm:px-6 xl:px-8 border-t border-white/10">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10">
           {/* Brand Column */}
-          <div className="md:col-span-2 lg:col-span-4 flex flex-col items-start">
+          <div className="md:col-span-2 lg:col-span-3 flex flex-col items-start">
             <Link
               to="/"
               className="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
@@ -65,7 +64,7 @@ const Footer: React.FC = () => {
           </div>
 
           {/* Link Columns */}
-          <div className="lg:col-span-5 grid grid-cols-3 gap-4 sm:gap-6">
+          <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-6">
             {linkColumns.map((col) => (
               <div key={col.heading}>
                 <h4 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gold mb-4">
@@ -88,7 +87,7 @@ const Footer: React.FC = () => {
           </div>
 
           {/* Get in Touch Column */}
-          <div className="lg:col-span-3 space-y-3">
+          <div className="lg:col-span-4 space-y-3">
             <h4 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gold mb-4">
               Get in Touch
             </h4>
@@ -107,10 +106,10 @@ const Footer: React.FC = () => {
               <li className="flex items-start gap-2.5">
                 <Mail size={15} strokeWidth={1.5} className="text-gold shrink-0 mt-0.5" aria-hidden="true" />
                 <a
-                  href="mailto:admissions@schoolofexcellence.edu"
-                  className="break-all hover:text-white transition-colors duration-150"
+                  href="mailto:admissions@theschoolofexcellence.com"
+                  className="break-all sm:break-normal sm:whitespace-nowrap hover:text-white transition-colors duration-150"
                 >
-                  admissions@schoolofexcellence.edu
+                  admissions@theschoolofexcellence.com
                 </a>
               </li>
             </ul>

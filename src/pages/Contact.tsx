@@ -131,7 +131,7 @@ const Contact: React.FC = () => {
   const quickLinks = [
     { icon: FileText, name: 'Admissions Guide', path: '/admissions' },
     { icon: BookOpen, name: 'Academic Roadmap', path: '/academics' },
-    { icon: Building2, name: 'Campus Facilities', path: '/infrastructure' },
+    { icon: Building2, name: 'Safety & Campus Life', path: '/campus-life#safety' },
     { icon: Users, name: 'Parent Partnership', path: '/parents' },
   ];
 
@@ -145,7 +145,7 @@ const Contact: React.FC = () => {
       />
 
       {/* ── CONTACT MAIN ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Info Column */}
           <div data-gsap="reveal" className="lg:col-span-5 space-y-6">
@@ -481,7 +481,7 @@ const Contact: React.FC = () => {
       </section>
 
       {/* ── CAMPUS LOCATION CARD ── */}
-      <section className="bg-cream border-t border-b border-bordercream py-12 sm:py-14 px-4 sm:px-6 md:pr-14 xl:px-8">
+      <section className="bg-cream border-t border-b border-bordercream py-12 sm:py-14 px-4 sm:px-6 xl:px-8">
         <div data-gsap="reveal" className="max-w-6xl mx-auto bg-white border border-bordercream rounded-2xl p-6 sm:p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-16 h-20 rounded-xl bg-navy border border-gold/30 px-2.5 py-2 flex items-center justify-center shrink-0">
@@ -516,7 +516,7 @@ const Contact: React.FC = () => {
       </section>
 
       {/* ── QUICK LINKS GRID ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-10 space-y-2.5">
             <SectionEyebrow>Looking for something specific?</SectionEyebrow>

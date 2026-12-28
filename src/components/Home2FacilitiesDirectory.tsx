@@ -126,10 +126,10 @@ const Home2FacilitiesDirectory: React.FC = () => {
             Showing {visibleFacilities.length} of {filtered.length}
           </span>
           <Link
-            to="/infrastructure"
+            to="/campus-life#safety"
             className="inline-flex items-center gap-2 text-xs font-medium text-gold hover:text-white transition-colors duration-150"
           >
-            <span>Tour Our Facilities</span>
+            <span>Safety &amp; Campus Life</span>
             <ArrowRight size={16} strokeWidth={1.5} />
           </Link>
         </div>

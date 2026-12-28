@@ -45,6 +45,7 @@ const Academics: React.FC = () => {
   const location = useLocation();
   const pageRef = useRef<HTMLDivElement | null>(null);
   const roadmapRef = useRef<HTMLElement | null>(null);
+  const detailPanelRef = useRef<HTMLElement | null>(null);
 
   const getStageFromHash = (hashStr: string): StageKey | null => {
     const clean = hashStr.replace('#', '') as StageKey;
@@ -76,7 +77,7 @@ const Academics: React.FC = () => {
     if (getStageFromHash(location.hash)) {
       const timer = setTimeout(() => {
         if (roadmapRef.current) {
-          scrollToTarget(roadmapRef.current, 8, 1.15);
+          scrollToTarget(roadmapRef.current, undefined, 1.15);
         }
       }, 120);
       return () => clearTimeout(timer);
@@ -87,7 +88,17 @@ const Academics: React.FC = () => {
     setActiveStage(stage);
     setActiveGrade(savedGradeByStage[stage]);
     if (shouldScroll && roadmapRef.current) {
-      scrollToTarget(roadmapRef.current, 8);
+      scrollToTarget(roadmapRef.current);
+    } else if (
+      typeof window !== 'undefined' &&
+      window.innerWidth < 901 &&
+      detailPanelRef.current
+    ) {
+      window.setTimeout(() => {
+        if (detailPanelRef.current) {
+          scrollToTarget(detailPanelRef.current, undefined, 0.75);
+        }
+      }, 40);
     }
   };
 
@@ -645,7 +656,7 @@ const Academics: React.FC = () => {
       {/* ── GRADE-BY-GRADE ROADMAP ── */}
       <section
         ref={roadmapRef}
-        className="py-5 xl:py-6 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory border-b border-bordercream"
+        className="py-5 xl:py-6 px-4 sm:px-6 xl:px-8 bg-ivory border-b border-bordercream"
         id="roadmap"
       >
         <div className="max-w-[1216px] mx-auto [overflow-anchor:none]">
@@ -721,8 +732,9 @@ const Academics: React.FC = () => {
 
             {/* Right column: single-viewport grade details panel lifted to match selected stage card */}
             <article
+              ref={detailPanelRef}
               aria-label="Grade details"
-              className={`rounded-2xl border px-4 sm:px-6 xl:px-7 pt-3.5 pb-5 -translate-y-1 transition-all duration-300 flex flex-col justify-between ${activeStageCard.panelClass}`}
+              className={`rounded-2xl border px-4 sm:px-6 xl:px-7 pt-3.5 pb-5 min-[901px]:-translate-y-1 transition-all duration-300 flex flex-col justify-between ${activeStageCard.panelClass}`}
             >
               <div>
                 <div className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b pb-2.5 sm:min-h-[48px] ${activeStageCard.panelHeaderBorderClass}`}>
@@ -820,7 +832,7 @@ const Academics: React.FC = () => {
 
       {/* ── PREVIOUS GRADE-BY-GRADE ROADMAP (COMPARISON VIEW) ── */}
       <section
-        className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-b border-bordercream"
+        className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-b border-bordercream"
         id="roadmap-classic"
       >
         <div className="max-w-6xl mx-auto">
@@ -1004,7 +1016,7 @@ const Academics: React.FC = () => {
       </section>
 
       {/* ── BEYOND THE CORE ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <SectionEyebrow>Beyond the Core</SectionEyebrow>

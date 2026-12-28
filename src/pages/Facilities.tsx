@@ -201,7 +201,7 @@ const Facilities: React.FC = () => {
       />
 
       {/* ── INTERACTIVE FACILITY SHOWCASE ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div
             role="tablist"
@@ -310,7 +310,7 @@ const Facilities: React.FC = () => {
       </section>
 
       {/* ── SAFETY & HYGIENE STANDARDS ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-bordercream">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-t border-bordercream">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
             <div className="lg:col-span-6 space-y-3">

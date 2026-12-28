@@ -68,11 +68,26 @@ export const scrollToTop = (immediate = true): void => {
   }
 };
 
+// Compute the exact offset needed so Lenis lands flush beneath the sticky navbar
+// while compensating for html { scroll-padding-top } (which Lenis subtracts automatically).
+export const getHeaderScrollOffset = (): number => {
+  if (typeof window === 'undefined') return 0;
+  const header = document.querySelector('header');
+  const headerHeight = header ? header.getBoundingClientRect().height : 76;
+  const scrollPadding = Number.parseFloat(
+    window.getComputedStyle(document.documentElement).scrollPaddingTop
+  );
+  const rootPadding = Number.isNaN(scrollPadding) ? 0 : scrollPadding;
+  return Math.round(rootPadding - headerHeight);
+};
+
 export const scrollToTarget = (
   target: string | HTMLElement,
-  offset = -80,
+  offset?: number,
   duration?: number
 ): void => {
+  const resolvedOffset = offset ?? getHeaderScrollOffset();
+
   if (lenisInstance) {
     let computedDuration = duration;
     if (computedDuration === undefined) {
@@ -81,13 +96,13 @@ export const scrollToTarget = (
           ? document.getElementById(target.startsWith('#') ? target.slice(1) : target)
           : target;
       const distance = el
-        ? Math.abs(el.getBoundingClientRect().top + offset)
+        ? Math.abs(el.getBoundingClientRect().top + resolvedOffset)
         : 600;
       computedDuration = Math.min(1.5, Math.max(0.95, distance / 650));
     }
 
     lenisInstance.scrollTo(target, {
-      offset,
+      offset: resolvedOffset,
       duration: computedDuration,
       easing: humanScrollEasing,
     });

@@ -37,7 +37,7 @@ const Layout: React.FC = () => {
       const element = document.getElementById(id);
       if (element) {
         e.preventDefault();
-        scrollToTarget(element, -80);
+        scrollToTarget(element);
       }
     };
 
@@ -56,13 +56,29 @@ const Layout: React.FC = () => {
     }
   }, [location.pathname]);
 
-  // Refresh ScrollTrigger cleanly after route content paints
+  // Refresh ScrollTrigger and smoothly scroll to any standard #hash target (e.g., /admissions#faq)
   useEffect(() => {
-    const id = window.setTimeout(() => {
+    const refreshId = window.setTimeout(() => {
       ScrollTrigger.refresh();
     }, 120);
 
-    return () => window.clearTimeout(id);
+    let hashTimer: number | undefined;
+    if (location.hash) {
+      const targetId = location.hash.slice(1);
+      hashTimer = window.setTimeout(() => {
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          scrollToTarget(targetEl);
+        }
+      }, 150);
+    }
+
+    return () => {
+      window.clearTimeout(refreshId);
+      if (hashTimer !== undefined) {
+        window.clearTimeout(hashTimer);
+      }
+    };
   }, [location.pathname, location.hash]);
 
   return (

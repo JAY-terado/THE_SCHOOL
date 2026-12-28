@@ -215,7 +215,7 @@ const Mascot: React.FC = () => {
   return (
     <div ref={pageRef}>
       {/* ── HERO SPLIT ── */}
-      <section className="bg-navy text-white py-12 sm:py-16 xl:py-20 [@media(max-height:680px)]:py-8 px-4 sm:px-6 md:pr-14 xl:px-8 border-b border-gold/20">
+      <section className="bg-navy text-white py-12 sm:py-16 xl:py-20 [@media(max-height:680px)]:py-8 px-4 sm:px-6 xl:px-8 border-b border-gold/20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-5">
             <SectionEyebrow>Our Identity · The TSE Wolf</SectionEyebrow>
@@ -288,7 +288,7 @@ const Mascot: React.FC = () => {
       {/* ── MASCOT PROGRESSION & INTERACTIVE SHOWCASE ── */}
       <section
         id="wolf-progression"
-        className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory border-b border-bordercream"
+        className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory border-b border-bordercream"
       >
         <div className="max-w-6xl mx-auto space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -452,7 +452,7 @@ const Mascot: React.FC = () => {
       </section>
 
       {/* ── WHY A WOLF? ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-b border-bordercream">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-b border-bordercream">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div data-gsap="reveal" className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
             <SectionEyebrow>Why a Wolf?</SectionEyebrow>
@@ -488,7 +488,7 @@ const Mascot: React.FC = () => {
       {/* ── CORE VALUES ── */}
       <section
         id="core-values"
-        className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory border-b border-bordercream"
+        className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory border-b border-bordercream"
       >
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl space-y-3 mb-10">
@@ -534,7 +534,7 @@ const Mascot: React.FC = () => {
       </section>
 
       {/* ── THINK. CREATE. LEAD. ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-navy text-white border-b border-white/10">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-navy text-white border-b border-white/10">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-10 sm:mb-12 space-y-3">
             <SectionEyebrow>The Spirit of TSE</SectionEyebrow>
@@ -587,7 +587,7 @@ const Mascot: React.FC = () => {
       </section>
 
       {/* ── STRONGER TOGETHER & LASTING SYMBOL ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-b border-bordercream">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-b border-bordercream">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div data-gsap="reveal" className="lg:col-span-6 space-y-5">
             <SectionEyebrow>Pack &amp; Individual</SectionEyebrow>

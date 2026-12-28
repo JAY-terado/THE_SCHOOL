@@ -63,7 +63,7 @@ const CtaBand: React.FC<CtaBandProps> = ({
   };
 
   return (
-    <section className={`py-12 sm:py-14 md:py-16 px-4 sm:px-6 md:pr-14 xl:px-8 ${bgClass}`}>
+    <section className={`py-12 sm:py-14 md:py-16 px-4 sm:px-6 xl:px-8 ${bgClass}`}>
       <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6 md:gap-8">
         <div className="max-w-xl space-y-2">
           <h2 className="font-serif-display text-2xl sm:text-3xl md:text-4xl font-medium text-navy leading-[1.15]">

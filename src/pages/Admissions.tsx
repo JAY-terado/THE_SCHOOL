@@ -242,7 +242,7 @@ const Admissions: React.FC = () => {
       />
 
       {/* ── WHY FAMILIES ENTRUST US ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <SectionEyebrow>Why Parents Choose TSE</SectionEyebrow>
@@ -274,7 +274,7 @@ const Admissions: React.FC = () => {
       </section>
 
       {/* ── ENROLMENT PROCESS ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream" id="process">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-t border-b border-bordercream" id="process">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div data-gsap="reveal" className="lg:col-span-5 space-y-5">
             <SectionEyebrow>The Process</SectionEyebrow>
@@ -333,7 +333,7 @@ const Admissions: React.FC = () => {
       </section>
 
       {/* ── ENQUIRY FORM ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory" id="apply">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory" id="apply">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div data-gsap="reveal" className="lg:col-span-5 space-y-5">
             <SectionEyebrow>Apply Now</SectionEyebrow>
@@ -663,7 +663,7 @@ const Admissions: React.FC = () => {
       </section>
 
       {/* ── DOCUMENTS REQUIRED ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-cream border-t border-b border-bordercream">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-t border-b border-bordercream">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
             <SectionEyebrow>Documents Required</SectionEyebrow>
@@ -699,7 +699,7 @@ const Admissions: React.FC = () => {
       </section>
 
       {/* ── FAQS ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory" id="faq">
+      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory" id="faq">
         <div className="max-w-3xl mx-auto">
           <div className="mb-12 space-y-3 text-center">
             <SectionEyebrow>Frequently Asked Questions</SectionEyebrow>
