@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   Award,
   BookOpen,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Compass,
@@ -346,6 +347,7 @@ const Home2: React.FC = () => {
 
   const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
   const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
+  const [expandedMobileStage, setExpandedMobileStage] = useState<string | null>(null);
   const touchStartXRef = useRef<number | null>(null);
 
   const goToTestimonial = (nextIdx: number) => {
@@ -686,106 +688,218 @@ const Home2: React.FC = () => {
             </p>
           </div>
 
-          {/* Mobile (< 640px): All 5 stages visible at once as compact horizontal 3D cards */}
-          <div className="sm:hidden flex flex-col gap-3 pt-1">
+          {/* Mobile (< 640px): Collapsible 1 + 2 + 2 Editorial Bento Mosaic */}
+          <div className="sm:hidden grid grid-cols-2 gap-3 pt-1">
             {[
               {
                 stage: 'Early Years',
                 levels: 'Playgroup – Sr KG',
+                desc: 'Play-based discovery, sensory richness, and joyful beginnings—where curiosity is born.',
                 tag: 'early',
                 eyAccent: true,
+                collapsedLayout: 'col-span-2 min-h-[130px] p-5',
+                expandedLayout: 'col-span-2 p-5',
+                titleSize: 'text-[29px] leading-[1.08]',
                 cardClass:
-                  'bg-[var(--ivory)] border-white/80 shadow-[-4px_-4px_10px_rgba(255,255,255,0.88),6px_7px_14px_rgba(40,47,58,0.14),inset_1px_1px_2px_rgba(255,255,255,0.9)]',
+                  'bg-[var(--ivory)] border-white/80 shadow-[-4px_-4px_10px_rgba(255,255,255,0.88),6px_8px_16px_rgba(40,47,58,0.14),inset_1px_1px_2px_rgba(255,255,255,0.9)]',
                 badgeClass:
-                  'bg-[#F7F5F2]/90 text-[var(--midnight-navy)] shadow-[inset_2px_2px_4px_rgba(40,47,58,0.08),inset_-2px_-2px_4px_rgba(255,255,255,0.85)]',
+                  'bg-[#F7F5F2]/92 text-[var(--midnight-navy)] shadow-[inset_2px_2px_4px_rgba(40,47,58,0.08),inset_-2px_-2px_4px_rgba(255,255,255,0.85)]',
                 titleClass: 'text-[var(--midnight-navy)]',
-                ctaClass: 'text-[var(--midnight-navy)]',
+                descClass: 'text-[var(--midnight-navy)]/85',
+                dividerClass: 'border-[var(--midnight-navy)]/12',
+                ctaBtnClass:
+                  'bg-[var(--midnight-navy)] text-white hover:bg-[var(--brand-charcoal)]',
+                arrowWrapClass:
+                  'bg-[#F7F5F2]/90 text-[var(--midnight-navy)] shadow-[inset_1px_1px_2px_rgba(255,255,255,0.95),2px_3px_8px_rgba(40,47,58,0.14)]',
               },
               {
                 stage: 'Primary School',
                 levels: 'Grades 1–5',
+                desc: 'Strong foundations in literacy, numeracy, and inquiry—where a love of learning deepens.',
                 tag: 'primary',
+                collapsedLayout: 'min-h-[154px] p-4',
+                expandedLayout: 'col-span-2 p-5',
+                titleSize: 'text-[22px] leading-[1.12]',
                 cardClass:
-                  'bg-[var(--stone)] border-transparent shadow-[-4px_-4px_10px_rgba(255,255,255,0.75),6px_7px_14px_rgba(40,47,58,0.18),inset_1px_1px_3px_rgba(255,255,255,0.6),inset_-2px_-2px_4px_rgba(40,47,58,0.18)]',
+                  'bg-[var(--stone)] border-transparent shadow-[-4px_-4px_10px_rgba(255,255,255,0.75),6px_8px_16px_rgba(40,47,58,0.18),inset_1px_1px_3px_rgba(255,255,255,0.6),inset_-2px_-2px_4px_rgba(40,47,58,0.18)]',
                 badgeClass:
                   'bg-[var(--stone)] text-[var(--brand-charcoal)] shadow-[inset_2px_2px_5px_rgba(40,47,58,0.18),inset_-2px_-2px_5px_rgba(255,255,255,0.78)]',
                 titleClass: 'text-[var(--brand-charcoal)]',
-                ctaClass: 'text-[var(--brand-charcoal)]',
+                descClass: 'text-[#3B4250]',
+                dividerClass: 'border-[var(--brand-charcoal)]/12',
+                ctaBtnClass:
+                  'bg-[var(--brand-charcoal)] text-white hover:bg-[var(--midnight-navy)]',
+                arrowWrapClass:
+                  'bg-white/45 text-[var(--brand-charcoal)] shadow-[inset_1px_1px_2px_rgba(255,255,255,0.7),2px_3px_6px_rgba(40,47,58,0.14)]',
               },
               {
                 stage: 'Lower Secondary',
                 levels: 'Grades 6–8',
+                desc: 'Analytical thinking, project-based learning, and leadership—where identity and ambition form.',
                 tag: 'middle',
+                collapsedLayout: 'min-h-[154px] p-4',
+                expandedLayout: 'col-span-2 p-5',
+                titleSize: 'text-[22px] leading-[1.12]',
                 cardClass:
-                  'bg-[var(--slate-grey)] border-white/20 shadow-[-4px_-4px_10px_rgba(255,255,255,0.62),6px_7px_16px_rgba(16,20,48,0.22),inset_1px_1px_3px_rgba(255,255,255,0.2),inset_-2px_-2px_5px_rgba(40,47,58,0.38)]',
+                  'bg-[var(--slate-grey)] border-white/20 shadow-[-4px_-4px_10px_rgba(255,255,255,0.62),6px_8px_16px_rgba(16,20,48,0.22),inset_1px_1px_3px_rgba(255,255,255,0.2),inset_-2px_-2px_5px_rgba(40,47,58,0.38)]',
                 badgeClass:
                   'bg-[#62697A] text-white shadow-[inset_2px_2px_5px_rgba(24,28,38,0.45),inset_-2px_-2px_4px_rgba(145,154,176,0.3)]',
                 titleClass: 'text-white',
-                ctaClass: 'text-white',
+                descClass: 'text-white/92',
+                dividerClass: 'border-white/20',
+                ctaBtnClass: 'bg-white text-[var(--midnight-navy)] hover:bg-[var(--ivory)]',
+                arrowWrapClass: 'bg-white/15 text-white border border-white/25',
               },
               {
                 stage: 'Upper Secondary',
                 levels: 'Grades 9–10',
+                desc: 'Academic excellence, career readiness, and university pathways—where futures are built.',
                 tag: 'secondary',
+                collapsedLayout: 'min-h-[164px] p-4',
+                expandedLayout: 'col-span-2 p-5',
+                titleSize: 'text-[22px] leading-[1.12]',
                 cardClass:
-                  'bg-[var(--midnight-navy)] border-white/15 shadow-[-4px_-4px_10px_rgba(255,255,255,0.55),6px_7px_16px_rgba(16,20,48,0.28),inset_1px_1px_3px_rgba(255,255,255,0.12),inset_-2px_-2px_5px_rgba(6,8,22,0.7)]',
+                  'bg-[var(--midnight-navy)] border-white/15 shadow-[-4px_-4px_10px_rgba(255,255,255,0.55),6px_8px_18px_rgba(16,20,48,0.28),inset_1px_1px_3px_rgba(255,255,255,0.12),inset_-2px_-2px_5px_rgba(6,8,22,0.7)]',
                 badgeClass:
                   'bg-[#0D1028] text-white border border-white/75 shadow-[inset_2px_2px_5px_rgba(4,5,16,0.9),inset_-2px_-2px_4px_rgba(58,70,130,0.45)]',
                 titleClass: 'text-white',
-                ctaClass: 'text-white',
+                descClass: 'text-white/88',
+                dividerClass: 'border-white/15',
+                ctaBtnClass:
+                  'bg-[var(--heritage-gold)] text-[var(--midnight-navy)] hover:bg-[#c0a473]',
+                arrowWrapClass: 'bg-white/12 text-white border border-white/25',
               },
               {
                 stage: 'Advance (AS & A Level)',
                 levels: 'Grades 11–12',
+                bullets: [
+                  'AS Level — Advanced Subsidiary Level, typically completed in one year (Grade 11).',
+                  'A Level — Advanced Level, typically completed over two years (Grades 11–12).',
+                ],
                 tag: 'advance',
+                collapsedLayout: 'min-h-[164px] p-4',
+                expandedLayout: 'col-span-2 p-5',
+                titleSize: 'text-[20px] leading-[1.12]',
                 cardClass:
-                  'bg-[var(--heritage-gold)] border-[#D5BC8B]/50 shadow-[-4px_-4px_10px_rgba(255,255,255,0.62),6px_7px_16px_rgba(16,20,48,0.2),inset_1px_1px_3px_rgba(255,244,220,0.35),inset_-2px_-2px_5px_rgba(105,83,42,0.32)]',
+                  'bg-[var(--heritage-gold)] border-[#D5BC8B]/50 shadow-[-4px_-4px_10px_rgba(255,255,255,0.62),6px_8px_18px_rgba(16,20,48,0.22),inset_1px_1px_3px_rgba(255,244,220,0.35),inset_-2px_-2px_5px_rgba(105,83,42,0.32)]',
                 badgeClass:
                   'bg-[#A48856] text-white font-semibold shadow-[inset_2px_2px_5px_rgba(84,65,30,0.48),inset_-2px_-2px_4px_rgba(246,229,192,0.45)]',
                 titleClass: 'text-white',
-                ctaClass: 'text-white',
+                descClass: 'text-white/95',
+                dividerClass: 'border-white/25',
+                ctaBtnClass: 'bg-white text-[var(--midnight-navy)] hover:bg-[var(--ivory)]',
+                arrowWrapClass: 'bg-white/20 text-white border border-white/30',
               },
-            ].map((item) => (
-              <Link
-                key={item.stage}
-                to={`/academics#${item.tag}`}
-                className={`group relative overflow-hidden px-4 py-3.5 border rounded-xl flex items-center justify-between gap-3 min-h-[78px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${item.cardClass}`}
-              >
-                {item.eyAccent && (
-                  <>
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-y-0 right-0 w-[48%] bg-cover bg-center opacity-75"
-                      style={{ backgroundImage: "url('/home/early-years-pattern.jpg')" }}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0"
-                      style={{
-                        background:
-                          'linear-gradient(90deg, rgba(247,245,242,1) 48%, rgba(247,245,242,0.82) 68%, rgba(247,245,242,0.2) 100%)',
-                      }}
-                    />
-                  </>
-                )}
+            ].map((item) => {
+              const isOpen = expandedMobileStage === item.tag;
+              const panelId = `mobile-stage-panel-${item.tag}`;
 
-                <div className="relative z-10 min-w-0">
-                  <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10.5px] font-medium leading-snug mb-1 ${item.badgeClass}`}>
-                    {item.levels}
-                  </span>
-                  <h3 className={`font-serif-display text-[21px] font-medium leading-[1.15] truncate ${item.titleClass}`}>
-                    {item.stage}
-                  </h3>
+              return (
+                <div
+                  key={item.stage}
+                  className={`relative overflow-hidden border rounded-[22px] flex flex-col transition-all duration-200 ${
+                    isOpen ? item.expandedLayout : item.collapsedLayout
+                  } ${item.cardClass}`}
+                >
+                  {item.eyAccent && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 right-0 w-[56%] bg-cover bg-center opacity-85"
+                        style={{ backgroundImage: "url('/home/early-years-pattern.jpg')" }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          background: isOpen
+                            ? 'linear-gradient(92deg, rgba(247,245,242,1) 52%, rgba(247,245,242,0.9) 74%, rgba(247,245,242,0.28) 100%)'
+                            : 'linear-gradient(92deg, rgba(247,245,242,1) 42%, rgba(247,245,242,0.84) 60%, rgba(247,245,242,0.12) 100%)',
+                        }}
+                      />
+                    </>
+                  )}
+
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() =>
+                      setExpandedMobileStage((prev) => (prev === item.tag ? null : item.tag))
+                    }
+                    className="relative z-10 w-full flex-1 text-left flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-[16px]"
+                  >
+                    <div>
+                      <span
+                        className={`inline-block rounded-full px-2.5 py-0.5 text-[10.5px] font-medium leading-snug ${item.badgeClass}`}
+                      >
+                        {item.levels}
+                      </span>
+                    </div>
+
+                    <div className="flex items-end justify-between gap-2 pt-3">
+                      <h3
+                        className={`font-serif-display font-medium ${
+                          isOpen ? 'text-[26px] leading-[1.1]' : item.titleSize
+                        } ${item.titleClass}`}
+                      >
+                        {item.stage}
+                      </h3>
+
+                      <span
+                        aria-hidden="true"
+                        className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center transition-transform duration-300 ${
+                          isOpen ? 'rotate-180' : ''
+                        } ${item.arrowWrapClass}`}
+                      >
+                        <ChevronDown size={15} strokeWidth={1.9} />
+                      </span>
+                    </div>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={panelId}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                        className="relative z-10 overflow-hidden"
+                      >
+                        <div className={`mt-3.5 pt-3.5 border-t ${item.dividerClass}`}>
+                          {item.bullets ? (
+                            <ul className={`space-y-2 text-[13px] leading-relaxed ${item.descClass}`}>
+                              {item.bullets.map((bullet) => (
+                                <li key={bullet} className="flex items-start gap-2">
+                                  <span
+                                    aria-hidden="true"
+                                    className="mt-1.5 w-1.5 h-1.5 rounded-full bg-current shrink-0 opacity-85"
+                                  />
+                                  <span>{bullet}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <p className={`text-[13.5px] leading-relaxed ${item.descClass}`}>
+                              {item.desc}
+                            </p>
+                          )}
+
+                          <Link
+                            to={`/academics#${item.tag}`}
+                            className={`mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12.5px] font-medium transition-colors ${item.ctaBtnClass}`}
+                          >
+                            <span>Explore stage</span>
+                            <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" />
+                          </Link>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-
-                <ArrowRight
-                  size={16}
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                  className={`relative z-10 shrink-0 transition-transform duration-200 group-hover:translate-x-1 ${item.ctaClass}`}
-                />
-              </Link>
-            ))}
+              );
+            })}
           </div>
 
           {/* Tablet & Desktop (>= 640px): 5-column rising 3D neumorphic staircase */}
