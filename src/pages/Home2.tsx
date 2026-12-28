@@ -1307,14 +1307,52 @@ const Home2: React.FC = () => {
             );
           })()}
 
-          {/* Mobile & Tablet (< lg): Framed Dynamic Photo + Clean Hairline Accordion */}
-          <div className="lg:hidden space-y-5">
-            {(() => {
-              const mobileIdx = activeFrameworkIdx >= 0 ? activeFrameworkIdx : 0;
-              const mobileItem = framework[mobileIdx];
-              return (
-                <div className="bg-white border border-bordercream rounded-2xl p-1.5 sm:p-2 shadow-[0_10px_28px_rgba(16,20,48,0.06)]">
-                  <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-ivory">
+          {/* Mobile & Tablet (< lg): Compact Pill Grid + Unified Showcase Card */}
+          {(() => {
+            const mobileIdx = activeFrameworkIdx >= 0 ? activeFrameworkIdx : 0;
+            const mobileItem = framework[mobileIdx];
+            const MobileIcon = mobileItem.icon;
+            return (
+              <div className="lg:hidden space-y-3">
+                {/* 2-col (mobile) / 3-col (tablet) Selector Grid — all 6 visible without scrolling */}
+                <div
+                  role="tablist"
+                  aria-label="Learning framework pillars"
+                  className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 bg-white border border-bordercream rounded-2xl p-1.5 shadow-[0_6px_20px_rgba(16,20,48,0.04)]"
+                >
+                  {framework.map((item, idx) => {
+                    const Icon = item.icon;
+                    const isActive = mobileIdx === idx;
+                    return (
+                      <button
+                        key={item.title}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setActiveFrameworkIdx(idx)}
+                        className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-left text-[11.5px] font-medium leading-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                          isActive
+                            ? 'bg-navy text-white shadow-[0_4px_12px_rgba(16,20,48,0.16)]'
+                            : 'text-navy/75 hover:bg-ivory'
+                        }`}
+                      >
+                        <Icon
+                          size={14}
+                          strokeWidth={1.4}
+                          aria-hidden="true"
+                          className={`shrink-0 transition-colors ${
+                            isActive ? 'text-gold' : 'text-navy/55'
+                          }`}
+                        />
+                        <span className="truncate">{item.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Unified Showcase Card: Crossfading Photo + Compact Details */}
+                <div className="bg-white border border-bordercream rounded-2xl overflow-hidden shadow-[0_14px_34px_rgba(16,20,48,0.07)]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-ivory">
                     {framework.map((item, idx) => {
                       const isCurrent = mobileIdx === idx;
                       return (
@@ -1331,6 +1369,14 @@ const Home2: React.FC = () => {
                         />
                       );
                     })}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-[2]"
+                      style={{
+                        background:
+                          'linear-gradient(180deg, rgba(16,20,48,0) 62%, rgba(16,20,48,0.22) 100%)',
+                      }}
+                    />
                     {'videoGallery' in mobileItem && mobileItem.videoGallery && (
                       <button
                         type="button"
@@ -1339,102 +1385,78 @@ const Home2: React.FC = () => {
                           setVideoPlaying(true);
                           setVideoModalIdx(mobileIdx);
                         }}
-                        className="absolute bottom-2.5 left-2.5 z-[3] inline-flex items-center gap-2 rounded-full bg-navy/85 backdrop-blur-sm border border-white/15 px-3 py-1.5 text-[11px] font-medium text-white shadow-sm"
+                        className="absolute bottom-2.5 left-2.5 z-[3] inline-flex items-center gap-1.5 rounded-full bg-navy/85 backdrop-blur-sm border border-white/15 px-3 py-1.5 text-[11px] font-medium text-white shadow-sm"
                       >
                         <Play size={11} className="fill-gold text-gold" aria-hidden="true" />
                         <span>Video Preview &bull; {mobileItem.videoGallery.length} Photos</span>
                       </button>
                     )}
                   </div>
-                </div>
-              );
-            })()}
 
-            <div className="bg-white border border-bordercream rounded-2xl divide-y divide-bordercream overflow-hidden shadow-[0_10px_28px_rgba(16,20,48,0.05)]">
-              {framework.map((item, idx) => {
-                const Icon = item.icon;
-                const isOpen = activeFrameworkIdx === idx;
-                return (
-                  <div key={item.title} className={isOpen ? 'bg-ivory/45' : 'bg-white'}>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setActiveFrameworkIdx(isOpen ? -1 : idx)}
-                      className="w-full text-left px-4 py-4 flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold"
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={mobileItem.title}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      className="p-4 space-y-3"
                     >
-                      <Icon
-                        size={20}
-                        strokeWidth={1.35}
-                        aria-hidden="true"
-                        className={`shrink-0 transition-colors duration-200 ${
-                          isOpen ? 'text-gold' : 'text-navy/65'
-                        }`}
-                      />
-
-                      <div className="min-w-0 flex-1">
-                        <span className="text-[11px] font-medium text-[#8A6318] block">
-                          {item.category}
-                        </span>
-                        <h3 className="font-serif-display text-[20px] font-medium text-navy leading-snug">
-                          {item.title}
-                        </h3>
+                      <div className="space-y-1.5">
+                        <div className="flex items-center gap-2.5">
+                          <MobileIcon
+                            size={20}
+                            strokeWidth={1.35}
+                            aria-hidden="true"
+                            className="text-gold shrink-0"
+                          />
+                          <h3 className="font-serif-display text-[22px] font-medium text-navy leading-[1.15]">
+                            {mobileItem.title}
+                          </h3>
+                        </div>
+                        <p className="text-[13px] text-muted leading-relaxed">
+                          {mobileItem.desc}
+                        </p>
                       </div>
 
-                      <span
-                        aria-hidden="true"
-                        className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center transition-transform duration-300 ${
-                          isOpen ? 'rotate-180 bg-navy/10 text-navy' : 'text-navy/50'
-                        }`}
-                      >
-                        <ChevronDown size={16} strokeWidth={1.8} />
-                      </span>
-                    </button>
+                      <div className="rounded-lg bg-ivory border border-bordercream/70 px-3 py-1.5 text-[11.5px] font-medium text-navy/85">
+                        {mobileItem.highlight}
+                      </div>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <div className="px-4 pb-4 pt-0.5 space-y-3">
-                            <p className="text-muted text-[13.5px] leading-relaxed">
-                              {item.desc}
-                            </p>
-                            <div className="space-y-2">
-                              {item.facets.map((facet) => (
-                                <div
-                                  key={facet.title}
-                                  className="rounded-xl bg-white border border-bordercream px-3 py-2"
-                                >
-                                  <div className="flex items-center gap-1.5 text-[12px] font-semibold text-navy">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true" />
-                                    <span>{facet.title}</span>
-                                  </div>
-                                  <p className="text-[11.5px] text-muted mt-0.5 pl-3">{facet.desc}</p>
-                                </div>
-                              ))}
-                            </div>
-                            <div className="pt-1 flex items-center justify-between gap-2">
-                              <Link
-                                to={item.ctaTo}
-                                className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-bordercream px-3.5 py-2 text-[12px] font-medium text-navy hover:bg-navy hover:text-white transition-colors"
-                              >
-                                <span>Explore {item.title}</span>
-                                <ArrowRight size={13} strokeWidth={1.6} aria-hidden="true" />
-                              </Link>
+                      <div className="rounded-xl bg-ivory/60 border border-bordercream/80 divide-y divide-bordercream/70 px-3">
+                        {mobileItem.facets.map((facet) => (
+                          <div key={facet.title} className="py-2 flex items-start gap-2">
+                            <span
+                              className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 mt-1.5"
+                              aria-hidden="true"
+                            />
+                            <div className="min-w-0">
+                              <span className="text-[12px] font-semibold text-navy block leading-snug">
+                                {facet.title}
+                              </span>
+                              <span className="text-[11.5px] text-muted block leading-snug">
+                                {facet.desc}
+                              </span>
                             </div>
                           </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+                        ))}
+                      </div>
+
+                      <div className="pt-0.5 flex items-center justify-between gap-2">
+                        <Link
+                          to={mobileItem.ctaTo}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-bordercream px-3.5 py-2 text-[12px] font-medium text-navy hover:bg-navy hover:text-white transition-colors"
+                        >
+                          <span>Explore {mobileItem.title}</span>
+                          <ArrowRight size={13} strokeWidth={1.6} aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </section>
 
@@ -1501,11 +1523,7 @@ const Home2: React.FC = () => {
                     }}
                   />
 
-                  <div className="absolute inset-x-0 top-0 p-4 flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-navy/80 backdrop-blur-sm border border-white/15 px-3 py-1 text-[10.5px] font-medium uppercase tracking-[0.06em] text-gold">
-                      <span className="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
-                      {item.title} &bull; Preview Reel
-                    </span>
+                  <div className="absolute inset-x-0 top-0 p-4 flex items-center justify-end">
                     <button
                       type="button"
                       onClick={() => setVideoModalIdx(null)}
