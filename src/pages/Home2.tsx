@@ -5,21 +5,28 @@ import {
   ArrowRight,
   Award,
   BookOpen,
+  Building2,
+  Calendar,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   Compass,
   Cpu,
+  Download,
   Flag,
   GraduationCap,
   Heart,
+  MapPin,
   Palette,
+  Pause,
+  Play,
   Search,
   ShieldCheck,
   Star,
   Sun,
   Trophy,
   Users,
+  X,
 } from 'lucide-react';
 import HeroCarousel from '../components/HeroCarousel';
 import type { HeroSlide } from '../components/HeroCarousel';
@@ -284,43 +291,112 @@ const Home2: React.FC = () => {
       icon: Search,
       category: 'Active Pedagogy',
       title: 'Inquiry-Based Learning',
+      image: '/campus/science-labs.webp',
+      imageAlt: 'Students investigating concepts together in the science laboratory',
+      videoGallery: [
+        '/campus/science-labs.webp',
+        '/campus/collaborative-studios.webp',
+        '/campus/robotics-stem.webp',
+      ],
       desc: 'Students ask questions, investigate, and construct understanding—teachers guide rather than dictate.',
-      facets: ['Student Questions', 'Open Investigation', 'Guided Discovery'],
+      highlight: 'Curiosity-First Lessons  •  Guided Discovery',
+      ctaTo: '/academics',
+      quote: 'Great learning begins with a thoughtful question.',
+      facets: [
+        { title: 'Student Questions', desc: 'Curiosity shapes the direction of every unit.' },
+        { title: 'Open Investigation', desc: 'Hands-on testing before textbook conclusions.' },
+        { title: 'Guided Discovery', desc: 'Teachers mentor thinking without dictating answers.' },
+      ],
     },
     {
       icon: Users,
       category: 'Social Learning',
       title: 'Collaborative Classrooms',
+      image: '/campus/collaborative-studios.webp',
+      imageAlt: 'Students working together inside a collaborative learning studio',
       desc: 'Peer learning, group projects, and communication skills built into the fabric of every lesson.',
-      facets: ['Peer Dialogue', 'Group Projects', 'Shared Expression'],
+      highlight: 'Peer Learning  •  Project-Based Teamwork',
+      ctaTo: '/academics',
+      quote: 'Shared dialogue builds confident thinkers.',
+      facets: [
+        { title: 'Peer Dialogue', desc: 'Structured discussion deepens understanding.' },
+        { title: 'Group Projects', desc: 'Real briefs solved across complementary strengths.' },
+        { title: 'Shared Expression', desc: 'Presenting ideas clearly to peers and mentors.' },
+      ],
     },
     {
       icon: Palette,
       category: 'Daily Studio Arts',
       title: 'Creative Exploration',
+      image: '/campus/art-music-studios.webp',
+      imageAlt: 'Students creating art and practicing music in the studio',
       desc: 'Art, music, theatre, and storytelling are integrated daily as essential ways children learn to think.',
-      facets: ['Visual Art & Music', 'Theatre Practice', 'Storytelling'],
+      highlight: 'Daily Studio Practice  •  Arts Across Subjects',
+      ctaTo: '/campus-life',
+      quote: 'Creativity gives every learner an authentic voice.',
+      facets: [
+        { title: 'Visual Art & Music', desc: 'Hands-on expression built into weekly timetables.' },
+        { title: 'Theatre Practice', desc: 'Stagecraft that strengthens poise and empathy.' },
+        { title: 'Storytelling', desc: 'Imagination woven through reading and writing.' },
+      ],
     },
     {
       icon: Cpu,
       category: 'Applied STEAM',
       title: 'Technology Integration',
+      image: '/campus/robotics-stem.webp',
+      imageAlt: 'Students building and programming inside the robotics and STEAM lab',
+      videoGallery: [
+        '/campus/robotics-stem.webp',
+        '/campus/science-labs.webp',
+        '/campus/collaborative-studios.webp',
+      ],
       desc: 'Robotics labs, STEAM studios, and digital literacy prepare students for a fast-moving technical world.',
-      facets: ['Robotics Labs', 'STEAM Studios', 'Digital Literacy'],
+      highlight: 'Robotics & Coding  •  Responsible Digital Skills',
+      ctaTo: '/academics',
+      quote: 'Purposeful technology amplifies human curiosity.',
+      facets: [
+        { title: 'Robotics Labs', desc: 'Design, build, and iterate working prototypes.' },
+        { title: 'STEAM Studios', desc: 'Science, engineering, and design thinking combined.' },
+        { title: 'Digital Literacy', desc: 'Safe, ethical, and fluent use of modern tools.' },
+      ],
     },
     {
       icon: Flag,
       category: 'Character & Ethics',
       title: 'Values & Leadership',
+      image: '/campus/library-lounge.webp',
+      imageAlt: 'Students reading thoughtfully inside the sunlit Central Library',
+      videoGallery: [
+        '/campus/library-lounge.webp',
+        '/campus/auditorium.webp',
+        '/pages/campus-life.webp',
+      ],
       desc: 'Character education, student councils, and service programmes develop principled, responsible citizens.',
-      facets: ['Character Education', 'Student Councils', 'Community Service'],
+      highlight: 'Principled Action  •  Active Student Leadership',
+      ctaTo: '/campus-life',
+      quote: 'Leading through service and quiet integrity.',
+      facets: [
+        { title: 'Character Education', desc: 'Moral reasoning, ethics, and personal growth.' },
+        { title: 'Student Councils', desc: 'Student-led voice, ownership, and responsibility.' },
+        { title: 'Community Service', desc: 'Social impact, civic care, and active outreach.' },
+      ],
     },
     {
       icon: Sun,
       category: 'Pastoral Care',
       title: 'Emotional Wellbeing',
+      image: '/pages/campus-life.webp',
+      imageAlt: 'Smiling students enjoying a calm, supportive day on campus',
       desc: 'A calm child learns best. Our counsellors and school culture ensure every learner feels heard and secure.',
-      facets: ['School Counsellors', 'Safe Culture', 'Every Voice Heard'],
+      highlight: 'Dedicated Counselling  •  Safe, Warm Culture',
+      ctaTo: '/campus-life',
+      quote: 'When students feel safe, confidence follows.',
+      facets: [
+        { title: 'School Counsellors', desc: 'Proactive pastoral care for every stage.' },
+        { title: 'Safe Culture', desc: 'Respectful routines that calm and reassure.' },
+        { title: 'Every Voice Heard', desc: 'Close mentor ratios that notice every child.' },
+      ],
     },
   ];
 
@@ -349,6 +425,31 @@ const Home2: React.FC = () => {
   const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
   const [expandedMobileStage, setExpandedMobileStage] = useState<string | null>(null);
   const [activeFrameworkIdx, setActiveFrameworkIdx] = useState(0);
+  const [videoModalIdx, setVideoModalIdx] = useState<number | null>(null);
+  const [videoPlaying, setVideoPlaying] = useState(true);
+  const [videoProgress, setVideoProgress] = useState(0);
+
+  useEffect(() => {
+    if (videoModalIdx === null || !videoPlaying) return;
+    const id = window.setInterval(() => {
+      setVideoProgress((prev) => (prev >= 100 ? 0 : prev + 1.25));
+    }, 150);
+    return () => window.clearInterval(id);
+  }, [videoModalIdx, videoPlaying]);
+
+  useEffect(() => {
+    if (videoModalIdx === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setVideoModalIdx(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [videoModalIdx]);
   const touchStartXRef = useRef<number | null>(null);
 
   const goToTestimonial = (nextIdx: number) => {
@@ -679,7 +780,13 @@ const Home2: React.FC = () => {
 
         <div className="relative z-10 max-w-7xl mx-auto">
           <div className="max-w-xl mb-6 sm:mb-10 space-y-2.5 sm:space-y-3">
-            <SectionEyebrow>From First Steps to Final Year</SectionEyebrow>
+            <div className="inline-flex items-center gap-2.5 sm:gap-4">
+              <span className="w-6 sm:w-12 md:w-16 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#8A6318] whitespace-nowrap">
+                From First Steps to Final Year
+              </span>
+              <span className="w-6 sm:w-12 md:w-16 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+            </div>
             <h2 className="font-serif-display text-3xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
               A complete journey,<br />
               <span className="italic text-gold font-normal">thoughtfully designed</span>
@@ -999,195 +1106,249 @@ const Home2: React.FC = () => {
         </div>
       </section>
 
-      {/* ── LEARNING FRAMEWORK: EDITORIAL SPLIT INDEX + SPOTLIGHT (DESKTOP) / ACCORDION (MOBILE) ── */}
-      <section className="py-14 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-b border-bordercream">
+      {/* ── LEARNING FRAMEWORK: CENTERED TABS + SPOTLIGHT SHOWCASE (DESKTOP) / ACCORDION (MOBILE) ── */}
+      <section className="py-12 sm:py-14 lg:py-6 xl:py-8 px-4 sm:px-6 xl:px-8 bg-cream border-b border-bordercream">
         <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div data-gsap="reveal" className="max-w-2xl space-y-3 mb-8 sm:mb-10 xl:mb-12">
-            <SectionEyebrow>Our Learning Framework</SectionEyebrow>
-            <h2 className="font-serif-display text-3xl sm:text-4xl xl:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+          {/* Centered Section Header using existing SectionEyebrow & Serif Display */}
+          <div data-gsap="reveal" className="max-w-2xl mx-auto text-center space-y-1.5 mb-5 lg:mb-4">
+            <div className="inline-flex items-center justify-center gap-2.5 sm:gap-4">
+              <span className="w-6 sm:w-12 md:w-16 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#8A6318] whitespace-nowrap">
+                Our Learning Framework
+              </span>
+              <span className="w-6 sm:w-12 md:w-16 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+            </div>
+            <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[36px] xl:text-[42px] font-medium text-navy leading-[1.08] tracking-[-0.01em]">
               Learning Beyond <span className="italic text-gold font-normal">Textbooks</span>
             </h2>
+            <p className="text-muted text-[13.5px] sm:text-sm leading-relaxed">
+              An integrated curriculum designed to cultivate curious minds, creative hands, and caring hearts.
+            </p>
           </div>
 
-          {/* Desktop (lg+): Interactive 2-Column Index + Featured Spotlight Frame */}
-          <div className="hidden lg:grid lg:grid-cols-12 gap-8 xl:gap-12 items-stretch">
-            {/* Left: 6 Sleek Hairline Chapter Rows */}
-            <div
-              role="tablist"
-              aria-label="Learning framework pillars"
-              className="lg:col-span-5 flex flex-col justify-between divide-y divide-bordercream border-y border-bordercream"
-            >
-              {framework.map((item, idx) => {
-                const Icon = item.icon;
-                const isActive = activeFrameworkIdx === idx;
-                return (
-                  <button
-                    key={item.title}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveFrameworkIdx(idx)}
-                    onMouseEnter={() => setActiveFrameworkIdx(idx)}
-                    className={`group relative w-full text-left py-4 px-3 -mx-3 rounded-xl flex items-center gap-3.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
-                      isActive ? 'bg-white/80' : 'hover:bg-white/45'
-                    }`}
-                  >
-                    <span
-                      className={`font-serif-display text-sm tabular-nums w-6 shrink-0 transition-colors ${
-                        isActive ? 'text-gold font-semibold' : 'text-navy/35 group-hover:text-navy/60'
-                      }`}
-                    >
-                      0{idx + 1}
-                    </span>
+          {/* Desktop (lg+): Horizontal Tab Bar + 2-Column Showcase */}
+          {(() => {
+            const spotlightIdx = activeFrameworkIdx >= 0 ? activeFrameworkIdx : 0;
+            const activeItem = framework[spotlightIdx];
+            const ActiveIcon = activeItem.icon;
 
-                    <span
-                      className={`w-9 h-9 rounded-lg grid place-items-center shrink-0 transition-colors duration-200 ${
-                        isActive
-                          ? 'bg-navy text-gold shadow-[0_6px_14px_rgba(16,20,48,0.18)]'
-                          : 'bg-ivory text-navy/70 border border-bordercream group-hover:text-navy'
-                      }`}
-                    >
-                      <Icon size={17} strokeWidth={1.6} aria-hidden="true" />
-                    </span>
-
-                    <div className="min-w-0 flex-1">
-                      <span
-                        className={`block text-[11px] font-medium tracking-[0.02em] transition-colors ${
-                          isActive ? 'text-[#8A6318]' : 'text-muted'
+            return (
+              <div className="hidden lg:block space-y-4">
+                {/* Pill Tab Strip */}
+                <div
+                  role="tablist"
+                  aria-label="Learning framework pillars"
+                  className="bg-white border border-bordercream rounded-2xl p-1.5 shadow-[0_8px_24px_rgba(16,20,48,0.04)] flex items-center justify-between gap-1"
+                >
+                  {framework.map((item, idx) => {
+                    const Icon = item.icon;
+                    const isActive = spotlightIdx === idx;
+                    return (
+                      <button
+                        key={item.title}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setActiveFrameworkIdx(idx)}
+                        className={`flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-[11.5px] xl:text-[12.5px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold whitespace-nowrap ${
+                          isActive
+                            ? 'bg-navy text-white shadow-[0_6px_16px_rgba(16,20,48,0.18)]'
+                            : 'text-navy/75 hover:bg-ivory hover:text-navy'
                         }`}
                       >
-                        {item.category}
-                      </span>
-                      <span
-                        className={`block font-serif-display text-[21px] leading-snug font-medium truncate transition-colors ${
-                          isActive ? 'text-navy' : 'text-navy/75 group-hover:text-navy'
-                        }`}
-                      >
-                        {item.title}
-                      </span>
-                    </div>
+                        <Icon
+                          size={15}
+                          strokeWidth={1.4}
+                          aria-hidden="true"
+                          className={`shrink-0 transition-colors ${
+                            isActive ? 'text-gold' : 'text-navy/55'
+                          }`}
+                        />
+                        <span className="truncate">{item.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-                    <ArrowRight
-                      size={16}
-                      strokeWidth={1.7}
+                {/* 2-Column Split: Featured Photo (Left) + Stacked Cards (Right) */}
+                <div className="grid grid-cols-12 gap-5 items-stretch">
+                  {/* Left: Full-bleed Photo Card (all images stacked for seamless crossfade) */}
+                  <div className="col-span-6 relative rounded-2xl overflow-hidden bg-ivory border border-bordercream shadow-[0_18px_40px_rgba(16,20,48,0.09)] min-h-[340px] lg:h-[365px] xl:h-[395px]">
+                    {framework.map((item, idx) => {
+                      const isCurrent = spotlightIdx === idx;
+                      return (
+                        <img
+                          key={item.image}
+                          src={item.image}
+                          alt={item.imageAlt}
+                          aria-hidden={!isCurrent}
+                          className={`absolute inset-0 w-full h-full object-cover object-center transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            isCurrent
+                              ? 'opacity-100 scale-100 z-[1]'
+                              : 'opacity-0 scale-[1.015] z-0 pointer-events-none'
+                          }`}
+                        />
+                      );
+                    })}
+                    <div
                       aria-hidden="true"
-                      className={`shrink-0 transition-all duration-200 ${
-                        isActive
-                          ? 'text-gold opacity-100 translate-x-0'
-                          : 'text-navy/30 opacity-0 -translate-x-1 group-hover:opacity-60 group-hover:translate-x-0'
-                      }`}
+                      className="pointer-events-none absolute inset-0 z-[2]"
+                      style={{
+                        background:
+                          'linear-gradient(180deg, rgba(16,20,48,0) 62%, rgba(16,20,48,0.22) 100%)',
+                      }}
                     />
-                  </button>
-                );
-              })}
-            </div>
 
-            {/* Right: Architectural Spotlight Showcase */}
-            {(() => {
-              const spotlightIdx = activeFrameworkIdx >= 0 ? activeFrameworkIdx : 0;
-              const activeItem = framework[spotlightIdx];
-              const ActiveIcon = activeItem.icon;
-              return (
-                <div className="lg:col-span-7 flex">
-                  <div className="w-full bg-white border border-bordercream rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(16,20,48,0.08)] flex flex-col">
-                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-navy">
-                      <img
-                        src="/campus/library-lounge.webp"
-                        alt="Students reading in the sunlit Central Library and Reading Lounge"
-                        loading="lazy"
-                        className="w-full h-full object-cover object-center"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0"
-                        style={{
-                          background:
-                            'linear-gradient(180deg, rgba(16,20,48,0.05) 35%, rgba(16,20,48,0.72) 100%)',
+                    {'videoGallery' in activeItem && activeItem.videoGallery && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setVideoProgress(0);
+                          setVideoPlaying(true);
+                          setVideoModalIdx(spotlightIdx);
                         }}
-                      />
-                      <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-4">
-                        <span className="inline-flex items-center gap-2 rounded-full bg-navy/85 backdrop-blur-sm border border-white/15 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.06em] text-gold">
-                          <span className="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
-                          {activeItem.category}
+                        className="group absolute bottom-4 left-4 z-[3] inline-flex items-center gap-2.5 rounded-xl bg-navy/85 hover:bg-navy backdrop-blur-sm border border-white/15 p-1.5 pr-3.5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      >
+                        <div className="relative flex items-center gap-1">
+                          <span className="w-8 h-8 rounded-lg bg-white text-navy grid place-items-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                            <Play size={14} className="fill-navy translate-x-[1px]" aria-hidden="true" />
+                          </span>
+                          {activeItem.videoGallery.map((thumb, tIdx) => (
+                            <img
+                              key={thumb}
+                              src={thumb}
+                              alt={`${activeItem.title} preview ${tIdx + 1}`}
+                              className="w-9 h-8 rounded-md object-cover border border-white/20"
+                            />
+                          ))}
+                        </div>
+                        <span className="text-[11px] font-medium text-white/95 whitespace-nowrap">
+                          Video Preview &bull; {activeItem.videoGallery.length} Photos
                         </span>
-                        <span className="font-serif-display text-lg tabular-nums text-white/90">
-                          0{spotlightIdx + 1}{' '}
-                          <span className="text-white/45">/ 0{framework.length}</span>
-                        </span>
-                      </div>
-                    </div>
+                      </button>
+                    )}
+                  </div>
 
-                    <div className="flex-1 p-7 xl:p-8 flex flex-col justify-between gap-6">
-                      <AnimatePresence mode="wait" initial={false}>
-                        <motion.div
-                          key={activeItem.title}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -8 }}
-                          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                          className="space-y-4"
-                        >
-                          <div className="flex items-center gap-3.5">
-                            <span className="w-11 h-11 rounded-xl bg-navy text-gold grid place-items-center shrink-0">
-                              <ActiveIcon size={20} strokeWidth={1.6} aria-hidden="true" />
-                            </span>
-                            <h3 className="font-serif-display text-3xl xl:text-[34px] font-medium text-navy leading-[1.12]">
-                              {activeItem.title}
-                            </h3>
+                  {/* Right: Stacked Content Cards */}
+                  <div className="col-span-6 flex flex-col gap-4 lg:h-[365px] xl:h-[395px]">
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.div
+                        key={activeItem.title}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                        className="flex-1 flex flex-col gap-4 min-h-0"
+                      >
+                        {/* Top Card: Icon + Title + Description + Highlight Strip */}
+                        <div className="bg-white border border-bordercream rounded-2xl p-5 xl:p-6 shadow-[0_10px_28px_rgba(16,20,48,0.05)] flex flex-col justify-between gap-3">
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-3">
+                              <ActiveIcon
+                                size={24}
+                                strokeWidth={1.35}
+                                aria-hidden="true"
+                                className="text-gold shrink-0"
+                              />
+                              <h3 className="font-serif-display text-2xl xl:text-[28px] font-medium text-navy leading-[1.12]">
+                                {activeItem.title}
+                              </h3>
+                            </div>
+                            <p className="text-muted text-[13.5px] xl:text-[14px] leading-relaxed">
+                              {activeItem.desc}
+                            </p>
                           </div>
 
-                          <p className="text-muted text-[15px] leading-relaxed max-w-xl">
-                            {activeItem.desc}
-                          </p>
+                          <div className="rounded-xl bg-ivory border border-bordercream/70 px-3.5 py-2 text-[12px] font-medium text-navy/85">
+                            {activeItem.highlight}
+                          </div>
+                        </div>
 
-                          <div className="pt-4 border-t border-bordercream/80 grid grid-cols-3 gap-2.5">
+                        {/* Bottom Card: 3 Facet Mini-Cards + CTA & Principle Quote */}
+                        <div className="flex-1 bg-white border border-bordercream rounded-2xl p-4 xl:p-5 shadow-[0_10px_28px_rgba(16,20,48,0.05)] flex flex-col justify-between gap-3.5">
+                          <div className="grid grid-cols-3 gap-2.5 flex-1">
                             {activeItem.facets.map((facet) => (
                               <div
-                                key={facet}
-                                className="flex items-center gap-2 rounded-xl bg-ivory border border-bordercream px-3 py-2.5 text-xs font-medium text-navy"
+                                key={facet.title}
+                                className="rounded-xl bg-ivory/75 border border-bordercream p-3 flex flex-col justify-start gap-1.5"
                               >
-                                <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true" />
-                                <span className="leading-tight">{facet}</span>
+                                <span
+                                  className="w-1.5 h-1.5 rounded-full bg-gold shrink-0"
+                                  aria-hidden="true"
+                                />
+                                <h4 className="text-[12.5px] font-semibold text-navy leading-snug">
+                                  {facet.title}
+                                </h4>
+                                <p className="text-[11.5px] text-muted leading-snug">
+                                  {facet.desc}
+                                </p>
                               </div>
                             ))}
                           </div>
-                        </motion.div>
-                      </AnimatePresence>
 
-                      {/* Progress Indicator Bar */}
-                      <div className="flex items-center gap-1.5" aria-hidden="true">
-                        {framework.map((item, idx) => (
-                          <button
-                            key={item.title}
-                            type="button"
-                            tabIndex={-1}
-                            onClick={() => setActiveFrameworkIdx(idx)}
-                            className={`h-1 rounded-full transition-all duration-300 ${
-                              idx === spotlightIdx ? 'w-10 bg-gold' : 'w-4 bg-navy/15 hover:bg-navy/30'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                    </div>
+                          <div className="pt-2.5 border-t border-bordercream/70 flex items-center justify-between gap-3">
+                            <Link
+                              to={activeItem.ctaTo}
+                              className="inline-flex items-center gap-2 rounded-xl border border-bordercream bg-white hover:bg-navy hover:border-navy hover:text-white px-3.5 py-2 text-[12.5px] font-medium text-navy transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                            >
+                              <span>Explore {activeItem.title}</span>
+                              <ArrowRight size={14} strokeWidth={1.6} aria-hidden="true" />
+                            </Link>
+                            <p className="text-[11.5px] italic text-muted text-right leading-snug">
+                              &ldquo;{activeItem.quote}&rdquo;
+                            </p>
+                          </div>
+                        </div>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
+          {/* Mobile & Tablet (< lg): Framed Dynamic Photo + Clean Hairline Accordion */}
+          <div className="lg:hidden space-y-5">
+            {(() => {
+              const mobileIdx = activeFrameworkIdx >= 0 ? activeFrameworkIdx : 0;
+              const mobileItem = framework[mobileIdx];
+              return (
+                <div className="bg-white border border-bordercream rounded-2xl p-1.5 sm:p-2 shadow-[0_10px_28px_rgba(16,20,48,0.06)]">
+                  <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-ivory">
+                    {framework.map((item, idx) => {
+                      const isCurrent = mobileIdx === idx;
+                      return (
+                        <img
+                          key={item.image}
+                          src={item.image}
+                          alt={item.imageAlt}
+                          aria-hidden={!isCurrent}
+                          className={`absolute inset-0 w-full h-full object-cover object-center transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            isCurrent
+                              ? 'opacity-100 scale-100 z-[1]'
+                              : 'opacity-0 scale-[1.015] z-0 pointer-events-none'
+                          }`}
+                        />
+                      );
+                    })}
+                    {'videoGallery' in mobileItem && mobileItem.videoGallery && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setVideoProgress(0);
+                          setVideoPlaying(true);
+                          setVideoModalIdx(mobileIdx);
+                        }}
+                        className="absolute bottom-2.5 left-2.5 z-[3] inline-flex items-center gap-2 rounded-full bg-navy/85 backdrop-blur-sm border border-white/15 px-3 py-1.5 text-[11px] font-medium text-white shadow-sm"
+                      >
+                        <Play size={11} className="fill-gold text-gold" aria-hidden="true" />
+                        <span>Video Preview &bull; {mobileItem.videoGallery.length} Photos</span>
+                      </button>
+                    )}
                   </div>
                 </div>
               );
             })()}
-          </div>
-
-          {/* Mobile & Tablet (< lg): Framed Photo + Clean Hairline Accordion */}
-          <div className="lg:hidden space-y-5">
-            <div className="bg-white border border-bordercream rounded-2xl p-2 shadow-[0_10px_28px_rgba(16,20,48,0.06)]">
-              <div className="aspect-[16/10] w-full rounded-xl overflow-hidden">
-                <img
-                  src="/campus/library-lounge.webp"
-                  alt="Students reading in the sunlit Central Library and Reading Lounge"
-                  loading="lazy"
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-            </div>
 
             <div className="bg-white border border-bordercream rounded-2xl divide-y divide-bordercream overflow-hidden shadow-[0_10px_28px_rgba(16,20,48,0.05)]">
               {framework.map((item, idx) => {
@@ -1201,15 +1362,14 @@ const Home2: React.FC = () => {
                       onClick={() => setActiveFrameworkIdx(isOpen ? -1 : idx)}
                       className="w-full text-left px-4 py-4 flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold"
                     >
-                      <span
-                        className={`w-9 h-9 rounded-lg grid place-items-center shrink-0 transition-colors duration-200 ${
-                          isOpen
-                            ? 'bg-navy text-gold'
-                            : 'bg-ivory text-navy/75 border border-bordercream'
+                      <Icon
+                        size={20}
+                        strokeWidth={1.35}
+                        aria-hidden="true"
+                        className={`shrink-0 transition-colors duration-200 ${
+                          isOpen ? 'text-gold' : 'text-navy/65'
                         }`}
-                      >
-                        <Icon size={17} strokeWidth={1.6} aria-hidden="true" />
-                      </span>
+                      />
 
                       <div className="min-w-0 flex-1">
                         <span className="text-[11px] font-medium text-[#8A6318] block">
@@ -1243,16 +1403,28 @@ const Home2: React.FC = () => {
                             <p className="text-muted text-[13.5px] leading-relaxed">
                               {item.desc}
                             </p>
-                            <div className="flex flex-wrap gap-2">
+                            <div className="space-y-2">
                               {item.facets.map((facet) => (
-                                <span
-                                  key={facet}
-                                  className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-navy bg-white border border-bordercream rounded-full px-3 py-1"
+                                <div
+                                  key={facet.title}
+                                  className="rounded-xl bg-white border border-bordercream px-3 py-2"
                                 >
-                                  <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true" />
-                                  <span>{facet}</span>
-                                </span>
+                                  <div className="flex items-center gap-1.5 text-[12px] font-semibold text-navy">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true" />
+                                    <span>{facet.title}</span>
+                                  </div>
+                                  <p className="text-[11.5px] text-muted mt-0.5 pl-3">{facet.desc}</p>
+                                </div>
                               ))}
+                            </div>
+                            <div className="pt-1 flex items-center justify-between gap-2">
+                              <Link
+                                to={item.ctaTo}
+                                className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-bordercream px-3.5 py-2 text-[12px] font-medium text-navy hover:bg-navy hover:text-white transition-colors"
+                              >
+                                <span>Explore {item.title}</span>
+                                <ArrowRight size={13} strokeWidth={1.6} aria-hidden="true" />
+                              </Link>
                             </div>
                           </div>
                         </motion.div>
@@ -1265,6 +1437,149 @@ const Home2: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* ── DUMMY VIDEO PREVIEW MODAL (IMAGE REEL) ── */}
+      <AnimatePresence>
+        {videoModalIdx !== null && (() => {
+          const item = framework[videoModalIdx];
+          const gallery = item?.videoGallery ?? [item.image];
+          const slideIdx = Math.min(
+            gallery.length - 1,
+            Math.floor((videoProgress / 100) * gallery.length),
+          );
+          const currentFrame = gallery[slideIdx];
+          const elapsedSec = Math.round((videoProgress / 100) * 12);
+          const formattedTime = "0:" + elapsedSec.toString().padStart(2, "0");
+
+          return (
+            <motion.div
+              key="framework-video-modal"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onClick={() => setVideoModalIdx(null)}
+              className="fixed inset-0 z-[95] bg-navy/80 backdrop-blur-sm flex items-center justify-center p-4"
+              role="dialog"
+              aria-modal="true"
+              aria-label={item.title + " video preview"}
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 10 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-3xl rounded-2xl overflow-hidden bg-[#0b1024] border border-white/15 shadow-2xl"
+              >
+                <div className="relative aspect-video w-full overflow-hidden bg-navy">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.img
+                      key={currentFrame}
+                      src={currentFrame}
+                      alt={item.title + " frame " + (slideIdx + 1)}
+                      initial={{ opacity: 0.35, scale: 1.01 }}
+                      animate={{
+                        opacity: 1,
+                        scale: videoPlaying ? 1.06 : 1.01,
+                      }}
+                      exit={{ opacity: 0.35 }}
+                      transition={{
+                        opacity: { duration: 0.35 },
+                        scale: { duration: 4, ease: "linear" },
+                      }}
+                      className="absolute inset-0 w-full h-full object-cover object-center"
+                    />
+                  </AnimatePresence>
+
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(16,20,48,0.5) 0%, rgba(16,20,48,0) 35%, rgba(16,20,48,0.78) 100%)",
+                    }}
+                  />
+
+                  <div className="absolute inset-x-0 top-0 p-4 flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-navy/80 backdrop-blur-sm border border-white/15 px-3 py-1 text-[10.5px] font-medium uppercase tracking-[0.06em] text-gold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
+                      {item.title} &bull; Preview Reel
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setVideoModalIdx(null)}
+                      aria-label="Close preview"
+                      className="w-8 h-8 rounded-full bg-navy/80 hover:bg-white text-white hover:text-navy border border-white/20 grid place-items-center transition-colors"
+                    >
+                      <X size={16} strokeWidth={1.8} />
+                    </button>
+                  </div>
+
+                  <div className="absolute inset-x-0 bottom-0 p-4 space-y-2.5">
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setVideoPlaying((p) => !p)}
+                        aria-label={videoPlaying ? "Pause preview" : "Play preview"}
+                        className="w-9 h-9 rounded-full bg-white text-navy grid place-items-center shrink-0 hover:bg-gold transition-colors"
+                      >
+                        {videoPlaying ? (
+                          <Pause size={15} className="fill-navy" aria-hidden="true" />
+                        ) : (
+                          <Play size={15} className="fill-navy translate-x-[1px]" aria-hidden="true" />
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        aria-label="Seek video preview"
+                        onClick={(e) => {
+                          const rect = e.currentTarget.getBoundingClientRect();
+                          const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+                          setVideoProgress(pct);
+                        }}
+                        className="relative flex-1 h-2 rounded-full bg-white/25 overflow-hidden"
+                      >
+                        <span
+                          className="absolute inset-y-0 left-0 bg-gold rounded-full transition-[width] duration-150"
+                          style={{ width: videoProgress + "%" }}
+                        />
+                      </button>
+
+                      <span className="text-xs font-medium tabular-nums text-white/90 shrink-0">
+                        {formattedTime} / 0:12
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      {gallery.map((thumb, tIdx) => (
+                        <button
+                          key={thumb}
+                          type="button"
+                          onClick={() => setVideoProgress((tIdx / gallery.length) * 100 + 1)}
+                          className={
+                            "relative rounded-md overflow-hidden border transition-all " +
+                            (slideIdx === tIdx
+                              ? "border-gold ring-1 ring-gold scale-105"
+                              : "border-white/20 opacity-65 hover:opacity-100")
+                          }
+                        >
+                          <img
+                            src={thumb}
+                            alt={"Jump to scene " + (tIdx + 1)}
+                            className="w-12 h-8 object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          );
+        })()}
+      </AnimatePresence>
 
       {/* ── FACILITIES DIRECTORY: SPLIT SIDEBAR + ARCHITECTURAL LEDGER ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory border-b border-bordercream">
@@ -1313,7 +1628,13 @@ const Home2: React.FC = () => {
           {/* Header with centered hierarchy & mobile arrows */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
             <div className="space-y-3">
-              <SectionEyebrow>Parent Voices</SectionEyebrow>
+              <div className="inline-flex items-center gap-2.5 sm:gap-4">
+                <span className="w-6 sm:w-12 md:w-16 h-px bg-gold/60 shrink-0" aria-hidden="true" />
+                <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-gold whitespace-nowrap">
+                  Parent Voices
+                </span>
+                <span className="w-6 sm:w-12 md:w-16 h-px bg-gold/60 shrink-0" aria-hidden="true" />
+              </div>
               <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-medium text-white leading-[1.08] tracking-[-0.01em]">
                 What families say{' '}
                 <span className="italic text-gold font-normal">about us</span>
@@ -1469,42 +1790,131 @@ const Home2: React.FC = () => {
         </div>
       </section>
 
-      {/* ── ADMISSIONS CTA: FRAMED ARCHITECTURAL INVITATION CARD ── */}
-      <section className="py-12 sm:py-16 xl:py-20 px-4 sm:px-6 xl:px-8 bg-ivory">
-        <div className="max-w-5xl mx-auto bg-cream border border-gold/45 rounded-2xl p-6 sm:p-10 md:p-12 text-center space-y-6">
-          <div className="flex justify-center">
-            <SectionEyebrow>Academic Year 2027–28</SectionEyebrow>
-          </div>
+      {/* ── ADMISSIONS CTA: FULL-WIDTH SEAMLESS LOBBY INVITATION ── */}
+      <section className="relative w-full overflow-hidden bg-ivory border-t border-bordercream/70">
+        {/* Desktop background full-bleed right photo blended into ivory */}
+        <div
+          aria-hidden="true"
+          className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-[56%] xl:w-[54%]"
+        >
+          <img
+            src="/home/admissions-lobby.jpg"
+            alt=""
+            loading="lazy"
+            className="w-full h-full object-cover object-[center_58%]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(90deg, #F7F5F2 0%, rgba(247,245,242,0.88) 10%, rgba(247,245,242,0.32) 26%, rgba(247,245,242,0) 48%)',
+            }}
+          />
+        </div>
 
-          <h2 className="font-serif-display text-3xl sm:text-4xl md:text-5xl font-medium text-navy leading-[1.1]">
-            Admissions Open for 2027–28
-          </h2>
+        {/* Mobile/Tablet top photo */}
+        <div className="lg:hidden relative w-full aspect-[4/3] sm:aspect-[16/9] overflow-hidden bg-cream">
+          <img
+            src="/home/admissions-lobby.jpg"
+            alt="Family welcomed by an admissions educator inside The School of Excellence atrium"
+            loading="lazy"
+            className="w-full h-full object-cover object-[center_42%]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(247,245,242,0) 62%, #F7F5F2 100%)',
+            }}
+          />
+        </div>
 
-          <p className="text-sm sm:text-base text-muted max-w-2xl mx-auto leading-relaxed">
-            Join a learning community where every child is known, valued, and challenged to become the best version of themselves.
-          </p>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 xl:px-10 pt-5 pb-12 sm:py-12 lg:py-24 xl:py-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+            {/* Left: Editorial Copy, Pills, Actions & Direct Contact */}
+            <div data-gsap="reveal" className="lg:col-span-7 xl:col-span-6 space-y-4 sm:space-y-6">
+              <div className="inline-flex items-center gap-2.5 sm:gap-4">
+                <span className="w-6 sm:w-12 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+                <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#8A6318] whitespace-nowrap">
+                  Academic Year 2027–28
+                </span>
+                <span className="w-6 sm:w-12 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+              </div>
 
-          <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
-            <Link
-              to="/admissions"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-navy text-white font-medium text-sm hover:bg-navy/90 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-            >
-              <span>Apply Now</span>
-              <ArrowRight size={16} strokeWidth={1.5} />
-            </Link>
-            <Link
-              to="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-white border border-bordercream text-navy font-medium text-sm hover:border-navy/40 hover:bg-ivory transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-            >
-              <span>Schedule a Visit</span>
-            </Link>
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('open-admission-modal'))}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-ivory border border-bordercream text-navy font-medium text-sm hover:border-navy/40 hover:bg-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-            >
-              <span>Download Brochure</span>
-            </button>
+              <h2 className="font-serif-display text-[29px] sm:text-4xl lg:text-[44px] xl:text-[50px] font-medium text-navy leading-[1.1] tracking-[-0.01em]">
+                Admissions Open for{' '}
+                <span className="italic text-[#8A6318] font-normal">2027–28</span>
+                <br />
+                Early Years to Grade 12
+              </h2>
+
+              <p className="text-[13.5px] sm:text-[15.5px] text-muted max-w-xl leading-relaxed">
+                Join a learning community where curiosity is nurtured, potential is celebrated, and every child becomes the best version of themselves.
+              </p>
+
+              {/* Info Pills */}
+              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-cream/90 border border-bordercream px-3 sm:px-3.5 py-1.5 text-[11.5px] sm:text-xs font-medium text-navy">
+                  <GraduationCap size={13} strokeWidth={1.5} className="text-[#8A6318] shrink-0" aria-hidden="true" />
+                  Playgroup – Grade 12
+                </span>
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-cream/90 border border-bordercream px-3 sm:px-3.5 py-1.5 text-[11.5px] sm:text-xs font-medium text-navy">
+                  <MapPin size={13} strokeWidth={1.5} className="text-[#8A6318] shrink-0" aria-hidden="true" />
+                  Vasai West Campus
+                </span>
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-cream/90 border border-bordercream px-3 sm:px-3.5 py-1.5 text-[11.5px] sm:text-xs font-medium text-navy">
+                  <Building2 size={13} strokeWidth={1.5} className="text-[#8A6318] shrink-0" aria-hidden="true" />
+                  Personalised Campus Tours
+                </span>
+              </div>
+
+              {/* Action Row */}
+              <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
+                <Link
+                  to="/admissions"
+                  className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-navy text-white font-medium text-sm shadow-[0_10px_24px_rgba(16,20,48,0.2)] hover:bg-navy/90 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                >
+                  <span>Apply for 2027–28</span>
+                  <ArrowRight size={15} strokeWidth={1.6} aria-hidden="true" />
+                </Link>
+
+                <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 sm:gap-3">
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-11 px-3 sm:px-5 rounded-xl bg-white border border-bordercream text-navy font-medium text-[12.5px] sm:text-sm hover:border-navy/35 hover:bg-cream transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  >
+                    <Calendar size={14} strokeWidth={1.5} className="text-[#8A6318] shrink-0" aria-hidden="true" />
+                    <span>Book Campus Visit</span>
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new CustomEvent('open-admission-modal'))}
+                    className="inline-flex items-center justify-center gap-1.5 h-11 px-2.5 sm:px-3 text-[12.5px] sm:text-sm font-medium text-navy/80 hover:text-navy transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-xl"
+                  >
+                    <Download size={14} strokeWidth={1.6} className="text-[#8A6318] shrink-0" aria-hidden="true" />
+                    <span className="sm:hidden">Prospectus (PDF)</span>
+                    <span className="hidden sm:inline">Download Prospectus (PDF)</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Micro-assurance & direct support line */}
+              <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-y-1 sm:gap-x-4 text-xs text-muted">
+                <span>Limited Seats per Cohort</span>
+                <span aria-hidden="true" className="hidden sm:inline text-bordercream">|</span>
+                <span>
+                  Personalised Admissions Support:{' '}
+                  <a
+                    href="tel:+919876543210"
+                    className="font-medium text-navy tabular-nums hover:text-[#8A6318] transition-colors"
+                  >
+                    +91 98765 43210
+                  </a>
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
