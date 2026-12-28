@@ -215,7 +215,7 @@ const CampusLife: React.FC = () => {
               Leadership at TSE isn't reserved for the top of the class—it is cultivated in every child through opportunities to serve, speak, decide, and inspire others.
             </p>
             <p className="text-muted text-[15px] leading-relaxed">
-              Our Student Council, elected by peers from Grades 5–12, governs student affairs, organises events, and acts as the voice of the student body in school decision-making.
+              Our Student Council, elected by peers from a very early age, governs student affairs, organises events, and acts as the voice of the student body in school decision-making.
             </p>
             <p className="text-muted text-[15px] leading-relaxed">
               Public speaking programmes, debate competitions, community service projects, and peer mentoring roles give every student a pathway to grow as a leader.
@@ -237,7 +237,7 @@ const CampusLife: React.FC = () => {
                 House System
               </h3>
               <p className="text-white/85 text-[13px] leading-relaxed">
-                Four houses (Tagore, Ashoka, Radhakrishnan, Raman) foster team spirit, healthy competition, and belonging across grade boundaries.
+                Four houses — Alpha, Omega, Sigma & Delta — brings students together accross grade level, nuturing as spirit of unity, teamwork, leadership and healthy competition foster team spirit, healthy competition, and belonging across grade boundaries.
               </p>
             </div>
 

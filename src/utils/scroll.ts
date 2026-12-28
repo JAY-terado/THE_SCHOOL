@@ -21,9 +21,9 @@ export const initLenis = (): Lenis | null => {
   }
 
   const lenis = new Lenis({
-    lerp: 0.1,
+    lerp: 0.08,
     smoothWheel: true,
-    wheelMultiplier: 1,
+    wheelMultiplier: 0.95,
   });
 
   lenis.on('scroll', ScrollTrigger.update);
@@ -52,19 +52,44 @@ export const destroyLenis = (): void => {
 
 export const getLenis = (): Lenis | null => lenisInstance;
 
+// Human-paced smooth easing (gentle acceleration, natural cruise, soft landing)
+const humanScrollEasing = (t: number): number =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
 export const scrollToTop = (immediate = true): void => {
   if (lenisInstance) {
-    lenisInstance.scrollTo(0, { immediate });
+    lenisInstance.scrollTo(0, {
+      immediate,
+      duration: immediate ? undefined : 1.1,
+      easing: immediate ? undefined : humanScrollEasing,
+    });
   } else if (typeof window !== 'undefined') {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: immediate ? 'auto' : 'smooth' });
   }
 };
 
-export const scrollToTarget = (target: string | HTMLElement, offset = -88): void => {
+export const scrollToTarget = (
+  target: string | HTMLElement,
+  offset = -80,
+  duration?: number
+): void => {
   if (lenisInstance) {
+    let computedDuration = duration;
+    if (computedDuration === undefined) {
+      const el =
+        typeof target === 'string'
+          ? document.getElementById(target.startsWith('#') ? target.slice(1) : target)
+          : target;
+      const distance = el
+        ? Math.abs(el.getBoundingClientRect().top + offset)
+        : 600;
+      computedDuration = Math.min(1.5, Math.max(0.95, distance / 650));
+    }
+
     lenisInstance.scrollTo(target, {
       offset,
-      duration: 0.8,
+      duration: computedDuration,
+      easing: humanScrollEasing,
     });
     return;
   }

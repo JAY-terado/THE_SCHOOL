@@ -4,9 +4,7 @@ import {
   ChevronDown,
   Users,
   BarChart3,
-  MessageSquare,
   Brain,
-  Heart,
   Calendar,
   Check,
 } from 'lucide-react';
@@ -38,22 +36,10 @@ const Parents: React.FC = () => {
       benefit: 'Meaningful conversations, not just report-reading sessions',
     },
     {
-      icon: MessageSquare,
-      title: 'Real-Time Communication',
-      desc: 'Direct messaging with class teachers via our parent app, school-wide announcements, and a dedicated WhatsApp channel for urgent communications.',
-      benefit: 'No more wondering — get answers the same day',
-    },
-    {
       icon: Brain,
       title: 'Parenting Workshops',
       desc: 'Monthly sessions led by educators, child psychologists, and specialists covering topics like screen time, exam stress, emotional regulation, and adolescent development.',
       benefit: 'Practical tools to support your child at home',
-    },
-    {
-      icon: Heart,
-      title: 'Family Counselling Support',
-      desc: "Our school counsellors are available to parents as well as students. If you're navigating a challenge with your child, we're here to help you navigate it together.",
-      benefit: "You don't have to figure it out alone",
     },
     {
       icon: Calendar,
@@ -209,21 +195,21 @@ const Parents: React.FC = () => {
             </h2>
           </div>
 
-          <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+          <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
             {supportSystems.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
                   data-gsap="item"
-                  className="bg-white p-6 border border-bordercream rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex flex-col justify-between"
+                  className="bg-white p-6 lg:p-7 border border-bordercream hover:border-gold/50 rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_6px_20px_rgba(16,20,48,0.06)] transition-all duration-200 flex flex-col justify-between"
                 >
                   <div>
                     <div className="w-10 h-10 rounded-lg bg-navy/10 text-navy flex items-center justify-center mb-4">
                       <Icon size={18} strokeWidth={1.5} />
                     </div>
                     <h3 className="font-serif-display text-xl font-medium text-navy mb-2">{item.title}</h3>
-                    <p className="text-muted text-[13px] leading-relaxed mb-5">{item.desc}</p>
+                    <p className="text-muted text-[13px] leading-relaxed mb-5 max-w-[54ch]">{item.desc}</p>
                   </div>
                   <span className="text-xs text-teal-dark font-medium pt-3 border-t border-bordercream block">
                     {item.benefit}

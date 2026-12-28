@@ -105,7 +105,7 @@
   .stair-card-3d {
     transform-style: preserve-3d;
     transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
-      translateY(var(--ty, 0px)) scale(var(--scale, 1));
+      translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(var(--scale, 1));
     transition:
       transform 280ms var(--ease-smooth),
       box-shadow 280ms var(--ease-smooth),
@@ -127,6 +127,19 @@
       --ty: 1px;
       --scale: 0.992;
     }
+
+    .roadmap-stage-card.stair-card-3d:hover {
+      --ty: -2px;
+      --scale: 1;
+    }
+  }
+
+  .stair-card-3d.stair-card-selected,
+  .stair-card-3d.stair-card-selected:hover {
+    --ty: -4px;
+    --tx: 0px;
+    --scale: 1;
+    z-index: 10;
   }
 
   @media (prefers-reduced-motion: reduce) {

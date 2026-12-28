@@ -191,7 +191,7 @@ const Home: React.FC = () => {
       descClass: 'text-white/85',
       footerBorderClass: 'border-white/15',
       ctaClass: 'text-gold group-hover:text-white',
-      tag: 'secondary',
+      tag: 'advance',
     },
   ];
 

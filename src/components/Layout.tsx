@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import gsap from 'gsap';
+import { motion } from 'framer-motion';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -14,11 +14,12 @@ import {
   prefersReducedMotion,
 } from '../utils/scroll';
 
-gsap.registerPlugin(ScrollTrigger);
+const PAGE_EASE = [0.22, 1, 0.36, 1] as const;
 
 const Layout: React.FC = () => {
   const location = useLocation();
-  const mainRef = useRef<HTMLDivElement | null>(null);
+  const prevPathnameRef = useRef<string>(location.pathname);
+  const reducedMotion = prefersReducedMotion();
 
   // Initialize Lenis smooth scrolling globally and handle anchor links
   useEffect(() => {
@@ -36,7 +37,7 @@ const Layout: React.FC = () => {
       const element = document.getElementById(id);
       if (element) {
         e.preventDefault();
-        scrollToTarget(element, -88);
+        scrollToTarget(element, -80);
       }
     };
 
@@ -47,30 +48,19 @@ const Layout: React.FC = () => {
     };
   }, []);
 
-  // Scroll to top via Lenis and trigger crisp GSAP page entrance on route change
-  useEffect(() => {
-    if (!location.hash) {
+  // Reset scroll synchronously before paint on pathname changes so there is zero flash or jump
+  useLayoutEffect(() => {
+    if (prevPathnameRef.current !== location.pathname) {
+      prevPathnameRef.current = location.pathname;
       scrollToTop(true);
     }
+  }, [location.pathname]);
 
-    const container = mainRef.current;
-    if (container && !prefersReducedMotion()) {
-      gsap.fromTo(
-        container,
-        { opacity: 0, y: 6 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.25,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        }
-      );
-    }
-
+  // Refresh ScrollTrigger cleanly after route content paints
+  useEffect(() => {
     const id = window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 80);
+    }, 120);
 
     return () => window.clearTimeout(id);
   }, [location.pathname, location.hash]);
@@ -80,9 +70,17 @@ const Layout: React.FC = () => {
       <Navbar />
 
       <main id="main-content" className="flex-grow">
-        <div ref={mainRef}>
+        <motion.div
+          key={location.pathname}
+          initial={reducedMotion ? false : { opacity: 0.9, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.34,
+            ease: PAGE_EASE,
+          }}
+        >
           <Outlet />
-        </div>
+        </motion.div>
       </main>
 
       <Footer />

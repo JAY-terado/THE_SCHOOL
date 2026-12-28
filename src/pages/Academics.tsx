@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
   Check,
-  ChevronRight,
+  ArrowRight,
   BookOpen,
   Compass,
   Layers,
@@ -29,7 +29,7 @@ type GradeData = {
   note?: string;
 };
 
-type StageKey = 'early' | 'primary' | 'middle' | 'secondary';
+type StageKey = 'early' | 'primary' | 'middle' | 'secondary' | 'advance';
 
 type StagesData = Record<StageKey, Record<string, GradeData>>;
 
@@ -38,6 +38,7 @@ const defaultGradeByStage: Record<StageKey, string> = {
   primary: 'g1',
   middle: 'g6',
   secondary: 'g9',
+  advance: 'g11',
 };
 
 const Academics: React.FC = () => {
@@ -75,7 +76,7 @@ const Academics: React.FC = () => {
     if (getStageFromHash(location.hash)) {
       const timer = setTimeout(() => {
         if (roadmapRef.current) {
-          scrollToTarget(roadmapRef.current, -88);
+          scrollToTarget(roadmapRef.current, 8, 1.15);
         }
       }, 120);
       return () => clearTimeout(timer);
@@ -86,7 +87,7 @@ const Academics: React.FC = () => {
     setActiveStage(stage);
     setActiveGrade(savedGradeByStage[stage]);
     if (shouldScroll && roadmapRef.current) {
-      scrollToTarget(roadmapRef.current, -88);
+      scrollToTarget(roadmapRef.current, 8);
     }
   };
 
@@ -104,46 +105,223 @@ const Academics: React.FC = () => {
     id: StageKey;
     title: string;
     levels: string;
+    portraitLevels: string;
     desc: string;
     accent: string;
     image: string;
     imageAlt: string;
+    eyAccent?: boolean;
+    portraitCardClass: string;
+    portraitSelectedClass: string;
+    portraitBadgeClass: string;
+    gradeActivePillClass: string;
+    gradeIdlePillClass: string;
+    portraitTitleClass: string;
+    portraitFooterBorderClass: string;
+    portraitCtaClass: string;
+    panelClass: string;
+    panelHeaderBorderClass: string;
+    panelTitleClass: string;
+    panelEyebrowClass: string;
+    panelSubtitleClass: string;
+    panelSubjectBorderClass: string;
+    panelSubjectTitleClass: string;
+    panelSubjectDescClass: string;
+    panelBoxClass: string;
+    panelBoxTitleClass: string;
+    panelCheckClass: string;
+    panelBoxTextClass: string;
+    panelNoteClass: string;
   }[] = [
       {
         id: 'early',
         title: 'Early Years',
         levels: 'Playgroup · Nursery · Jr KG · Sr KG',
+        portraitLevels: 'Playgroup – Sr KG',
         desc: 'Play-based discovery, sensory exploration, and the joy of first questions. Where curiosity takes root.',
         accent: 'border-t-gold',
         image: '/academics/early-years.webp',
         imageAlt: 'Young learners exploring wooden geometric shapes with a guiding teacher in Early Years',
+        eyAccent: true,
+        portraitCardClass:
+          'bg-[var(--ivory)] border-white/70 hover:border-[var(--heritage-gold)]/70 shadow-[-4px_-4px_10px_rgba(255,255,255,0.85),5px_6px_12px_rgba(40,47,58,0.1),inset_1px_1px_2px_rgba(255,255,255,0.85)] hover:shadow-[-7px_-7px_16px_rgba(255,255,255,0.92),9px_10px_20px_rgba(40,47,58,0.16)] active:shadow-[inset_4px_4px_10px_rgba(40,47,58,0.14),inset_-4px_-4px_10px_rgba(255,255,255,0.9)]',
+        portraitSelectedClass:
+          'stair-card-selected bg-[var(--ivory)] border-white shadow-[-6px_-6px_14px_rgba(255,255,255,0.85),14px_16px_30px_rgba(16,20,48,0.2),inset_2px_2px_4px_rgba(255,255,255,0.95)]',
+        portraitBadgeClass:
+          'bg-[#F7F5F2]/90 text-[var(--midnight-navy)] shadow-[inset_2px_2px_4px_rgba(40,47,58,0.08),inset_-2px_-2px_4px_rgba(255,255,255,0.85)]',
+        gradeActivePillClass:
+          'bg-[#EFE8DB] text-[var(--midnight-navy)] font-semibold border border-transparent shadow-[inset_3px_3px_6px_rgba(40,47,58,0.16),inset_-3px_-3px_6px_rgba(255,255,255,0.92)]',
+        gradeIdlePillClass:
+          'bg-white/80 text-[var(--brand-charcoal)]/80 hover:text-[var(--midnight-navy)] border border-transparent shadow-[inset_2px_2px_5px_rgba(40,47,58,0.09),inset_-2px_-2px_5px_rgba(255,255,255,0.92)]',
+        portraitTitleClass: 'text-[var(--midnight-navy)]',
+        portraitFooterBorderClass: 'border-[var(--midnight-navy)]/20',
+        portraitCtaClass: 'text-[var(--midnight-navy)] font-semibold',
+        panelClass:
+          'bg-[var(--ivory)] border-white shadow-[-6px_-6px_14px_rgba(255,255,255,0.85),14px_16px_30px_rgba(16,20,48,0.2),inset_2px_2px_4px_rgba(255,255,255,0.95)]',
+        panelHeaderBorderClass: 'border-[#101430]/12',
+        panelTitleClass: 'text-[var(--midnight-navy)]',
+        panelEyebrowClass: 'text-[#967536]',
+        panelSubtitleClass: 'text-[#38495e]',
+        panelSubjectBorderClass: 'border-[#b09360]/40',
+        panelSubjectTitleClass: 'text-[var(--midnight-navy)]',
+        panelSubjectDescClass: 'text-[#38495e]',
+        panelBoxClass: 'bg-white/75 border border-[#b09360]/20',
+        panelBoxTitleClass: 'text-[var(--midnight-navy)]',
+        panelCheckClass: 'text-[#967536]',
+        panelBoxTextClass: 'text-[var(--midnight-navy)]',
+        panelNoteClass: 'text-[#38495e]',
       },
       {
         id: 'primary',
-        title: 'Primary',
+        title: 'Primary School',
         levels: 'Grades 1–5',
+        portraitLevels: 'Grades 1–5',
         desc: 'Strong foundations in literacy, numeracy, and inquiry. Where a love of learning deepens and flourishes.',
         accent: 'border-t-teal',
         image: '/academics/primary-school.webp',
         imageAlt: 'Two primary students reading illustrated storybooks together in the sunlit library',
+        portraitCardClass:
+          'bg-[var(--stone)] border-transparent hover:border-[var(--heritage-gold)]/70 shadow-[-4px_-4px_10px_rgba(255,255,255,0.72),5px_6px_12px_rgba(40,47,58,0.14),inset_1px_1px_3px_rgba(255,255,255,0.58),inset_-2px_-2px_4px_rgba(40,47,58,0.15)] hover:shadow-[-7px_-7px_16px_rgba(255,255,255,0.82),9px_10px_20px_rgba(40,47,58,0.2)] active:shadow-[inset_4px_4px_10px_rgba(40,47,58,0.2),inset_-4px_-4px_10px_rgba(255,255,255,0.75)]',
+        portraitSelectedClass:
+          'stair-card-selected bg-[var(--stone)] border-white/60 shadow-[-6px_-6px_14px_rgba(255,255,255,0.72),14px_16px_30px_rgba(16,20,48,0.24),inset_2px_2px_5px_rgba(255,255,255,0.8),inset_-3px_-3px_7px_rgba(40,47,58,0.24)]',
+        portraitBadgeClass:
+          'bg-[var(--stone)] text-[var(--brand-charcoal)] shadow-[inset_3px_3px_6px_rgba(40,47,58,0.18),inset_-3px_-3px_6px_rgba(255,255,255,0.78)]',
+        gradeActivePillClass:
+          'bg-[#CFCAC1] text-[var(--brand-charcoal)] font-semibold border border-transparent shadow-[inset_3px_3px_6px_rgba(40,47,58,0.22),inset_-3px_-3px_6px_rgba(255,255,255,0.82)]',
+        gradeIdlePillClass:
+          'bg-[#E4E0D9]/85 text-[var(--brand-charcoal)]/80 hover:text-[var(--midnight-navy)] border border-transparent shadow-[inset_2px_2px_5px_rgba(40,47,58,0.12),inset_-2px_-2px_5px_rgba(255,255,255,0.78)]',
+        portraitTitleClass: 'text-[var(--brand-charcoal)]',
+        portraitFooterBorderClass: 'border-[var(--brand-charcoal)]/15',
+        portraitCtaClass: 'text-[var(--brand-charcoal)] group-hover:text-[var(--midnight-navy)]',
+        panelClass:
+          'bg-[var(--stone)] border-white/60 shadow-[-6px_-6px_14px_rgba(255,255,255,0.72),14px_16px_30px_rgba(16,20,48,0.24),inset_2px_2px_5px_rgba(255,255,255,0.8),inset_-3px_-3px_7px_rgba(40,47,58,0.24)]',
+        panelHeaderBorderClass: 'border-[var(--brand-charcoal)]/15',
+        panelTitleClass: 'text-[var(--brand-charcoal)]',
+        panelEyebrowClass: 'text-[#6E5426]',
+        panelSubtitleClass: 'text-[#3B4250]',
+        panelSubjectBorderClass: 'border-[var(--brand-charcoal)]/20',
+        panelSubjectTitleClass: 'text-[var(--brand-charcoal)]',
+        panelSubjectDescClass: 'text-[#3B4250]',
+        panelBoxClass:
+          'bg-[#CFCAC1]/70 shadow-[inset_2px_2px_5px_rgba(40,47,58,0.12),inset_-2px_-2px_5px_rgba(255,255,255,0.62)]',
+        panelBoxTitleClass: 'text-[var(--brand-charcoal)]',
+        panelCheckClass: 'text-[#6E5426]',
+        panelBoxTextClass: 'text-[var(--brand-charcoal)]',
+        panelNoteClass: 'text-[#3B4250]',
       },
       {
         id: 'middle',
-        title: 'Middle School',
+        title: 'Lower Secondary',
         levels: 'Grades 6–8',
+        portraitLevels: 'Grades 6–8',
         desc: 'Analytical thinking, project-based work, and leadership development. Where identity and ambition form.',
         accent: 'border-t-gold',
         image: '/academics/middle-school.webp',
-        imageAlt: 'Middle school students collaborating around a solar-powered community model',
+        imageAlt: 'Lower secondary students collaborating around a solar-powered community model',
+        portraitCardClass:
+          'bg-[var(--slate-grey)] border-white/20 hover:border-[var(--heritage-gold)]/80 shadow-[-4px_-4px_10px_rgba(255,255,255,0.6),5px_6px_14px_rgba(16,20,48,0.18),inset_1px_1px_3px_rgba(255,255,255,0.18),inset_-2px_-2px_5px_rgba(40,47,58,0.34)] hover:shadow-[-7px_-7px_16px_rgba(255,255,255,0.72),9px_10px_22px_rgba(16,20,48,0.24)] active:shadow-[inset_4px_4px_10px_rgba(32,37,48,0.48),inset_-4px_-4px_9px_rgba(145,154,176,0.3)]',
+        portraitSelectedClass:
+          'stair-card-selected bg-[var(--slate-grey)] border-white/35 shadow-[-5px_-5px_12px_rgba(255,255,255,0.52),14px_16px_32px_rgba(16,20,48,0.3),inset_2px_2px_5px_rgba(255,255,255,0.28),inset_-3px_-3px_7px_rgba(40,47,58,0.45)]',
+        portraitBadgeClass:
+          'bg-[#62697A] text-white shadow-[inset_3px_3px_6px_rgba(24,28,38,0.45),inset_-2px_-2px_5px_rgba(145,154,176,0.32)]',
+        gradeActivePillClass:
+          'bg-[#596070] text-white font-semibold border border-transparent shadow-[inset_3px_3px_6px_rgba(24,28,38,0.5),inset_-2px_-2px_5px_rgba(145,154,176,0.34)]',
+        gradeIdlePillClass:
+          'bg-[#798091]/80 text-white/85 hover:text-white border border-transparent shadow-[inset_2px_2px_4px_rgba(24,28,38,0.26),inset_-2px_-2px_4px_rgba(155,164,185,0.25)]',
+        portraitTitleClass: 'text-white',
+        portraitFooterBorderClass: 'border-white/25',
+        portraitCtaClass: 'text-white group-hover:text-white/85',
+        panelClass:
+          'bg-[var(--slate-grey)] border-white/35 shadow-[-5px_-5px_12px_rgba(255,255,255,0.52),14px_16px_32px_rgba(16,20,48,0.3),inset_2px_2px_5px_rgba(255,255,255,0.28),inset_-3px_-3px_7px_rgba(40,47,58,0.45)]',
+        panelHeaderBorderClass: 'border-white/20',
+        panelTitleClass: 'text-white',
+        panelEyebrowClass: 'text-[#EFE2C6]',
+        panelSubtitleClass: 'text-white/85',
+        panelSubjectBorderClass: 'border-white/25',
+        panelSubjectTitleClass: 'text-white',
+        panelSubjectDescClass: 'text-white/85',
+        panelBoxClass:
+          'bg-[#5D6373]/75 shadow-[inset_2px_2px_6px_rgba(24,28,38,0.35),inset_-2px_-2px_5px_rgba(145,154,176,0.22)]',
+        panelBoxTitleClass: 'text-white',
+        panelCheckClass: 'text-[#EFE2C6]',
+        panelBoxTextClass: 'text-white/95',
+        panelNoteClass: 'text-white/85',
       },
       {
         id: 'secondary',
-        title: 'Secondary',
-        levels: 'Grades 9–12',
-        desc: 'Academic excellence, career pathways, and university preparation. Where futures are intentionally built.',
+        title: 'Upper Secondary',
+        levels: 'Grades 9–10',
+        portraitLevels: 'Grades 9–10',
+        desc: 'Academic excellence, career readiness, and university pathways. Where futures are intentionally built.',
         accent: 'border-t-navy',
         image: '/academics/secondary-school.webp',
-        imageAlt: 'Secondary students discussing design sketches at an easel in the studio',
+        imageAlt: 'Upper secondary students discussing design sketches at an easel in the studio',
+        portraitCardClass:
+          'bg-[var(--midnight-navy)] border-white/10 hover:border-[var(--heritage-gold)]/70 shadow-[-4px_-4px_10px_rgba(255,255,255,0.52),5px_6px_14px_rgba(16,20,48,0.2),inset_1px_1px_3px_rgba(255,255,255,0.1),inset_-2px_-2px_5px_rgba(6,8,22,0.65)] hover:shadow-[-7px_-7px_16px_rgba(255,255,255,0.64),9px_10px_22px_rgba(16,20,48,0.28)] active:shadow-[inset_5px_5px_12px_rgba(5,7,20,0.8),inset_-4px_-4px_9px_rgba(40,48,96,0.3)]',
+        portraitSelectedClass:
+          'stair-card-selected bg-[var(--midnight-navy)] border-white/25 shadow-[-5px_-5px_12px_rgba(255,255,255,0.42),14px_16px_34px_rgba(16,20,48,0.38),inset_2px_2px_5px_rgba(255,255,255,0.18),inset_-3px_-3px_7px_rgba(6,8,22,0.8)]',
+        portraitBadgeClass:
+          'bg-[#0D1028] text-white border border-white/75 shadow-[inset_3px_3px_7px_rgba(4,5,16,0.9),inset_-2px_-2px_5px_rgba(58,70,130,0.48)]',
+        gradeActivePillClass:
+          'bg-[#0B0E24] text-[var(--heritage-gold)] font-semibold border border-white/80 shadow-[inset_3px_3px_7px_rgba(3,4,12,0.92),inset_-2px_-2px_5px_rgba(58,70,130,0.45)]',
+        gradeIdlePillClass:
+          'bg-[#181D40] text-white/80 hover:text-white border border-white/40 hover:border-white/75 shadow-[inset_2px_2px_5px_rgba(4,5,16,0.7),inset_-2px_-2px_4px_rgba(58,70,130,0.3)]',
+        portraitTitleClass: 'text-white',
+        portraitFooterBorderClass: 'border-white/15',
+        portraitCtaClass: 'text-white group-hover:text-white/85',
+        panelClass:
+          'bg-[var(--midnight-navy)] border-white/25 shadow-[-5px_-5px_12px_rgba(255,255,255,0.42),14px_16px_34px_rgba(16,20,48,0.38),inset_2px_2px_5px_rgba(255,255,255,0.18),inset_-3px_-3px_7px_rgba(6,8,22,0.8)]',
+        panelHeaderBorderClass: 'border-white/15',
+        panelTitleClass: 'text-white',
+        panelEyebrowClass: 'text-[var(--heritage-gold)]',
+        panelSubtitleClass: 'text-white/80',
+        panelSubjectBorderClass: 'border-[var(--heritage-gold)]/35',
+        panelSubjectTitleClass: 'text-white',
+        panelSubjectDescClass: 'text-white/80',
+        panelBoxClass:
+          'bg-[#0B0E24]/75 border border-white/10 shadow-[inset_2px_2px_6px_rgba(3,4,12,0.75)]',
+        panelBoxTitleClass: 'text-[var(--heritage-gold)]',
+        panelCheckClass: 'text-[var(--heritage-gold)]',
+        panelBoxTextClass: 'text-white/90',
+        panelNoteClass: 'text-white/80',
+      },
+      {
+        id: 'advance',
+        title: 'Advance (AS & A Level)',
+        levels: 'Grades 11–12',
+        portraitLevels: 'Grades 11–12',
+        desc: 'AS Level in Grade 11 and full A Level across Grades 11–12—specialist academic depth and global university readiness.',
+        accent: 'border-t-gold',
+        image: '/campus/science-labs.webp',
+        imageAlt: 'Senior students conducting advanced research and inquiry in the science laboratory',
+        portraitCardClass:
+          'bg-[var(--heritage-gold)] border-[#D5BC8B]/45 hover:border-[var(--midnight-navy)]/40 col-span-2 min-[901px]:col-span-1 shadow-[-4px_-4px_10px_rgba(255,255,255,0.6),5px_6px_14px_rgba(16,20,48,0.15),inset_1px_1px_3px_rgba(255,244,220,0.3),inset_-2px_-2px_5px_rgba(105,83,42,0.3)] hover:shadow-[-7px_-7px_16px_rgba(255,255,255,0.72),9px_10px_22px_rgba(16,20,48,0.22)] active:shadow-[inset_4px_4px_10px_rgba(105,83,42,0.38),inset_-4px_-4px_9px_rgba(255,244,220,0.36)]',
+        portraitSelectedClass:
+          'stair-card-selected bg-[var(--heritage-gold)] col-span-2 min-[901px]:col-span-1 border-[#F0DCB3]/70 shadow-[-5px_-5px_12px_rgba(255,255,255,0.48),14px_16px_32px_rgba(16,20,48,0.26),inset_2px_2px_5px_rgba(255,244,220,0.45),inset_-3px_-3px_7px_rgba(105,83,42,0.42)]',
+        portraitBadgeClass:
+          'bg-[#A48856] text-white font-semibold shadow-[inset_3px_3px_6px_rgba(84,65,30,0.5),inset_-2px_-2px_5px_rgba(246,229,192,0.48)]',
+        gradeActivePillClass:
+          'bg-[#9B7F4E] text-white font-semibold border border-transparent shadow-[inset_3px_3px_6px_rgba(78,60,28,0.55),inset_-2px_-2px_5px_rgba(246,229,192,0.42)]',
+        gradeIdlePillClass:
+          'bg-[#BC9F6E]/80 text-white/90 hover:text-white border border-transparent shadow-[inset_2px_2px_4px_rgba(84,65,30,0.32),inset_-2px_-2px_4px_rgba(246,229,192,0.38)]',
+        portraitTitleClass: 'text-white',
+        portraitFooterBorderClass: 'border-white/25',
+        portraitCtaClass: 'text-white group-hover:text-white/85',
+        panelClass:
+          'bg-[var(--heritage-gold)] border-[#F0DCB3]/70 shadow-[-5px_-5px_12px_rgba(255,255,255,0.48),14px_16px_32px_rgba(16,20,48,0.26),inset_2px_2px_5px_rgba(255,244,220,0.45),inset_-3px_-3px_7px_rgba(105,83,42,0.42)]',
+        panelHeaderBorderClass: 'border-white/25',
+        panelTitleClass: 'text-white',
+        panelEyebrowClass: 'text-white/95',
+        panelSubtitleClass: 'text-white/90',
+        panelSubjectBorderClass: 'border-white/30',
+        panelSubjectTitleClass: 'text-white',
+        panelSubjectDescClass: 'text-white/90',
+        panelBoxClass:
+          'bg-[#9B7F4E]/55 shadow-[inset_2px_2px_6px_rgba(78,60,28,0.4),inset_-2px_-2px_5px_rgba(246,229,192,0.3)]',
+        panelBoxTitleClass: 'text-white',
+        panelCheckClass: 'text-white',
+        panelBoxTextClass: 'text-white/95',
+        panelNoteClass: 'text-white/90',
       },
     ];
 
@@ -169,8 +347,10 @@ const Academics: React.FC = () => {
     secondary: [
       { id: 'g9', name: 'Grade 9' },
       { id: 'g10', name: 'Grade 10' },
-      { id: 'g11', name: 'Grade 11' },
-      { id: 'g12', name: 'Grade 12' },
+    ],
+    advance: [
+      { id: 'g11', name: 'Grade 11 (AS Level)' },
+      { id: 'g12', name: 'Grade 12 (A Level)' },
     ],
   };
 
@@ -406,10 +586,12 @@ const Academics: React.FC = () => {
         ],
         skills: ['Exam readiness', 'Self-management', 'Career awareness', 'Project design', 'Stress resilience'],
       },
+    },
+    advance: {
       g11: {
-        badge: 'G11',
-        title: 'Grade 11',
-        subtitle: 'Ages 16–17 · Specialisation and depth',
+        badge: 'G11 · AS',
+        title: 'Grade 11 — AS Level',
+        subtitle: 'Ages 16–17 · AS Level (1 year) · Specialisation & depth',
         subjects: [
           { name: 'Science Stream', desc: 'Physics, Chemistry, Biology/Maths, English—preparing for JEE, NEET, or international pathways.' },
           { name: 'Commerce Stream', desc: 'Accountancy, Business Studies, Economics, Mathematics/Informatics, English.' },
@@ -421,18 +603,18 @@ const Academics: React.FC = () => {
         skills: ['Subject mastery', 'Entrepreneurial thinking', 'University applications', 'Independent research', 'Personal branding'],
       },
       g12: {
-        badge: 'G12',
-        title: 'Grade 12',
-        subtitle: 'Ages 17–18 · Ready for the world',
+        badge: 'G12 · A Level',
+        title: 'Grade 12 — A Level',
+        subtitle: 'Ages 17–18 · A Level (2 years) · Ready for the world',
         subjects: [
-          { name: 'Board Examination Mastery', desc: 'Intensive subject preparation, revision cycles, mock board series, 1-on-1 mentoring.' },
+          { name: 'Board & A Level Mastery', desc: 'Intensive subject preparation, revision cycles, mock examination series, 1-on-1 mentoring.' },
           { name: 'Competitive Exam Preparation', desc: 'JEE/NEET/CLAT/CUET/SAT coaching integrated into the academic calendar.' },
           { name: 'University Applications', desc: 'Personal statement writing, SOP coaching, scholarship applications, admission strategy.' },
           { name: 'Senior Capstone Project', desc: 'Original research or innovation project—presented to a panel of faculty and professionals.' },
           { name: 'Life Skills Programme', desc: 'Financial literacy, communication skills, decision-making, interview preparation.' },
           { name: 'Leadership & Legacy', desc: 'Senior leadership roles, mentoring juniors, graduation ceremony, future-ready mindset.' },
         ],
-        skills: ['Board excellence', 'University readiness', 'Original research', 'Financial literacy', 'Leadership', 'Global perspective'],
+        skills: ['Board & A Level excellence', 'University readiness', 'Original research', 'Financial literacy', 'Leadership', 'Global perspective'],
         note: 'Every Grade 12 graduate from The School of Excellence leaves as a confident communicator, independent thinker, and empathetic leader—with a strong academic record and the human foundations to thrive in university and beyond.',
       },
     },
@@ -447,6 +629,7 @@ const Academics: React.FC = () => {
     { icon: HeartHandshake, title: 'Wellbeing', desc: 'Mindfulness sessions, school counsellors, peer support groups, and a culture that supports emotional health.' },
   ];
 
+  const activeStageCard = stageCards.find((card) => card.id === activeStage) ?? stageCards[0];
   const selectedData = roadmapData[activeStage][activeGrade];
   const legacySelectedData = roadmapData[legacyStage][legacyGrade];
 
@@ -462,25 +645,28 @@ const Academics: React.FC = () => {
       {/* ── GRADE-BY-GRADE ROADMAP ── */}
       <section
         ref={roadmapRef}
-        className="py-10 sm:py-14 xl:py-20 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory border-b border-bordercream"
+        className="py-5 xl:py-6 px-4 sm:px-6 md:pr-14 xl:px-8 bg-ivory border-b border-bordercream"
         id="roadmap"
       >
-        <div className="max-w-[1216px] mx-auto">
-          <header className="mb-4 min-[601px]:mb-[26px]">
-            <div className="mb-2.5">
+        <div className="max-w-[1216px] mx-auto [overflow-anchor:none]">
+          <header className="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+            <div className="space-y-1">
               <SectionEyebrow>Grade-by-Grade Roadmap</SectionEyebrow>
+              <h2 className="font-serif-display text-2xl sm:text-3xl xl:text-[34px] font-normal text-navy leading-[1.12] tracking-[-0.02em]">
+                What your child learns at every stage
+              </h2>
             </div>
-            <h2 className="font-serif-display text-[clamp(25px,6.7vw,32px)] min-[601px]:text-[clamp(32px,3.25vw,48px)] font-normal text-navy leading-[1.18] tracking-[-0.03em]">
-              What your child learns at every stage
-            </h2>
+            <p className="text-muted text-[13px] hidden sm:block">
+              Select a stage on the left to view grade-wise subjects and milestones.
+            </p>
           </header>
 
-          <div className="grid grid-cols-1 min-[901px]:grid-cols-[29%_minmax(0,1fr)] min-[1081px]:grid-cols-[31%_minmax(0,1fr)] gap-4 min-[901px]:gap-[clamp(18px,2.2vw,36px)] items-start [overflow-anchor:none]">
-            {/* Left stage selector */}
+          <div className="grid grid-cols-1 min-[901px]:grid-cols-[31%_minmax(0,1fr)] gap-4 min-[901px]:gap-6 xl:gap-7 items-stretch">
+            {/* Left column: 5 horizontal 3D cards */}
             <div
               role="group"
               aria-label="Choose a learning stage"
-              className="grid grid-cols-2 min-[901px]:grid-cols-1 gap-2 min-[601px]:gap-2.5 min-[901px]:gap-3.5 mb-1 min-[601px]:mb-2 min-[901px]:mb-0"
+              className="grid grid-cols-2 min-[901px]:grid-cols-1 gap-2.5 min-[901px]:gap-3 h-full"
             >
               {stageCards.map((card) => {
                 const isSelected = activeStage === card.id;
@@ -490,130 +676,143 @@ const Academics: React.FC = () => {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleStageChange(card.id)}
-                    className={`group grid grid-cols-[33%_1fr] min-[601px]:grid-cols-[30%_1fr_auto] min-[901px]:grid-cols-[36%_1fr_auto] items-center text-left rounded-[9px] min-[601px]:rounded-[13px] border border-l-0 h-[69px] min-[601px]:h-[76px] min-[901px]:h-[100px] min-[1081px]:h-[clamp(110px,10.2vw,139px)] overflow-hidden transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px] ${
-                      isSelected
-                        ? 'bg-navy text-white border-navy shadow-[inset_0_-4px_0_var(--heritage-gold)]'
-                        : 'bg-white text-navy border-[#10143024] hover:border-gold'
+                    className={`roadmap-stage-card group relative overflow-hidden text-left stair-card-3d px-4 py-3 xl:px-5 xl:py-3.5 border rounded-xl flex items-center justify-between gap-3 min-h-[74px] min-[901px]:min-h-[82px] xl:min-h-[88px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                      isSelected ? card.portraitSelectedClass : card.portraitCardClass
                     }`}
                   >
-                    <img
-                      src={card.image}
-                      alt={card.imageAlt}
-                      width={1200}
-                      height={900}
-                      className="w-full h-full min-h-0 object-cover object-[50%_40%] rounded-l-[9px] min-[601px]:rounded-l-[13px] row-start-1 self-start"
-                    />
-                    <span className="pl-2 pr-1 min-[601px]:pr-0 min-[601px]:pl-[clamp(12px,1.35vw,23px)] min-w-0">
-                      <strong
-                        className={`block leading-[1.25] tracking-[-0.02em] text-[clamp(13px,3.55vw,16px)] font-bold min-[601px]:font-normal min-[601px]:font-serif-display min-[601px]:text-[20px] min-[901px]:text-[clamp(18px,1.55vw,24px)] ${
-                          isSelected ? 'text-white' : 'text-navy'
-                        }`}
-                      >
+                    {card.eyAccent && (
+                      <>
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-y-0 right-0 w-[48%] bg-cover bg-center opacity-75"
+                          style={{ backgroundImage: "url('/home/early-years-pattern.jpg')" }}
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0"
+                          style={{
+                            background:
+                              'linear-gradient(90deg, rgba(247,245,242,1) 48%, rgba(247,245,242,0.82) 68%, rgba(247,245,242,0.2) 100%)',
+                          }}
+                        />
+                      </>
+                    )}
+
+                    <div className="relative z-10 min-w-0">
+                      <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10.5px] font-medium leading-snug mb-1.5 ${card.portraitBadgeClass}`}>
+                        {card.portraitLevels}
+                      </span>
+                      <h3 className={`font-serif-display text-lg xl:text-[22px] font-medium leading-[1.15] truncate ${card.portraitTitleClass}`}>
                         {card.title}
-                      </strong>
-                      <small
-                        className={`block text-[11px] min-[601px]:text-[12px] min-[1081px]:text-[13px] mt-0.5 min-[901px]:mt-1.5 leading-snug ${
-                          isSelected ? 'text-white/95' : 'text-[#38495e]'
-                        }`}
-                      >
-                        {card.levels}
-                      </small>
-                    </span>
-                    <ChevronRight
-                      strokeWidth={1.8}
+                      </h3>
+                    </div>
+
+                    <ArrowRight
+                      size={16}
+                      strokeWidth={1.6}
                       aria-hidden="true"
-                      className={`hidden min-[601px]:block w-[15px] min-[1081px]:w-[18px] h-[18px] mr-2 min-[1081px]:mr-[15px] shrink-0 ${
-                        isSelected ? 'text-white' : 'text-[#b09360]'
-                      }`}
+                      className={`relative z-10 shrink-0 transition-transform duration-200 ease-smooth motion-reduce:transition-none ${card.portraitCtaClass} ${isSelected ? 'translate-x-1' : 'group-hover:translate-x-1'
+                        }`}
                     />
                   </button>
                 );
               })}
             </div>
 
-            {/* Right grade details panel */}
+            {/* Right column: single-viewport grade details panel lifted to match selected stage card */}
             <article
               aria-label="Grade details"
-              className="bg-white rounded-2xl border border-[#10143024] px-3.5 min-[601px]:px-[clamp(19px,2.2vw,32px)] pb-[15px] min-[601px]:pb-[25px] shadow-[0_8px_28px_rgba(16,20,48,0.02)]"
+              className={`rounded-2xl border px-4 sm:px-6 xl:px-7 pt-3.5 pb-5 -translate-y-1 transition-all duration-300 flex flex-col justify-between ${activeStageCard.panelClass}`}
             >
-              <div
-                role="group"
-                aria-label="Choose a grade"
-                className="flex items-stretch justify-between min-[601px]:justify-start gap-0.5 min-[601px]:gap-0 overflow-x-auto scrollbar-none whitespace-nowrap border-b border-[#10143024]"
-              >
-                {gradeTabs[activeStage].map((tab) => {
-                  const isSelected = activeGrade === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() => handleGradeChange(tab.id)}
-                      className={`relative py-[15px] min-[601px]:pt-[17px] min-[601px]:pb-[15px] px-px min-[601px]:px-[3px] min-[601px]:[&+button]:ml-[clamp(10px,2.15vw,31px)] text-[clamp(11px,3.25vw,14px)] min-[601px]:text-[15px] shrink-0 transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px] after:content-[''] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[3px] after:bg-[#b09360] after:transition-opacity after:duration-150 ${
-                        isSelected
-                          ? 'text-navy font-bold after:opacity-100'
-                          : 'text-[#38495e] font-normal hover:text-navy after:opacity-0 hover:after:opacity-60'
-                      }`}
-                    >
-                      {tab.name}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div aria-live="polite" aria-atomic="true">
-                <h3 className="font-serif-display text-[25px] min-[601px]:text-[32px] font-normal text-navy leading-[1.18] tracking-[-0.03em] mt-4 min-[601px]:mt-5 mb-[3px]">
-                  {selectedData.title}
-                </h3>
-                <p className="text-[#38495e] text-[13px] min-[601px]:text-[15px]">
-                  {selectedData.subtitle}
-                </p>
-              </div>
-
-              <h4 className="font-serif-display text-[19px] min-[601px]:text-[21px] font-normal text-navy tracking-[-0.02em] mt-[17px] min-[601px]:mt-5 mb-2.5 min-[601px]:mb-[13px]">
-                Core curriculum areas
-              </h4>
-
-              <div className="grid grid-cols-1 min-[601px]:grid-cols-2 min-[1081px]:grid-cols-3 gap-y-[11px] min-[601px]:gap-y-[18px] min-[601px]:gap-x-[22px]">
-                {selectedData.subjects.map((sub) => (
+              <div>
+                <div className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b pb-2.5 sm:min-h-[48px] ${activeStageCard.panelHeaderBorderClass}`}>
                   <div
-                    key={sub.name}
-                    className="border-t border-[#b09360]/45 pt-2.5 min-[601px]:pt-[11px]"
+                    role="group"
+                    aria-label="Choose a grade"
+                    className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto scrollbar-none whitespace-nowrap py-1"
                   >
-                    <strong className="block text-navy text-[15px] font-semibold leading-[1.3] mb-[3px] min-[601px]:mb-[5px]">
-                      {sub.name}
-                    </strong>
-                    <p className="text-[#38495e] text-[14px] leading-[1.45]">{sub.desc}</p>
+                    {gradeTabs[activeStage].map((tab) => {
+                      const isSelected = activeGrade === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => handleGradeChange(tab.id)}
+                          className={`rounded-full px-3.5 py-1.5 text-[12.5px] sm:text-[13px] leading-snug shrink-0 transition-all duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[2px] ${isSelected
+                            ? activeStageCard.gradeActivePillClass
+                            : activeStageCard.gradeIdlePillClass
+                            }`}
+                        >
+                          {tab.name}
+                        </button>
+                      );
+                    })}
                   </div>
-                ))}
+
+                  <div aria-live="polite" aria-atomic="true" className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 sm:text-right shrink-0">
+                    <h3 className={`font-serif-display text-xl xl:text-[24px] font-medium leading-tight ${activeStageCard.panelTitleClass}`}>
+                      {selectedData.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="pt-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3.5 sm:flex-nowrap">
+                    <h4 className={`text-[11px] uppercase tracking-[0.12em] font-semibold shrink-0 ${activeStageCard.panelEyebrowClass}`}>
+                      Core curriculum areas
+                    </h4>
+                    <p className={`text-[12.5px] sm:text-[13px] truncate ${activeStageCard.panelSubtitleClass}`}>
+                      {selectedData.subtitle}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 min-[1081px]:grid-cols-3 min-[1081px]:[grid-template-rows:106px_106px] gap-x-5 gap-y-4">
+                    {selectedData.subjects.map((sub) => (
+                      <div
+                        key={sub.name}
+                        className={`border-t pt-3 ${activeStageCard.panelSubjectBorderClass}`}
+                      >
+                        <strong className={`block text-[13.5px] xl:text-[14px] font-semibold leading-snug mb-1.5 ${activeStageCard.panelSubjectTitleClass}`}>
+                          {sub.name}
+                        </strong>
+                        <p className={`text-[12.5px] xl:text-[13px] leading-[1.45] ${activeStageCard.panelSubjectDescClass}`}>{sub.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
 
-              {(selectedData.skills || selectedData.milestones) && (
-                <div className="bg-[#b09360]/[0.08] rounded-[10px] mt-5 p-3.5 min-[601px]:pt-[15px] min-[601px]:px-[19px] min-[601px]:pb-[18px]">
-                  <h4 className="font-serif-display text-[19px] min-[601px]:text-[21px] font-normal text-navy tracking-[-0.02em] mb-2.5">
-                    {selectedData.milestones ? 'Key milestones' : 'Key skills developed'}
-                  </h4>
-                  <ul className="grid grid-cols-1 min-[601px]:grid-cols-2 gap-y-[11px] min-[601px]:gap-y-1.5 min-[601px]:gap-x-[21px] list-none p-0 m-0">
-                    {(selectedData.milestones ?? selectedData.skills ?? []).map((item) => (
-                      <li key={item} className="flex items-start text-[14px] text-navy leading-snug">
-                        <Check
-                          size={16}
-                          strokeWidth={2}
-                          aria-hidden="true"
-                          className="text-[#967536] shrink-0 mt-0.5 mr-2"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              <div className="mt-4">
+                {(selectedData.skills || selectedData.milestones) && (
+                  <div className={`rounded-xl px-4 py-2.5 min-[1081px]:min-h-[84px] flex items-center ${activeStageCard.panelBoxClass}`}>
+                    <div className="w-full flex flex-col xl:flex-row xl:items-center gap-2.5 xl:gap-5">
+                      <h4 className={`font-serif-display text-[18px] font-medium tracking-[-0.01em] shrink-0 ${activeStageCard.panelBoxTitleClass}`}>
+                        {selectedData.milestones ? 'Key milestones' : 'Key skills developed'}
+                      </h4>
+                      <ul className="flex-1 grid grid-cols-1 sm:grid-cols-2 min-[1081px]:grid-cols-3 gap-x-4 gap-y-1.5 list-none p-0 m-0">
+                        {(selectedData.milestones ?? selectedData.skills ?? []).map((item) => (
+                          <li key={item} className={`flex items-start text-[12px] sm:text-[12.5px] leading-[1.35] ${activeStageCard.panelBoxTextClass}`}>
+                            <Check
+                              size={14}
+                              strokeWidth={2}
+                              aria-hidden="true"
+                              className={`shrink-0 mt-0.5 mr-1.5 ${activeStageCard.panelCheckClass}`}
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
 
-              {selectedData.note && (
-                <p className="mt-3.5 text-[14px] text-[#38495e] leading-[1.45]">
-                  {selectedData.note}
-                </p>
-              )}
+                {selectedData.note && (
+                  <p className={`mt-2.5 text-[12.5px] leading-snug ${activeStageCard.panelNoteClass}`}>
+                    {selectedData.note}
+                  </p>
+                )}
+              </div>
             </article>
           </div>
         </div>
@@ -635,14 +834,15 @@ const Academics: React.FC = () => {
             </p>
           </div>
 
-          {/* Compact 4 Image Stage Cards Selector */}
+          {/* Compact 5 Image Stage Cards Selector */}
           <div
             role="tablist"
             aria-label="Academic Stages"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 pb-6 border-b border-bordercream"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6 pb-6 border-b border-bordercream"
           >
             {stageCards.map((card) => {
               const isSelected = legacyStage === card.id;
+              const smSpanClass = card.id === 'advance' ? 'sm:col-span-2 lg:col-span-1' : '';
               return (
                 <button
                   key={card.id}
@@ -650,7 +850,7 @@ const Academics: React.FC = () => {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleLegacyStageChange(card.id)}
-                  className={`group text-left border rounded-xl overflow-hidden flex flex-col transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${isSelected
+                  className={`${smSpanClass} group text-left border rounded-xl overflow-hidden flex flex-col transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${isSelected
                     ? 'bg-navy text-white border-navy'
                     : 'bg-white text-navy border-bordercream hover:border-gold'
                     }`}

@@ -180,7 +180,7 @@ const Home2: React.FC = () => {
         ],
         image: '/campus/science-labs.webp',
         imageAlt: 'Senior students conducting advanced research and inquiry in the science laboratory',
-        tag: 'secondary',
+        tag: 'advance',
         featured: true,
       },
     ];
@@ -199,81 +199,81 @@ const Home2: React.FC = () => {
     ctaClass: string;
     tag: string;
   }[] = [
-    {
-      stage: 'Early Years',
-      levels: 'Playgroup – Sr KG',
-      desc: 'Play-based discovery, sensory richness, and joyful beginnings—where curiosity is born.',
-      eyAccent: true,
-      cardClass:
-        'bg-[var(--ivory)] border-white/80 hover:border-[var(--ey-warm-mustard)]/60 xl:min-h-[296px] shadow-[-10px_-10px_22px_rgba(255,255,255,0.92),12px_12px_26px_rgba(16,20,48,0.12),inset_1px_1px_2px_rgba(255,255,255,0.9)] hover:shadow-[-12px_-12px_26px_rgba(255,255,255,0.96),16px_16px_34px_rgba(16,20,48,0.16),inset_1px_1px_2px_rgba(255,255,255,1)] active:shadow-[inset_6px_6px_14px_rgba(16,20,48,0.12),inset_-6px_-6px_14px_rgba(255,255,255,0.92)]',
-      badgeClass:
-        'bg-[#F7F5F2]/85 backdrop-blur-sm text-[var(--midnight-navy)] shadow-[inset_2px_2px_5px_rgba(40,47,58,0.08),inset_-2px_-2px_5px_rgba(255,255,255,0.88)]',
-      titleClass: 'text-[var(--midnight-navy)]',
-      descClass: 'text-[var(--midnight-navy)]/90 font-medium',
-      footerBorderClass: 'border-[var(--midnight-navy)]/20',
-      ctaClass: 'text-[var(--midnight-navy)] font-semibold group-hover:opacity-80',
-      tag: 'early',
-    },
-    {
-      stage: 'Primary School',
-      levels: 'Grades 1–5',
-      desc: 'Strong foundations in literacy, numeracy, and inquiry—where a love of learning deepens.',
-      cardClass:
-        'bg-[var(--stone)] border-white/55 hover:border-[var(--heritage-gold)]/70 xl:min-h-[344px] shadow-[-10px_-10px_22px_rgba(255,255,255,0.85),12px_12px_26px_rgba(40,47,58,0.22),inset_1px_1px_2px_rgba(255,255,255,0.65)] hover:shadow-[-12px_-12px_26px_rgba(255,255,255,0.92),16px_16px_34px_rgba(40,47,58,0.28),inset_1px_1px_2px_rgba(255,255,255,0.8)] active:shadow-[inset_6px_6px_14px_rgba(40,47,58,0.24),inset_-6px_-6px_14px_rgba(255,255,255,0.75)]',
-      badgeClass:
-        'bg-[var(--stone)] text-[var(--brand-charcoal)] shadow-[inset_3px_3px_6px_rgba(40,47,58,0.18),inset_-3px_-3px_6px_rgba(255,255,255,0.78)]',
-      titleClass: 'text-[var(--brand-charcoal)]',
-      descClass: 'text-[#3B4250]',
-      footerBorderClass: 'border-[var(--brand-charcoal)]/15',
-      ctaClass: 'text-[var(--brand-charcoal)] group-hover:text-[var(--midnight-navy)]',
-      tag: 'primary',
-    },
-    {
-      stage: 'Lower Secondary',
-      levels: 'Grades 6–8',
-      desc: 'Analytical thinking, project-based learning, and leadership—where identity and ambition form.',
-      cardClass:
-        'bg-[var(--slate-grey)] border-white/25 hover:border-[var(--heritage-gold)]/80 xl:min-h-[392px] shadow-[-9px_-9px_20px_rgba(255,255,255,0.7),12px_14px_28px_rgba(16,20,48,0.28),inset_2px_2px_5px_rgba(255,255,255,0.22),inset_-3px_-3px_7px_rgba(40,47,58,0.45)] hover:shadow-[-11px_-11px_24px_rgba(255,255,255,0.78),16px_18px_36px_rgba(16,20,48,0.34),inset_2px_2px_6px_rgba(255,255,255,0.28),inset_-3px_-3px_8px_rgba(40,47,58,0.52)] active:shadow-[inset_6px_6px_14px_rgba(32,37,48,0.55),inset_-4px_-4px_10px_rgba(145,154,176,0.35)]',
-      badgeClass:
-        'bg-[#62697A] text-white shadow-[inset_3px_3px_6px_rgba(24,28,38,0.45),inset_-2px_-2px_5px_rgba(145,154,176,0.32)]',
-      titleClass: 'text-white',
-      descClass: 'text-white/95',
-      footerBorderClass: 'border-white/25',
-      ctaClass: 'text-white group-hover:text-white/85',
-      tag: 'middle',
-    },
-    {
-      stage: 'Upper Secondary',
-      levels: 'Grades 9–10',
-      desc: 'Academic excellence, career readiness, and university pathways—where futures are built.',
-      cardClass:
-        'bg-[var(--midnight-navy)] border-white/10 hover:border-[var(--heritage-gold)]/70 xl:min-h-[440px] shadow-[-8px_-8px_20px_rgba(255,255,255,0.62),12px_14px_28px_rgba(16,20,48,0.34),inset_2px_2px_5px_rgba(255,255,255,0.12),inset_-3px_-3px_7px_rgba(6,8,22,0.75)] hover:shadow-[-10px_-10px_24px_rgba(255,255,255,0.72),16px_18px_36px_rgba(16,20,48,0.4),inset_2px_2px_6px_rgba(255,255,255,0.16),inset_-3px_-3px_8px_rgba(6,8,22,0.85)] active:shadow-[inset_7px_7px_16px_rgba(5,7,20,0.85),inset_-5px_-5px_12px_rgba(40,48,96,0.35)]',
-      badgeClass:
-        'bg-[#0D1028] text-white shadow-[inset_3px_3px_7px_rgba(4,5,16,0.9),inset_-2px_-2px_5px_rgba(58,70,130,0.48)]',
-      titleClass: 'text-white',
-      descClass: 'text-white/85',
-      footerBorderClass: 'border-white/15',
-      ctaClass: 'text-[var(--heritage-gold)] group-hover:text-white',
-      tag: 'secondary',
-    },
-    {
-      stage: 'Advance (AS & A Level)',
-      levels: 'Grades 11–12',
-      bullets: [
-        'AS Level — Advanced Subsidiary Level, typically completed in one year (Grade 11).',
-        'A Level — Advanced Level, typically completed over two years (Grades 11–12).',
-      ],
-      cardClass:
-        'bg-[var(--heritage-gold)] border-[#D5BC8B]/50 hover:border-[var(--midnight-navy)]/40 sm:col-span-2 lg:col-span-2 xl:col-span-1 xl:min-h-[488px] shadow-[-8px_-8px_20px_rgba(255,255,255,0.68),12px_14px_28px_rgba(16,20,48,0.22),inset_2px_2px_5px_rgba(255,244,220,0.35),inset_-3px_-3px_7px_rgba(105,83,42,0.38)] hover:shadow-[-10px_-10px_24px_rgba(255,255,255,0.8),16px_18px_36px_rgba(16,20,48,0.28),inset_2px_2px_6px_rgba(255,244,220,0.45),inset_-3px_-3px_8px_rgba(105,83,42,0.45)] active:shadow-[inset_6px_6px_14px_rgba(105,83,42,0.45),inset_-5px_-5px_12px_rgba(255,244,220,0.4)]',
-      badgeClass:
-        'bg-[#A48856] text-[var(--midnight-navy)] font-semibold shadow-[inset_3px_3px_6px_rgba(84,65,30,0.5),inset_-2px_-2px_5px_rgba(246,229,192,0.48)]',
-      titleClass: 'text-[var(--midnight-navy)]',
-      descClass: 'text-[var(--midnight-navy)]/90',
-      footerBorderClass: 'border-[var(--midnight-navy)]/15',
-      ctaClass: 'text-[var(--midnight-navy)] group-hover:text-[var(--brand-charcoal)]',
-      tag: 'secondary',
-    },
-  ];
+      {
+        stage: 'Early Years',
+        levels: 'Playgroup – Sr KG',
+        desc: 'Play-based discovery, sensory richness, and joyful beginnings—where curiosity is born.',
+        eyAccent: true,
+        cardClass:
+          'bg-[var(--ivory)] border-white/80 hover:border-[var(--heritage-gold)]/70 aspect-[759/1066] xl:min-h-[296px] shadow-[-10px_-10px_22px_rgba(255,255,255,0.9),12px_12px_26px_rgba(40,47,58,0.22)] hover:shadow-[-12px_-12px_26px_rgba(255,255,255,0.96),16px_16px_34px_rgba(40,47,58,0.28)] active:shadow-[inset_6px_6px_14px_rgba(40,47,58,0.22),inset_-6px_-6px_14px_rgba(255,255,255,0.85)]',
+        badgeClass:
+          'bg-[#F7F5F2]/85 backdrop-blur-sm text-[var(--midnight-navy)] shadow-[inset_2px_2px_5px_rgba(40,47,58,0.08),inset_-2px_-2px_5px_rgba(255,255,255,0.88)]',
+        titleClass: 'text-[var(--midnight-navy)]',
+        descClass: 'text-[var(--midnight-navy)]/90 font-medium',
+        footerBorderClass: 'border-[var(--midnight-navy)]/20',
+        ctaClass: 'text-[var(--midnight-navy)] font-semibold group-hover:opacity-80',
+        tag: 'early',
+      },
+      {
+        stage: 'Primary School',
+        levels: 'Grades 1–5',
+        desc: 'Strong foundations in literacy, numeracy, and inquiry—where a love of learning deepens.',
+        cardClass:
+          'bg-[var(--stone)] border-transparent hover:border-[var(--heritage-gold)]/70 xl:min-h-[344px] shadow-[-9px_-9px_20px_rgba(255,255,255,0.78),12px_14px_28px_rgba(40,47,58,0.24),inset_2px_2px_5px_rgba(255,255,255,0.68),inset_-3px_-3px_7px_rgba(40,47,58,0.24)] hover:shadow-[-11px_-11px_24px_rgba(255,255,255,0.85),16px_18px_36px_rgba(40,47,58,0.3),inset_2px_2px_6px_rgba(255,255,255,0.75),inset_-3px_-3px_8px_rgba(40,47,58,0.28)] active:shadow-[inset_6px_6px_14px_rgba(40,47,58,0.26),inset_-5px_-5px_12px_rgba(255,255,255,0.78)]',
+        badgeClass:
+          'bg-[var(--stone)] text-[var(--brand-charcoal)] shadow-[inset_3px_3px_6px_rgba(40,47,58,0.18),inset_-3px_-3px_6px_rgba(255,255,255,0.78)]',
+        titleClass: 'text-[var(--brand-charcoal)]',
+        descClass: 'text-[#3B4250]',
+        footerBorderClass: 'border-[var(--brand-charcoal)]/15',
+        ctaClass: 'text-[var(--brand-charcoal)] group-hover:text-[var(--midnight-navy)]',
+        tag: 'primary',
+      },
+      {
+        stage: 'Lower Secondary',
+        levels: 'Grades 6–8',
+        desc: 'Analytical thinking, project-based learning, and leadership—where identity and ambition form.',
+        cardClass:
+          'bg-[var(--slate-grey)] border-white/25 hover:border-[var(--heritage-gold)]/80 xl:min-h-[392px] shadow-[-9px_-9px_20px_rgba(255,255,255,0.7),12px_14px_28px_rgba(16,20,48,0.28),inset_2px_2px_5px_rgba(255,255,255,0.22),inset_-3px_-3px_7px_rgba(40,47,58,0.45)] hover:shadow-[-11px_-11px_24px_rgba(255,255,255,0.78),16px_18px_36px_rgba(16,20,48,0.34),inset_2px_2px_6px_rgba(255,255,255,0.28),inset_-3px_-3px_8px_rgba(40,47,58,0.52)] active:shadow-[inset_6px_6px_14px_rgba(32,37,48,0.55),inset_-4px_-4px_10px_rgba(145,154,176,0.35)]',
+        badgeClass:
+          'bg-[#62697A] text-white shadow-[inset_3px_3px_6px_rgba(24,28,38,0.45),inset_-2px_-2px_5px_rgba(145,154,176,0.32)]',
+        titleClass: 'text-white',
+        descClass: 'text-white/95',
+        footerBorderClass: 'border-white/25',
+        ctaClass: 'text-white group-hover:text-white/85',
+        tag: 'middle',
+      },
+      {
+        stage: 'Upper Secondary',
+        levels: 'Grades 9–10',
+        desc: 'Academic excellence, career readiness, and university pathways—where futures are built.',
+        cardClass:
+          'bg-[var(--midnight-navy)] border-white/10 hover:border-[var(--heritage-gold)]/70 xl:min-h-[440px] shadow-[-8px_-8px_20px_rgba(255,255,255,0.62),12px_14px_28px_rgba(16,20,48,0.34),inset_2px_2px_5px_rgba(255,255,255,0.12),inset_-3px_-3px_7px_rgba(6,8,22,0.75)] hover:shadow-[-10px_-10px_24px_rgba(255,255,255,0.72),16px_18px_36px_rgba(16,20,48,0.4),inset_2px_2px_6px_rgba(255,255,255,0.16),inset_-3px_-3px_8px_rgba(6,8,22,0.85)] active:shadow-[inset_7px_7px_16px_rgba(5,7,20,0.85),inset_-5px_-5px_12px_rgba(40,48,96,0.35)]',
+        badgeClass:
+          'bg-[#0D1028] text-white shadow-[inset_3px_3px_7px_rgba(4,5,16,0.9),inset_-2px_-2px_5px_rgba(58,70,130,0.48)]',
+        titleClass: 'text-white',
+        descClass: 'text-white/85',
+        footerBorderClass: 'border-white/15',
+        ctaClass: 'text-[var(--heritage-gold)] group-hover:text-white',
+        tag: 'secondary',
+      },
+      {
+        stage: 'Advance (AS & A Level)',
+        levels: 'Grades 11–12',
+        bullets: [
+          'AS Level — Advanced Subsidiary Level, typically completed in one year (Grade 11).',
+          'A Level — Advanced Level, typically completed over two years (Grades 11–12).',
+        ],
+        cardClass:
+          'bg-[var(--heritage-gold)] border-[#D5BC8B]/50 hover:border-[var(--midnight-navy)]/40 sm:col-span-2 lg:col-span-2 xl:col-span-1 xl:min-h-[488px] shadow-[-8px_-8px_20px_rgba(255,255,255,0.68),12px_14px_28px_rgba(16,20,48,0.22),inset_2px_2px_5px_rgba(255,244,220,0.35),inset_-3px_-3px_7px_rgba(105,83,42,0.38)] hover:shadow-[-10px_-10px_24px_rgba(255,255,255,0.8),16px_18px_36px_rgba(16,20,48,0.28),inset_2px_2px_6px_rgba(255,244,220,0.45),inset_-3px_-3px_8px_rgba(105,83,42,0.45)] active:shadow-[inset_6px_6px_14px_rgba(105,83,42,0.45),inset_-5px_-5px_12px_rgba(255,244,220,0.4)]',
+        badgeClass:
+          'bg-[#A48856] text-[var(--midnight-navy)] font-semibold shadow-[inset_3px_3px_6px_rgba(84,65,30,0.5),inset_-2px_-2px_5px_rgba(246,229,192,0.48)]',
+        titleClass: 'text-[var(--midnight-navy)]',
+        descClass: 'text-[var(--midnight-navy)]/90',
+        footerBorderClass: 'border-[var(--midnight-navy)]/15',
+        ctaClass: 'text-[var(--midnight-navy)] group-hover:text-[var(--brand-charcoal)]',
+        tag: 'advance',
+      },
+    ];
 
   const framework = [
     {
@@ -686,55 +686,68 @@ const Home2: React.FC = () => {
                   e.currentTarget.style.removeProperty('--rx');
                   e.currentTarget.style.removeProperty('--ry');
                 }}
-                className={`group relative stair-card-3d p-5 border rounded-2xl flex flex-col justify-between min-h-[248px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${prog.cardClass}`}
+                className={`group relative stair-card-3d ${prog.eyAccent ? '' : 'p-5'} border rounded-2xl flex flex-col justify-between min-h-[248px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${prog.cardClass}`}
               >
-                {prog.eyAccent && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-2xl overflow-hidden"
-                  >
-                    <img
-                      src="/home/early-years-pattern.jpg"
-                      alt=""
-                      loading="lazy"
-                      className="w-full h-full object-cover object-center"
-                    />
-                    <span className="absolute inset-0 bg-[#F7F5F2]/35" />
-                  </span>
-                )}
-                <div className="relative z-10 stair-card-3d-inner">
-                  <div className="mb-4">
-                    <span className={`inline-block rounded-full px-3 py-1 text-[11px] font-medium leading-snug ${prog.badgeClass}`}>
-                      {prog.levels}
+                {prog.eyAccent ? (
+                  <>
+                    <span className="sr-only">
+                      Early Years — Playgroup to Sr KG. Think. Create. Lead. Curious minds. Creative hands. Caring hearts. Explore stage.
                     </span>
-                  </div>
-                  <h3 className={`font-serif-display text-2xl font-medium leading-[1.15] mb-3 ${prog.titleClass}`}>
-                    {prog.stage}
-                  </h3>
-                  {prog.bullets ? (
-                    <ul className={`space-y-2 text-[13px] leading-relaxed list-none p-0 m-0 ${prog.descClass}`}>
-                      {prog.bullets.map((item) => (
-                        <li key={item} className="flex items-start gap-2">
-                          <span className="font-semibold shrink-0 mt-0.5 opacity-80" aria-hidden="true">–</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className={`text-sm leading-relaxed ${prog.descClass}`}>
-                      {prog.desc}
-                    </p>
-                  )}
-                </div>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 rounded-[15px] overflow-hidden"
+                    >
+                      <img
+                        src="/home/early-years-card.jpg"
+                        alt=""
+                        width={759}
+                        height={1066}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-10 rounded-[15px] shadow-[inset_2px_2px_4px_rgba(255,255,255,0.85),inset_-3px_-3px_7px_rgba(40,47,58,0.18)]"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <div className="relative z-10 stair-card-3d-inner">
+                      <div className="mb-4">
+                        <span className={`inline-block rounded-full px-3 py-1 text-[11px] font-medium leading-snug ${prog.badgeClass}`}>
+                          {prog.levels}
+                        </span>
+                      </div>
+                      <h3 className={`font-serif-display text-2xl font-medium leading-[1.15] mb-3 ${prog.titleClass}`}>
+                        {prog.stage}
+                      </h3>
+                      {prog.bullets ? (
+                        <ul className={`space-y-2 text-[13px] leading-relaxed list-none p-0 m-0 ${prog.descClass}`}>
+                          {prog.bullets.map((item) => (
+                            <li key={item} className="flex items-start gap-2">
+                              <span className="font-semibold shrink-0 mt-0.5 opacity-80" aria-hidden="true">–</span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className={`text-sm leading-relaxed ${prog.descClass}`}>
+                          {prog.desc}
+                        </p>
+                      )}
+                    </div>
 
-                <div className={`relative z-10 stair-card-3d-inner mt-6 pt-4 border-t flex items-center justify-between text-[13px] font-medium transition-colors duration-200 motion-reduce:transition-none ${prog.footerBorderClass} ${prog.ctaClass}`}>
-                  <span>Explore stage</span>
-                  <ArrowRight
-                    size={15}
-                    strokeWidth={1.5}
-                    className="transition-transform duration-200 ease-smooth group-hover:translate-x-1 motion-reduce:transition-none"
-                  />
-                </div>
+                    <div className={`relative z-10 stair-card-3d-inner mt-6 pt-4 border-t flex items-center justify-between text-[13px] font-medium transition-colors duration-200 motion-reduce:transition-none ${prog.footerBorderClass} ${prog.ctaClass}`}>
+                      <span>Explore stage</span>
+                      <ArrowRight
+                        size={15}
+                        strokeWidth={1.5}
+                        className="transition-transform duration-200 ease-smooth group-hover:translate-x-1 motion-reduce:transition-none"
+                      />
+                    </div>
+                  </>
+                )}
               </Link>
             ))}
           </div>
