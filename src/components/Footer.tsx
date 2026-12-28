@@ -50,11 +50,9 @@ const Footer: React.FC = () => {
               aria-label="The School of Excellence Home"
             >
               <img
-                src="/brand/tse-horizontal.webp"
+                src="/TSE-Transparent-Logos/TSE-Horizontal.png"
                 alt="The School of Excellence"
-                width={254}
-                height={101}
-                className="h-16 sm:h-20 lg:h-24 w-auto object-contain transition-opacity duration-150 hover:opacity-90"
+                className="h-16 sm:h-[72px] lg:h-20 w-auto object-contain transition-opacity duration-150 hover:opacity-90"
               />
             </Link>
 

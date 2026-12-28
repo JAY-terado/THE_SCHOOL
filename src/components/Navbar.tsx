@@ -75,7 +75,7 @@ const Navbar: React.FC = () => {
       </a>
 
       <div className="w-full px-4 sm:px-6 xl:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-[68px] xl:h-[76px] [@media(max-height:660px)]:h-16 gap-3 xl:gap-6">
+        <div className="flex items-center justify-between h-[72px] lg:h-[72px] xl:h-20 [@media(max-height:660px)]:h-16 gap-3 xl:gap-6 transition-[height] duration-300 ease-smooth motion-reduce:transition-none">
           {/* Brand Logo */}
           <Link
             to="/"
@@ -84,11 +84,9 @@ const Navbar: React.FC = () => {
             aria-label="The School of Excellence Home"
           >
             <img
-              src="/brand/tse-horizontal.webp"
-              alt="The School of Excellence"
-              width={254}
-              height={101}
-              className="h-10 sm:h-11 lg:h-10 xl:h-14 [@media(max-height:660px)]:h-10 w-auto object-contain transition-opacity duration-150 hover:opacity-90"
+              src="/TSE-Transparent-Logos/TSE-Tagline.png"
+              alt="The School of Excellence — Think, Create, Lead"
+              className="h-[56px] sm:h-[58px] lg:h-[52px] xl:h-[64px] [@media(max-height:660px)]:h-[48px] w-auto object-contain origin-left transition-[height,transform,opacity] duration-300 ease-smooth hover:opacity-90 motion-reduce:transition-none"
             />
           </Link>
 

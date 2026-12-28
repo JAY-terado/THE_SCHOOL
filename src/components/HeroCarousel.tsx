@@ -136,7 +136,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({
         }
       }}
       onKeyDown={handleKeyDown}
-      className="relative w-full flex-1 bg-navy text-white flex flex-col justify-end px-4 md:px-14 pt-20 sm:pt-24 pb-4 sm:pb-6 lg:pb-7 [@media(max-height:680px)]:pt-10 [@media(max-height:680px)]:pb-3.5 overflow-hidden"
+      className="relative w-full flex-1 bg-navy text-white flex flex-col justify-end px-4 md:px-14 pt-16 sm:pt-24 pb-3.5 sm:pb-6 lg:pb-7 md:[@media(max-height:680px)]:pt-10 md:[@media(max-height:680px)]:pb-3.5 overflow-hidden"
     >
       {/* Photography */}
       <div className="absolute inset-0 pointer-events-none">
@@ -211,24 +211,24 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({
       {/* Fixed Lower-Center Hero Title + Stats Strip */}
       <div
         ref={fixedContentRef}
-        className="relative z-10 max-w-5xl mx-auto w-full space-y-3.5 sm:space-y-5 [@media(max-height:680px)]:space-y-3"
+        className="relative z-10 max-w-5xl mx-auto w-full space-y-3.5 sm:space-y-5 md:[@media(max-height:680px)]:space-y-3"
       >
         <div ref={headlineRef} className="text-center max-w-3xl mx-auto">
           <h1 className="font-serif-display font-medium leading-[1.04] tracking-[-0.02em] text-white [text-shadow:0_2px_18px_rgb(var(--navy-rgb)/0.65)]">
-            <span className="block text-lg sm:text-3xl md:text-3xl lg:text-4xl [@media(max-height:680px)]:text-2xl text-white/95">
+            <span className="block text-lg sm:text-3xl md:text-3xl lg:text-4xl md:[@media(max-height:680px)]:text-2xl text-white/95">
               {headlineTop}
             </span>
-            <span className="block text-[30px] sm:text-5xl md:text-[52px] lg:text-[56px] xl:text-[64px] [@media(max-height:680px)]:text-[36px] text-gold mt-0.5">
+            <span className="block text-[26px] sm:text-5xl md:text-[52px] lg:text-[56px] xl:text-[64px] md:[@media(max-height:680px)]:text-[36px] text-gold mt-0.5">
               {headlineBottom}
             </span>
           </h1>
         </div>
 
         {/* 4-Column Stats Strip */}
-        <div className="border-t border-white/20 pt-3 sm:pt-4 lg:pt-5 [@media(max-height:680px)]:pt-2.5 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-2.5 sm:gap-5 [@media(max-height:680px)]:gap-2.5">
+        <div className="border-t border-white/20 pt-3 sm:pt-4 lg:pt-5 md:[@media(max-height:680px)]:pt-2.5 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-2.5 sm:gap-5 md:[@media(max-height:680px)]:gap-2.5">
           {facts.map((fact, idx) => (
             <div key={fact.label} className="text-center relative px-1.5">
-              <span className="block font-serif-display text-xl sm:text-2xl md:text-[26px] xl:text-3xl [@media(max-height:680px)]:text-xl font-medium text-gold tabular-nums leading-tight">
+              <span className="block font-serif-display text-xl sm:text-2xl md:text-[26px] xl:text-3xl md:[@media(max-height:680px)]:text-xl font-medium text-gold tabular-nums leading-tight">
                 {fact.num}
               </span>
               <span className="block text-[11px] sm:text-xs text-white/85 mt-0.5 leading-snug">

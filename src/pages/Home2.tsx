@@ -348,6 +348,7 @@ const Home2: React.FC = () => {
   const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
   const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
   const [expandedMobileStage, setExpandedMobileStage] = useState<string | null>(null);
+  const [activeFrameworkIdx, setActiveFrameworkIdx] = useState(0);
   const touchStartXRef = useRef<number | null>(null);
 
   const goToTestimonial = (nextIdx: number) => {
@@ -368,7 +369,7 @@ const Home2: React.FC = () => {
   return (
     <div ref={pageRef}>
       {/* ── FIRST SCREEN: FULL-VIEWPORT HERO CAROUSEL + HIGHLIGHTS BAR ── */}
-      <div className="w-full min-h-[clamp(520px,142vw,660px)] md:min-h-[calc(100svh-68px)] xl:min-h-[calc(100svh-76px)] [@media(max-height:660px)]:md:min-h-[calc(100svh-64px)] flex flex-col">
+      <div className="w-full min-h-[clamp(516px,138vw,660px)] md:min-h-[calc(100svh-68px)] xl:min-h-[calc(100svh-76px)] [@media(max-height:660px)]:md:min-h-[calc(100svh-64px)] flex flex-col">
         <HeroCarousel slides={heroSlides} facts={heroFacts} disableAnimations />
 
         {/* ── HIGHLIGHTS: ARCHITECTURAL NAVY HAIRLINE RIBBON ── */}
@@ -703,12 +704,12 @@ const Home2: React.FC = () => {
                 cardClass:
                   'bg-[var(--ivory)] border-white/80 shadow-[-4px_-4px_10px_rgba(255,255,255,0.88),6px_8px_16px_rgba(40,47,58,0.14),inset_1px_1px_2px_rgba(255,255,255,0.9)]',
                 badgeClass:
-                  'bg-[#F7F5F2]/92 text-[var(--midnight-navy)] shadow-[inset_2px_2px_4px_rgba(40,47,58,0.08),inset_-2px_-2px_4px_rgba(255,255,255,0.85)]',
+                  'bg-[#F7F5F2]/90 text-[var(--midnight-navy)] shadow-[inset_2px_2px_4px_rgba(40,47,58,0.08),inset_-2px_-2px_4px_rgba(255,255,255,0.85)]',
                 titleClass: 'text-[var(--midnight-navy)]',
                 descClass: 'text-[var(--midnight-navy)]/85',
-                dividerClass: 'border-[var(--midnight-navy)]/12',
+                dividerClass: 'border-[var(--midnight-navy)]/15',
                 ctaBtnClass:
-                  'bg-[var(--midnight-navy)] text-white hover:bg-[var(--brand-charcoal)]',
+                  'bg-[var(--midnight-navy)] text-white hover:bg-[var(--brand-charcoal)] shadow-[0_6px_16px_rgba(16,20,48,0.18)]',
                 arrowWrapClass:
                   'bg-[#F7F5F2]/90 text-[var(--midnight-navy)] shadow-[inset_1px_1px_2px_rgba(255,255,255,0.95),2px_3px_8px_rgba(40,47,58,0.14)]',
               },
@@ -726,9 +727,9 @@ const Home2: React.FC = () => {
                   'bg-[var(--stone)] text-[var(--brand-charcoal)] shadow-[inset_2px_2px_5px_rgba(40,47,58,0.18),inset_-2px_-2px_5px_rgba(255,255,255,0.78)]',
                 titleClass: 'text-[var(--brand-charcoal)]',
                 descClass: 'text-[#3B4250]',
-                dividerClass: 'border-[var(--brand-charcoal)]/12',
+                dividerClass: 'border-[var(--brand-charcoal)]/15',
                 ctaBtnClass:
-                  'bg-[var(--brand-charcoal)] text-white hover:bg-[var(--midnight-navy)]',
+                  'bg-[var(--brand-charcoal)] text-white hover:bg-[var(--midnight-navy)] shadow-[0_6px_16px_rgba(40,47,58,0.18)]',
                 arrowWrapClass:
                   'bg-white/45 text-[var(--brand-charcoal)] shadow-[inset_1px_1px_2px_rgba(255,255,255,0.7),2px_3px_6px_rgba(40,47,58,0.14)]',
               },
@@ -745,9 +746,10 @@ const Home2: React.FC = () => {
                 badgeClass:
                   'bg-[#62697A] text-white shadow-[inset_2px_2px_5px_rgba(24,28,38,0.45),inset_-2px_-2px_4px_rgba(145,154,176,0.3)]',
                 titleClass: 'text-white',
-                descClass: 'text-white/92',
+                descClass: 'text-white/95',
                 dividerClass: 'border-white/20',
-                ctaBtnClass: 'bg-white text-[var(--midnight-navy)] hover:bg-[var(--ivory)]',
+                ctaBtnClass:
+                  'bg-white text-[var(--midnight-navy)] hover:bg-[var(--ivory)] shadow-[0_6px_16px_rgba(16,20,48,0.16)]',
                 arrowWrapClass: 'bg-white/15 text-white border border-white/25',
               },
               {
@@ -759,15 +761,15 @@ const Home2: React.FC = () => {
                 expandedLayout: 'col-span-2 p-5',
                 titleSize: 'text-[22px] leading-[1.12]',
                 cardClass:
-                  'bg-[var(--midnight-navy)] border-white/15 shadow-[-4px_-4px_10px_rgba(255,255,255,0.55),6px_8px_18px_rgba(16,20,48,0.28),inset_1px_1px_3px_rgba(255,255,255,0.12),inset_-2px_-2px_5px_rgba(6,8,22,0.7)]',
+                  'bg-[var(--midnight-navy)] border-white/15 shadow-[-4px_-4px_10px_rgba(255,255,255,0.55),6px_8px_18px_rgba(16,20,48,0.28),inset_1px_1px_3px_rgba(255,255,255,0.15),inset_-2px_-2px_5px_rgba(6,8,22,0.7)]',
                 badgeClass:
                   'bg-[#0D1028] text-white border border-white/75 shadow-[inset_2px_2px_5px_rgba(4,5,16,0.9),inset_-2px_-2px_4px_rgba(58,70,130,0.45)]',
                 titleClass: 'text-white',
-                descClass: 'text-white/88',
+                descClass: 'text-white/90',
                 dividerClass: 'border-white/15',
                 ctaBtnClass:
-                  'bg-[var(--heritage-gold)] text-[var(--midnight-navy)] hover:bg-[#c0a473]',
-                arrowWrapClass: 'bg-white/12 text-white border border-white/25',
+                  'bg-[var(--heritage-gold)] text-[var(--midnight-navy)] hover:bg-[#c0a473] shadow-[0_6px_16px_rgba(0,0,0,0.24)]',
+                arrowWrapClass: 'bg-white/15 text-white border border-white/25',
               },
               {
                 stage: 'Advance (AS & A Level)',
@@ -787,7 +789,8 @@ const Home2: React.FC = () => {
                 titleClass: 'text-white',
                 descClass: 'text-white/95',
                 dividerClass: 'border-white/25',
-                ctaBtnClass: 'bg-white text-[var(--midnight-navy)] hover:bg-[var(--ivory)]',
+                ctaBtnClass:
+                  'bg-white text-[var(--midnight-navy)] hover:bg-[var(--ivory)] shadow-[0_6px_16px_rgba(84,65,30,0.18)]',
                 arrowWrapClass: 'bg-white/20 text-white border border-white/30',
               },
             ].map((item) => {
@@ -795,9 +798,11 @@ const Home2: React.FC = () => {
               const panelId = `mobile-stage-panel-${item.tag}`;
 
               return (
-                <div
+                <motion.div
                   key={item.stage}
-                  className={`relative overflow-hidden border rounded-[22px] flex flex-col transition-all duration-200 ${
+                  layout="position"
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className={`relative overflow-hidden border rounded-[22px] flex flex-col transition-shadow duration-200 ${
                     isOpen ? item.expandedLayout : item.collapsedLayout
                   } ${item.cardClass}`}
                 >
@@ -813,7 +818,7 @@ const Home2: React.FC = () => {
                         className="pointer-events-none absolute inset-0"
                         style={{
                           background: isOpen
-                            ? 'linear-gradient(92deg, rgba(247,245,242,1) 52%, rgba(247,245,242,0.9) 74%, rgba(247,245,242,0.28) 100%)'
+                            ? 'linear-gradient(92deg, rgba(247,245,242,1) 56%, rgba(247,245,242,0.92) 78%, rgba(247,245,242,0.34) 100%)'
                             : 'linear-gradient(92deg, rgba(247,245,242,1) 42%, rgba(247,245,242,0.84) 60%, rgba(247,245,242,0.12) 100%)',
                         }}
                       />
@@ -837,10 +842,10 @@ const Home2: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="flex items-end justify-between gap-2 pt-3">
+                    <div className="flex items-end justify-between gap-2.5 pt-3">
                       <h3
                         className={`font-serif-display font-medium ${
-                          isOpen ? 'text-[26px] leading-[1.1]' : item.titleSize
+                          isOpen ? 'text-[27px] leading-[1.08]' : item.titleSize
                         } ${item.titleClass}`}
                       >
                         {item.stage}
@@ -867,14 +872,14 @@ const Home2: React.FC = () => {
                         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                         className="relative z-10 overflow-hidden"
                       >
-                        <div className={`mt-3.5 pt-3.5 border-t ${item.dividerClass}`}>
+                        <div className={`mt-4 pt-3.5 border-t ${item.dividerClass}`}>
                           {item.bullets ? (
-                            <ul className={`space-y-2 text-[13px] leading-relaxed ${item.descClass}`}>
+                            <ul className={`space-y-2 text-[13.5px] leading-relaxed ${item.descClass}`}>
                               {item.bullets.map((bullet) => (
-                                <li key={bullet} className="flex items-start gap-2">
+                                <li key={bullet} className="flex items-start gap-2.5">
                                   <span
                                     aria-hidden="true"
-                                    className="mt-1.5 w-1.5 h-1.5 rounded-full bg-current shrink-0 opacity-85"
+                                    className="mt-2 w-1.5 h-1.5 rounded-full bg-current shrink-0 opacity-90"
                                   />
                                   <span>{bullet}</span>
                                 </li>
@@ -886,18 +891,20 @@ const Home2: React.FC = () => {
                             </p>
                           )}
 
-                          <Link
-                            to={`/academics#${item.tag}`}
-                            className={`mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12.5px] font-medium transition-colors ${item.ctaBtnClass}`}
-                          >
-                            <span>Explore stage</span>
-                            <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" />
-                          </Link>
+                          <div className="mt-4">
+                            <Link
+                              to={`/academics#${item.tag}`}
+                              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12.5px] font-medium transition-colors ${item.ctaBtnClass}`}
+                            >
+                              <span>Explore stage</span>
+                              <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" />
+                            </Link>
+                          </div>
                         </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -992,20 +999,187 @@ const Home2: React.FC = () => {
         </div>
       </section>
 
-      {/* ── LEARNING FRAMEWORK: STICKY PHOTO + ARCHITECTURAL CHAPTERS ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-b border-bordercream">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Sticky Left Header + Photo */}
-          <div data-gsap="reveal" className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-            <div className="space-y-3">
-              <SectionEyebrow>Our Learning Framework</SectionEyebrow>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-navy leading-[1.12]">
-                Learning Beyond Textbooks
-              </h2>
+      {/* ── LEARNING FRAMEWORK: EDITORIAL SPLIT INDEX + SPOTLIGHT (DESKTOP) / ACCORDION (MOBILE) ── */}
+      <section className="py-14 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-b border-bordercream">
+        <div className="max-w-6xl mx-auto">
+          {/* Section Header */}
+          <div data-gsap="reveal" className="max-w-2xl space-y-3 mb-8 sm:mb-10 xl:mb-12">
+            <SectionEyebrow>Our Learning Framework</SectionEyebrow>
+            <h2 className="font-serif-display text-3xl sm:text-4xl xl:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+              Learning Beyond <span className="italic text-gold font-normal">Textbooks</span>
+            </h2>
+          </div>
+
+          {/* Desktop (lg+): Interactive 2-Column Index + Featured Spotlight Frame */}
+          <div className="hidden lg:grid lg:grid-cols-12 gap-8 xl:gap-12 items-stretch">
+            {/* Left: 6 Sleek Hairline Chapter Rows */}
+            <div
+              role="tablist"
+              aria-label="Learning framework pillars"
+              className="lg:col-span-5 flex flex-col justify-between divide-y divide-bordercream border-y border-bordercream"
+            >
+              {framework.map((item, idx) => {
+                const Icon = item.icon;
+                const isActive = activeFrameworkIdx === idx;
+                return (
+                  <button
+                    key={item.title}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveFrameworkIdx(idx)}
+                    onMouseEnter={() => setActiveFrameworkIdx(idx)}
+                    className={`group relative w-full text-left py-4 px-3 -mx-3 rounded-xl flex items-center gap-3.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                      isActive ? 'bg-white/80' : 'hover:bg-white/45'
+                    }`}
+                  >
+                    <span
+                      className={`font-serif-display text-sm tabular-nums w-6 shrink-0 transition-colors ${
+                        isActive ? 'text-gold font-semibold' : 'text-navy/35 group-hover:text-navy/60'
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+
+                    <span
+                      className={`w-9 h-9 rounded-lg grid place-items-center shrink-0 transition-colors duration-200 ${
+                        isActive
+                          ? 'bg-navy text-gold shadow-[0_6px_14px_rgba(16,20,48,0.18)]'
+                          : 'bg-ivory text-navy/70 border border-bordercream group-hover:text-navy'
+                      }`}
+                    >
+                      <Icon size={17} strokeWidth={1.6} aria-hidden="true" />
+                    </span>
+
+                    <div className="min-w-0 flex-1">
+                      <span
+                        className={`block text-[11px] font-medium tracking-[0.02em] transition-colors ${
+                          isActive ? 'text-[#8A6318]' : 'text-muted'
+                        }`}
+                      >
+                        {item.category}
+                      </span>
+                      <span
+                        className={`block font-serif-display text-[21px] leading-snug font-medium truncate transition-colors ${
+                          isActive ? 'text-navy' : 'text-navy/75 group-hover:text-navy'
+                        }`}
+                      >
+                        {item.title}
+                      </span>
+                    </div>
+
+                    <ArrowRight
+                      size={16}
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                      className={`shrink-0 transition-all duration-200 ${
+                        isActive
+                          ? 'text-gold opacity-100 translate-x-0'
+                          : 'text-navy/30 opacity-0 -translate-x-1 group-hover:opacity-60 group-hover:translate-x-0'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="bg-white border border-bordercream rounded-2xl p-2">
-              <div className="aspect-[16/10] w-full rounded-lg overflow-hidden">
+            {/* Right: Architectural Spotlight Showcase */}
+            {(() => {
+              const spotlightIdx = activeFrameworkIdx >= 0 ? activeFrameworkIdx : 0;
+              const activeItem = framework[spotlightIdx];
+              const ActiveIcon = activeItem.icon;
+              return (
+                <div className="lg:col-span-7 flex">
+                  <div className="w-full bg-white border border-bordercream rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(16,20,48,0.08)] flex flex-col">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-navy">
+                      <img
+                        src="/campus/library-lounge.webp"
+                        alt="Students reading in the sunlit Central Library and Reading Lounge"
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          background:
+                            'linear-gradient(180deg, rgba(16,20,48,0.05) 35%, rgba(16,20,48,0.72) 100%)',
+                        }}
+                      />
+                      <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-4">
+                        <span className="inline-flex items-center gap-2 rounded-full bg-navy/85 backdrop-blur-sm border border-white/15 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.06em] text-gold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
+                          {activeItem.category}
+                        </span>
+                        <span className="font-serif-display text-lg tabular-nums text-white/90">
+                          0{spotlightIdx + 1}{' '}
+                          <span className="text-white/45">/ 0{framework.length}</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex-1 p-7 xl:p-8 flex flex-col justify-between gap-6">
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.div
+                          key={activeItem.title}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -8 }}
+                          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                          className="space-y-4"
+                        >
+                          <div className="flex items-center gap-3.5">
+                            <span className="w-11 h-11 rounded-xl bg-navy text-gold grid place-items-center shrink-0">
+                              <ActiveIcon size={20} strokeWidth={1.6} aria-hidden="true" />
+                            </span>
+                            <h3 className="font-serif-display text-3xl xl:text-[34px] font-medium text-navy leading-[1.12]">
+                              {activeItem.title}
+                            </h3>
+                          </div>
+
+                          <p className="text-muted text-[15px] leading-relaxed max-w-xl">
+                            {activeItem.desc}
+                          </p>
+
+                          <div className="pt-4 border-t border-bordercream/80 grid grid-cols-3 gap-2.5">
+                            {activeItem.facets.map((facet) => (
+                              <div
+                                key={facet}
+                                className="flex items-center gap-2 rounded-xl bg-ivory border border-bordercream px-3 py-2.5 text-xs font-medium text-navy"
+                              >
+                                <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true" />
+                                <span className="leading-tight">{facet}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </motion.div>
+                      </AnimatePresence>
+
+                      {/* Progress Indicator Bar */}
+                      <div className="flex items-center gap-1.5" aria-hidden="true">
+                        {framework.map((item, idx) => (
+                          <button
+                            key={item.title}
+                            type="button"
+                            tabIndex={-1}
+                            onClick={() => setActiveFrameworkIdx(idx)}
+                            className={`h-1 rounded-full transition-all duration-300 ${
+                              idx === spotlightIdx ? 'w-10 bg-gold' : 'w-4 bg-navy/15 hover:bg-navy/30'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+
+          {/* Mobile & Tablet (< lg): Framed Photo + Clean Hairline Accordion */}
+          <div className="lg:hidden space-y-5">
+            <div className="bg-white border border-bordercream rounded-2xl p-2 shadow-[0_10px_28px_rgba(16,20,48,0.06)]">
+              <div className="aspect-[16/10] w-full rounded-xl overflow-hidden">
                 <img
                   src="/campus/library-lounge.webp"
                   alt="Students reading in the sunlit Central Library and Reading Lounge"
@@ -1014,50 +1188,80 @@ const Home2: React.FC = () => {
                 />
               </div>
             </div>
-          </div>
 
-          {/* Right Vertical Architectural Chapters */}
-          <div data-gsap="stagger" className="lg:col-span-7 space-y-4">
-            {framework.map((item) => {
-              const Icon = item.icon;
-              return (
-                <article
-                  key={item.title}
-                  data-gsap="item"
-                  className="bg-white border border-bordercream rounded-2xl p-6 space-y-4 transition-colors duration-150 hover:border-gold"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="w-9 h-9 rounded-lg bg-navy text-gold grid place-items-center shrink-0">
-                      <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
-                    </span>
-                    <div>
-                      <span className="text-xs font-medium text-[#8A6318] block">
-                        {item.category}
-                      </span>
-                      <h3 className="font-serif-display text-xl sm:text-2xl font-medium text-navy leading-snug">
-                        {item.title}
-                      </h3>
-                    </div>
-                  </div>
-
-                  <p className="text-muted text-sm leading-relaxed">
-                    {item.desc}
-                  </p>
-
-                  <div className="pt-3 border-t border-bordercream/70 flex flex-wrap gap-2">
-                    {item.facets.map((facet) => (
+            <div className="bg-white border border-bordercream rounded-2xl divide-y divide-bordercream overflow-hidden shadow-[0_10px_28px_rgba(16,20,48,0.05)]">
+              {framework.map((item, idx) => {
+                const Icon = item.icon;
+                const isOpen = activeFrameworkIdx === idx;
+                return (
+                  <div key={item.title} className={isOpen ? 'bg-ivory/45' : 'bg-white'}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setActiveFrameworkIdx(isOpen ? -1 : idx)}
+                      className="w-full text-left px-4 py-4 flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold"
+                    >
                       <span
-                        key={facet}
-                        className="inline-flex items-center gap-2 text-xs font-medium text-navy bg-ivory border border-bordercream rounded-md px-3 py-1"
+                        className={`w-9 h-9 rounded-lg grid place-items-center shrink-0 transition-colors duration-200 ${
+                          isOpen
+                            ? 'bg-navy text-gold'
+                            : 'bg-ivory text-navy/75 border border-bordercream'
+                        }`}
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true" />
-                        <span>{facet}</span>
+                        <Icon size={17} strokeWidth={1.6} aria-hidden="true" />
                       </span>
-                    ))}
+
+                      <div className="min-w-0 flex-1">
+                        <span className="text-[11px] font-medium text-[#8A6318] block">
+                          {item.category}
+                        </span>
+                        <h3 className="font-serif-display text-[20px] font-medium text-navy leading-snug">
+                          {item.title}
+                        </h3>
+                      </div>
+
+                      <span
+                        aria-hidden="true"
+                        className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center transition-transform duration-300 ${
+                          isOpen ? 'rotate-180 bg-navy/10 text-navy' : 'text-navy/50'
+                        }`}
+                      >
+                        <ChevronDown size={16} strokeWidth={1.8} />
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-4 pb-4 pt-0.5 space-y-3">
+                            <p className="text-muted text-[13.5px] leading-relaxed">
+                              {item.desc}
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                              {item.facets.map((facet) => (
+                                <span
+                                  key={facet}
+                                  className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-navy bg-white border border-bordercream rounded-full px-3 py-1"
+                                >
+                                  <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true" />
+                                  <span>{facet}</span>
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
-                </article>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

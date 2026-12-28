@@ -346,10 +346,10 @@ const Home: React.FC = () => {
                 }}
               >
                 <img
-                  src="/Artboard%201100.png"
+                  src="/TSE-Transparent-Logos/TSE-Emblem.png"
                   alt=""
                   aria-hidden="true"
-                  className="absolute top-4 right-3 sm:top-5 sm:right-5 w-10 h-10 sm:w-12 sm:h-12 object-contain"
+                  className="absolute top-4 right-3 sm:top-5 sm:right-5 w-11 h-11 sm:w-14 sm:h-14 object-contain"
                 />
               </div>
 

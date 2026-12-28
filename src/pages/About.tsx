@@ -157,12 +157,10 @@ const About: React.FC = () => {
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory border-b border-bordercream">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div data-gsap="reveal" className="lg:col-span-4 flex justify-center">
-            <div className="w-40 h-40 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-full bg-navy flex items-center justify-center p-6 sm:p-8 border-2 border-gold/80 ring-1 ring-gold/30 ring-offset-4 ring-offset-ivory">
+            <div className="w-44 h-44 sm:w-52 sm:h-52 lg:w-60 lg:h-60 rounded-full bg-navy flex items-center justify-center p-5 sm:p-6 lg:p-7 border-2 border-gold/80 ring-1 ring-gold/30 ring-offset-4 ring-offset-ivory">
               <img
-                src="/brand/tse-emblem.webp"
+                src="/TSE-Transparent-Logos/TSE-Emblem.png"
                 alt="The School of Excellence Torch and Laurel Crest"
-                width={616}
-                height={667}
                 className="w-full h-full object-contain"
               />
             </div>

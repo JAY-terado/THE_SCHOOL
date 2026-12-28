@@ -484,12 +484,10 @@ const Contact: React.FC = () => {
       <section className="bg-cream border-t border-b border-bordercream py-12 sm:py-14 px-4 sm:px-6 xl:px-8">
         <div data-gsap="reveal" className="max-w-6xl mx-auto bg-white border border-bordercream rounded-2xl p-6 sm:p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-20 rounded-xl bg-navy border border-gold/30 px-2.5 py-2 flex items-center justify-center shrink-0">
+            <div className="w-[72px] h-[88px] sm:w-20 sm:h-24 rounded-xl bg-navy border border-gold/30 p-2.5 flex items-center justify-center shrink-0">
               <img
-                src="/brand/tse-signature.webp"
+                src="/TSE-Transparent-Logos/TSE-Initials.png"
                 alt="TSE institutional signature crest"
-                width={542}
-                height={758}
                 className="w-full h-full object-contain"
               />
             </div>
