@@ -22,6 +22,8 @@ import type { LucideIcon } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
 import EditorialPhoto from '../components/EditorialPhoto';
+import MascotCompanion from '../components/MascotCompanion';
+import type { MascotId } from '../data/mascots';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 import SectionEyebrow from '../components/SectionEyebrow';
 
@@ -189,6 +191,13 @@ const Facilities: React.FC = () => {
     { icon: School, name: 'Eco-Friendly & Safe', desc: 'Solar panels, low-VOC wall paint, and rounded child-safe furniture edges across all grades.' },
   ];
 
+  const categoryMascots: Record<CategoryKey, MascotId> = {
+    academic: 'reading',
+    labs: 'experimenting',
+    studios: 'drawing',
+    sports: 'encouraging',
+  };
+
   const activeCategory = categoryData[activeTab];
 
   return (
@@ -250,6 +259,12 @@ const Facilities: React.FC = () => {
                       {item.metric}
                     </span>
                   ))}
+                </div>
+                <div className="flex items-center gap-4 pt-2">
+                  <MascotCompanion id={categoryMascots[activeTab]} size="sm" animate="pop" key={activeTab} />
+                  <p className="text-xs text-muted leading-relaxed">
+                    Designed to nurture focused discovery, creative courage, and everyday confidence.
+                  </p>
                 </div>
               </div>
               <div className="lg:col-span-6">

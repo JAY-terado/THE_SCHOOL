@@ -25,6 +25,7 @@ import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
 import SectionEyebrow from '../components/SectionEyebrow';
 import EditorialPhoto from '../components/EditorialPhoto';
+import MascotCompanion from '../components/MascotCompanion';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 
 const Admissions: React.FC = () => {
@@ -239,6 +240,9 @@ const Admissions: React.FC = () => {
         title="Begin your child's"
         titleAccent="excellence journey"
         description="A simple, transparent admissions process designed to help us understand your child and help you understand us."
+        bannerImage="/TSE-Hero-Banners(1)/heroes/admissions.webp"
+        bannerAlt="Warm educator greeting a smiling young child with a backpack on campus"
+        bannerPosition="object-[center_18%]"
       />
 
       {/* ── WHY FAMILIES ENTRUST US ── */}
@@ -298,6 +302,13 @@ const Admissions: React.FC = () => {
               objectPosition="object-top"
               caption="Personalised admissions consultations and guided campus tours, Monday to Saturday"
             />
+
+            <div className="flex items-center gap-4 pt-1">
+              <MascotCompanion id="guiding" size="md" animate="settle" />
+              <p className="text-xs sm:text-[13px] text-muted leading-relaxed">
+                Every family receives a dedicated admissions guide from first enquiry through orientation day.
+              </p>
+            </div>
 
             <div className="bg-navy text-white p-6 rounded-xl border-l-4 border-gold space-y-1">
               <span className="text-xs text-white/65 font-medium block">Speak to Admissions</span>
@@ -637,13 +648,15 @@ const Admissions: React.FC = () => {
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="text-center py-12 space-y-4"
+                  className="text-center py-10 space-y-4"
                 >
-                  <div className="w-12 h-12 bg-navy/10 text-navy rounded-full flex items-center justify-center mx-auto">
-                    <Check size={22} strokeWidth={1.5} />
+                  <MascotCompanion id="celebrating" size="md" animate="pop" />
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-navy/10 text-navy px-3 py-1 text-xs font-medium">
+                    <Check size={14} strokeWidth={1.75} aria-hidden="true" />
+                    <span>Enquiry Submitted</span>
                   </div>
                   <h3 className="font-serif-display text-2xl font-medium text-navy">
-                    Enquiry Submitted
+                    Welcome to the journey!
                   </h3>
                   <p className="text-muted text-sm max-w-sm mx-auto leading-relaxed">
                     Thank you for your interest in The School of Excellence. Our admissions team will reach out within one working day to schedule a call and campus tour.
@@ -665,12 +678,15 @@ const Admissions: React.FC = () => {
       {/* ── DOCUMENTS REQUIRED ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-t border-b border-bordercream">
         <div className="max-w-6xl mx-auto">
-          <div className="max-w-xl mb-12 space-y-3">
-            <SectionEyebrow>Documents Required</SectionEyebrow>
-            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              What to bring<br />
-              <span className="italic text-gold font-normal">for enrolment</span>
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div className="max-w-xl space-y-3">
+              <SectionEyebrow>Documents Required</SectionEyebrow>
+              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                What to bring<br />
+                <span className="italic text-gold font-normal">for enrolment</span>
+              </h2>
+            </div>
+            <MascotCompanion id="studying" size="md" animate="settle" />
           </div>
 
           <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
@@ -701,7 +717,8 @@ const Admissions: React.FC = () => {
       {/* ── FAQS ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory" id="faq">
         <div className="max-w-3xl mx-auto">
-          <div className="mb-12 space-y-3 text-center">
+          <div className="mb-10 space-y-3 text-center flex flex-col items-center">
+            <MascotCompanion id="askingQuestions" size="md" animate="settle" />
             <SectionEyebrow>Frequently Asked Questions</SectionEyebrow>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
               Your questions,<br />

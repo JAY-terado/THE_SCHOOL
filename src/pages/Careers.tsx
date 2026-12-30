@@ -18,6 +18,7 @@ import {
 import PageHeader from '../components/PageHeader';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 import SectionEyebrow from '../components/SectionEyebrow';
+import MascotCompanion from '../components/MascotCompanion';
 
 const Careers: React.FC = () => {
   const pageRef = useRef<HTMLDivElement | null>(null);
@@ -187,19 +188,25 @@ const Careers: React.FC = () => {
         title="Shape minds that will"
         titleAccent="shape the future"
         description="Join a community of dedicated scholars, mentors, and educators at our Cambridge International campus in Vasai West."
+        bannerImage="/TSE-Hero-Banners(1)/heroes/careers.webp"
+        bannerAlt="Inspiring educator smiling while teaching with a molecular model in the classroom"
+        bannerPosition="object-[center_18%]"
       />
 
       {/* ── WHY JOIN ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
-          <div className="max-w-xl mb-12 space-y-3">
-            <SectionEyebrow>Faculty Experience</SectionEyebrow>
-            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              Why Teach &amp; Lead at TSE
-            </h2>
-            <p className="text-muted text-sm leading-relaxed">
-              We equip educators with the autonomy, resources, and institutional support to practise teaching at its highest level.
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div className="max-w-xl space-y-3">
+              <SectionEyebrow>Faculty Experience</SectionEyebrow>
+              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                Why Teach &amp; Lead at TSE
+              </h2>
+              <p className="text-muted text-sm leading-relaxed">
+                We equip educators with the autonomy, resources, and institutional support to practise teaching at its highest level.
+              </p>
+            </div>
+            <MascotCompanion id="innovating" size="md" animate="settle" />
           </div>
 
           <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -459,12 +466,14 @@ const Careers: React.FC = () => {
                 </button>
               </form>
             ) : (
-              <div className="text-center py-10 space-y-4">
-                <div className="w-12 h-12 bg-navy/10 text-navy rounded-full flex items-center justify-center mx-auto">
-                  <Check size={22} strokeWidth={1.5} />
+              <div className="text-center py-8 space-y-4">
+                <MascotCompanion id="celebrating" size="md" animate="pop" />
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-navy/10 text-navy px-3 py-1 text-xs font-medium">
+                  <Check size={14} strokeWidth={1.75} aria-hidden="true" />
+                  <span>Application Received</span>
                 </div>
                 <h3 className="font-serif-display text-2xl font-medium text-navy">
-                  Application Received
+                  Thank you for applying!
                 </h3>
                 <p className="text-muted text-sm max-w-md mx-auto leading-relaxed">
                   Thank you for applying to The School of Excellence. Our Academic Selection Committee reviews applications on a rolling basis and contacts shortlisted candidates.

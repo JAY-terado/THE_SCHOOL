@@ -18,6 +18,7 @@ import CtaBand from '../components/CtaBand';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 import { scrollToTarget } from '../utils/scroll';
 import SectionEyebrow from '../components/SectionEyebrow';
+import MascotCompanion from '../components/MascotCompanion';
 
 type GradeData = {
   badge: string;
@@ -651,6 +652,9 @@ const Academics: React.FC = () => {
         title="Learning designed for"
         titleAccent="real life"
         description="A complete grade-by-grade roadmap from Playgroup through Grade 12 so you always know exactly what your child is learning, and why."
+        bannerImage="/TSE-Hero-Banners(1)/heroes/academics.webp"
+        bannerAlt="Student examining a fern leaf closely through a magnifying glass in sunlit natural light"
+        bannerPosition="object-[center_20%]"
       />
 
       {/* ── GRADE-BY-GRADE ROADMAP ── */}
@@ -660,16 +664,19 @@ const Academics: React.FC = () => {
         id="roadmap"
       >
         <div className="max-w-[1216px] mx-auto [overflow-anchor:none]">
-          <header className="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <header className="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
             <div className="space-y-1">
               <SectionEyebrow>Grade-by-Grade Roadmap</SectionEyebrow>
               <h2 className="font-serif-display text-2xl sm:text-3xl xl:text-[34px] font-normal text-navy leading-[1.12] tracking-[-0.02em]">
                 What your child learns at every stage
               </h2>
             </div>
-            <p className="text-muted text-[13px] hidden sm:block">
-              Select a stage on the left to view grade-wise subjects and milestones.
-            </p>
+            <div className="flex items-center gap-3">
+              <p className="text-muted text-[13px] hidden sm:block max-w-[230px] text-right leading-snug">
+                Select a stage on the left to view grade-wise subjects and milestones.
+              </p>
+              <MascotCompanion id="building" size="xs" animate="settle" className="hidden sm:inline-flex" />
+            </div>
           </header>
 
           <div className="grid grid-cols-1 min-[901px]:grid-cols-[31%_minmax(0,1fr)] gap-4 min-[901px]:gap-6 xl:gap-7 items-stretch">
@@ -1018,11 +1025,14 @@ const Academics: React.FC = () => {
       {/* ── BEYOND THE CORE ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
-          <div className="max-w-xl mb-12 space-y-3">
-            <SectionEyebrow>Beyond the Core</SectionEyebrow>
-            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              Enrichment that completes the learner
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div className="max-w-xl space-y-3">
+              <SectionEyebrow>Beyond the Core</SectionEyebrow>
+              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                Enrichment that completes the learner
+              </h2>
+            </div>
+            <MascotCompanion id="experimenting" size="md" animate="settle" />
           </div>
 
           <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

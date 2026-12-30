@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { CATEGORIES, FACILITY_SPACES } from '../data/facilities';
 import type { FacilitySpace } from '../data/facilities';
+import MascotCompanion from './MascotCompanion';
 
 const FacilitiesExplorer: React.FC = () => {
   const [query, setQuery] = useState('');
@@ -128,7 +129,8 @@ const FacilitiesExplorer: React.FC = () => {
           ))}
         </div>
       ) : (
-        <div className="text-center py-14 px-4 bg-cream/50 border border-dashed border-bordercream rounded-2xl space-y-3">
+        <div className="text-center py-10 px-4 bg-cream/50 border border-dashed border-bordercream rounded-2xl flex flex-col items-center gap-3">
+          <MascotCompanion id="observing" size="md" animate="pop" />
           <p className="text-muted text-sm">No facilities match your search.</p>
           <button
             type="button"

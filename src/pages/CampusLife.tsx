@@ -18,6 +18,7 @@ import CtaBand from '../components/CtaBand';
 import EditorialPhoto from '../components/EditorialPhoto';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 import SectionEyebrow from '../components/SectionEyebrow';
+import MascotCompanion from '../components/MascotCompanion';
 
 const CampusLife: React.FC = () => {
   const pageRef = useRef<HTMLDivElement | null>(null);
@@ -117,6 +118,9 @@ const CampusLife: React.FC = () => {
         title="Where every day is"
         titleAccent="an adventure in learning"
         description="From robotics clubs to annual celebrations, campus life at The School of Excellence is vibrant, purposeful, and full of joy."
+        bannerImage="/TSE-Hero-Banners(1)/heroes/campus-life.webp"
+        bannerAlt="Smiling students running together on the sunlit athletics track"
+        bannerPosition="object-[center_20%]"
       />
 
       {/* ── CO-CURRICULAR CLUBS ── */}
@@ -145,9 +149,12 @@ const CampusLife: React.FC = () => {
             </div>
           </div>
 
-          <h3 className="font-serif-display text-2xl font-medium text-navy mb-6">
-            Student Clubs &amp; Programmes
-          </h3>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <h3 className="font-serif-display text-2xl font-medium text-navy">
+              Student Clubs &amp; Programmes
+            </h3>
+            <MascotCompanion id="drawing" size="sm" animate="settle" />
+          </div>
 
           <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
             {clubs.map((club) => {
@@ -230,6 +237,14 @@ const CampusLife: React.FC = () => {
             <p className="text-muted text-[15px] leading-relaxed">
               Public speaking programmes, debate competitions, community service projects, and peer mentoring roles give every student a pathway to grow as a leader.
             </p>
+            <MascotCompanion
+              id="mentoring"
+              variant="callout"
+              size="sm"
+              title="One Pack, Every Grade"
+              message="Older students read with, welcome, and guide younger peers—building empathy alongside leadership."
+              animate="settle"
+            />
           </div>
 
           <div data-gsap="stagger" className="lg:col-span-6 space-y-4">

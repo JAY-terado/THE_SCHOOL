@@ -1,11 +1,11 @@
 import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Flame, Users } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
 import EditorialPhoto from '../components/EditorialPhoto';
 import { useGsapReveal } from '../hooks/useGsapReveal';
-import SectionEyebrow from '../components/SectionEyebrow';
+import MascotCompanion from '../components/MascotCompanion';
 
 const About: React.FC = () => {
   const pageRef = useRef<HTMLDivElement | null>(null);
@@ -37,16 +37,31 @@ const About: React.FC = () => {
         title="Beyond academic distinction—"
         titleAccent="shaping the complete individual"
         description="The heritage, philosophy, and foundational standards that guide The School of Excellence in Vasai West."
+        bannerImage="/TSE-Hero-Banners(1)/heroes/about.webp"
+        bannerAlt="Two senior students in navy and gold blazers smiling in the sunlit colonnade"
+        bannerPosition="object-[center_18%]"
       />
 
       {/* ── WELCOME MESSAGE ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-b border-bordercream">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div data-gsap="reveal" className="lg:col-span-7 space-y-5">
-            <SectionEyebrow>Welcome Message</SectionEyebrow>
-            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              Welcome to <span className="text-teal-dark font-normal">The School of Excellence</span>
-            </h2>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-3">
+                <div className="inline-flex items-center gap-2.5 sm:gap-4">
+                  <span className="w-6 sm:w-12 md:w-16 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+                  <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#8A6318] whitespace-nowrap">
+                    Welcome Message
+                  </span>
+                  <span className="w-6 sm:w-12 md:w-16 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+                </div>
+                <h2 className="font-serif-display text-3xl sm:text-4xl xl:text-[42px] font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+                  Welcome to{' '}
+                  <span className="italic text-[#8A6318] font-normal">The School of Excellence</span>
+                </h2>
+              </div>
+              <MascotCompanion id="presenting" size="md" animate="settle" className="shrink-0" />
+            </div>
             <p className="text-muted text-[15px] leading-relaxed">
               The School of Excellence is a forward-thinking Cambridge International (IGCSE) school in Vasai West, bringing a distinct standard to modern schooling. We pair computational and scientific inquiry with personal mentorship, athletic discipline, and global citizenship.
             </p>
@@ -88,9 +103,16 @@ const About: React.FC = () => {
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div data-gsap="reveal" className="lg:col-span-7 space-y-5">
-            <SectionEyebrow>Our Story</SectionEyebrow>
-            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              A vision to <span className="text-teal-dark font-normal">redefine education</span>
+            <div className="inline-flex items-center gap-2.5 sm:gap-4">
+              <span className="w-6 sm:w-12 md:w-16 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#8A6318] whitespace-nowrap">
+                Our Story
+              </span>
+              <span className="w-6 sm:w-12 md:w-16 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+            </div>
+            <h2 className="font-serif-display text-3xl sm:text-4xl xl:text-[42px] font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+              A vision to{' '}
+              <span className="italic text-[#8A6318] font-normal">redefine education</span>
             </h2>
             <p className="text-muted text-[15px] leading-relaxed">
               The School of Excellence is founded on a singular conviction: that true education must honour the complete individual—recognising not merely an academic trajectory, but a human being endowed with distinct intellect, character, and promise.
@@ -129,10 +151,16 @@ const About: React.FC = () => {
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-navy text-white border-t border-b border-white/10">
         <div className="max-w-4xl mx-auto">
           <div data-gsap="reveal" className="space-y-6">
-            <SectionEyebrow>Our Mission</SectionEyebrow>
-            <h2 className="font-serif-display text-3xl sm:text-4xl md:text-5xl font-medium text-white leading-[1.12]">
+            <div className="inline-flex items-center gap-2.5 sm:gap-4">
+              <span className="w-6 sm:w-12 md:w-16 h-px bg-gold/60 shrink-0" aria-hidden="true" />
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-gold whitespace-nowrap">
+                Our Mission
+              </span>
+              <span className="w-6 sm:w-12 md:w-16 h-px bg-gold/60 shrink-0" aria-hidden="true" />
+            </div>
+            <h2 className="font-serif-display text-3xl sm:text-4xl md:text-5xl font-medium text-white leading-[1.08] tracking-[-0.01em]">
               To form thoughtful, courageous &amp;{' '}
-              <span className="text-gold font-normal">principled human beings</span>
+              <span className="italic text-gold font-normal">principled human beings</span>
             </h2>
 
             <div className="bg-white/[0.04] border border-white/15 p-6 sm:p-10 rounded-2xl space-y-6">
@@ -154,36 +182,123 @@ const About: React.FC = () => {
       </section>
 
       {/* ── OUR MASCOT ── */}
-      <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory border-b border-bordercream">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div data-gsap="reveal" className="lg:col-span-4 flex justify-center">
-            <div className="w-44 h-44 sm:w-52 sm:h-52 lg:w-60 lg:h-60 rounded-full bg-navy flex items-center justify-center p-5 sm:p-6 lg:p-7 border-2 border-gold/80 ring-1 ring-gold/30 ring-offset-4 ring-offset-ivory">
-              <img
-                src="/TSE-Transparent-Logos/TSE-Emblem.png"
-                alt="The School of Excellence Torch and Laurel Crest"
-                className="w-full h-full object-contain"
+      <section className="py-14 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory border-b border-bordercream overflow-hidden">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left: Mascot on top (z-20) over wide-spaced logo laurel branches & delicate orbital rings behind */}
+          <div data-gsap="reveal" className="lg:col-span-5 flex justify-center">
+            <div className="relative w-[330px] sm:w-[390px] lg:w-[430px] h-[365px] sm:h-[420px] lg:h-[455px] flex items-end justify-center">
+              {/* Background orbital rings (strictly z-0 behind disk & mascot) */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute z-0 w-[68px] h-[68px] sm:w-[84px] sm:h-[84px] rounded-full border border-[#C49E54]/45 top-[68px] sm:top-[78px] right-[18px] sm:right-[22px]"
               />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute z-0 w-[138px] h-[138px] sm:w-[164px] sm:h-[164px] rounded-full border border-[#C49E54]/40 bottom-[0px] left-[8px] sm:left-[12px]"
+              />
+              {/* Soft parchment disk + concentric outer gold rim (z-0) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute z-0 bottom-[6px] left-1/2 -translate-x-1/2 w-[288px] sm:w-[344px] lg:w-[376px] h-[288px] sm:h-[344px] lg:h-[376px] rounded-full bg-[#EFE7D8]/95 border border-[#C49E54]/45 shadow-[0_8px_28px_rgb(var(--navy-rgb)/0.04)] overflow-hidden"
+              >
+                {/* Authentic logo laurel leaves split into left & right halves for generous spacing around the wolf */}
+                <img
+                  src="/TSE-Transparent-Logos/TSE-Laurel-Leaves.png"
+                  alt=""
+                  width={1024}
+                  height={1082}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ clipPath: 'inset(0 50% 0 0)' }}
+                  className="absolute inset-0 z-[1] w-full h-full object-contain opacity-65 scale-[0.84] -translate-x-4 sm:-translate-x-5 -translate-y-1 sm:-translate-y-2"
+                />
+                <img
+                  src="/TSE-Transparent-Logos/TSE-Laurel-Leaves.png"
+                  alt=""
+                  width={1024}
+                  height={1082}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ clipPath: 'inset(0 0 0 50%)' }}
+                  className="absolute inset-0 z-[1] w-full h-full object-contain opacity-65 scale-[0.84] translate-x-4 sm:translate-x-5 -translate-y-1 sm:-translate-y-2"
+                />
+              </div>
+
+              {/* Mascot strictly on top (z-20) — zero clipping on ears, hand, sleeve, or book */}
+              <div className="relative z-20 flex items-end justify-center mb-[6px]">
+                <MascotCompanion
+                  id="seniorBookHero"
+                  size="xl"
+                  animate="settle"
+                  imgClassName="!h-[335px] sm:!h-[395px] lg:!h-[430px] !max-h-none w-auto object-contain block drop-shadow-[0_14px_24px_rgb(var(--navy-rgb)/0.14)]"
+                />
+              </div>
             </div>
           </div>
 
-          <div data-gsap="reveal" className="lg:col-span-8 space-y-5">
-            <SectionEyebrow>Our Emblem</SectionEyebrow>
-            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              Our Mascot — <span className="text-teal-dark font-normal">why we have chosen it</span>
-            </h2>
-            <p className="text-muted text-[15px] leading-relaxed">
-              At The School of Excellence, our emblem embodies the eternal flame of wisdom, enlightened intellect, and steady resilience. Flanked by the classical laurel of academic distinction, it represents the transformative journey every scholar undertakes within our halls.
+          {/* Right: Editorial Storytelling, Value Cards & CTA */}
+          <div data-gsap="reveal" className="lg:col-span-7 space-y-5">
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-2.5 sm:gap-4">
+                <span className="w-6 sm:w-12 md:w-16 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+                <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#8A6318] whitespace-nowrap">
+                  Campus Culture &amp; Identity
+                </span>
+                <span className="w-6 sm:w-12 md:w-16 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+              </div>
+
+              <h2 className="font-serif-display text-3xl sm:text-4xl xl:text-[42px] font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+                Our Mascot —<br />
+                <span className="italic text-[#8A6318] font-normal">Why We Chose The TSE Wolf</span>
+              </h2>
+            </div>
+
+            <p className="text-muted text-[14.5px] leading-relaxed">
+              At The School of Excellence, our mascot embodies the eternal flame of wisdom, enlightened intellect, and steady resilience. Flanked by the classical laurel of academic distinction, it represents the transformative journey every scholar undertakes within our halls.
             </p>
-            <p className="text-muted text-[15px] leading-relaxed">
+            <p className="text-muted text-[14.5px] leading-relaxed">
               We chose this symbol because true education does not fill vessels—it lights fires. The torch is a sacred trust passed from mentor to scholar, illuminating curiosity, encouraging self-discipline, and inspiring young leaders to shape our world with courage and integrity.
             </p>
-            <div className="pt-1">
+
+            {/* Two crisp highlight cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+              <div className="rounded-xl bg-white border border-bordercream p-4 flex items-center gap-3.5 shadow-[0_1px_2px_rgb(var(--navy-rgb)/0.03)]">
+                <span className="w-10 h-10 rounded-lg bg-cream text-navy grid place-items-center shrink-0">
+                  <Users size={18} strokeWidth={1.5} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <strong className="block text-[14px] font-semibold text-navy leading-snug">
+                    One Pack Culture
+                  </strong>
+                  <span className="block text-[12px] text-muted leading-snug mt-0.5">
+                    Belonging, mentorship, and community care.
+                  </span>
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-white border border-bordercream p-4 flex items-center gap-3.5 shadow-[0_1px_2px_rgb(var(--navy-rgb)/0.03)]">
+                <span className="w-10 h-10 rounded-lg bg-cream text-[#8A6318] grid place-items-center shrink-0">
+                  <Flame size={18} strokeWidth={1.5} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <strong className="block text-[14px] font-semibold text-navy leading-snug">
+                    Think. Create. Lead.
+                  </strong>
+                  <span className="block text-[12px] text-muted leading-snug mt-0.5">
+                    Curiosity, purpose, and integrity.
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Primary CTA */}
+            <div className="pt-2">
               <Link
                 to="/mascot"
-                className="inline-flex items-center gap-2 text-sm font-medium text-navy hover:text-gold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md"
+                className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-navy text-white text-sm font-medium shadow-[0_8px_20px_rgb(var(--navy-rgb)/0.16)] hover:bg-navy/90 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 <span>Meet The TSE Wolf</span>
-                <ArrowRight size={15} strokeWidth={1.5} />
+                <ArrowRight size={15} strokeWidth={1.6} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -194,9 +309,16 @@ const About: React.FC = () => {
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-b border-bordercream">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
-            <SectionEyebrow>Leadership Messages</SectionEyebrow>
-            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              From our <span className="text-teal-dark font-normal">founders &amp; mentors</span>
+            <div className="inline-flex items-center gap-2.5 sm:gap-4">
+              <span className="w-6 sm:w-12 md:w-16 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#8A6318] whitespace-nowrap">
+                Leadership Messages
+              </span>
+              <span className="w-6 sm:w-12 md:w-16 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+            </div>
+            <h2 className="font-serif-display text-3xl sm:text-4xl xl:text-[42px] font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+              From our{' '}
+              <span className="italic text-[#8A6318] font-normal">founders &amp; mentors</span>
             </h2>
           </div>
 
@@ -240,9 +362,16 @@ const About: React.FC = () => {
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-12 space-y-3">
-            <SectionEyebrow>Our Foundation</SectionEyebrow>
-            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              Mission, Vision &amp; <span className="text-teal-dark font-normal">Core Values</span>
+            <div className="inline-flex items-center gap-2.5 sm:gap-4">
+              <span className="w-6 sm:w-12 md:w-16 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#8A6318] whitespace-nowrap">
+                Our Foundation
+              </span>
+              <span className="w-6 sm:w-12 md:w-16 h-px bg-[#C49E54]/70 shrink-0" aria-hidden="true" />
+            </div>
+            <h2 className="font-serif-display text-3xl sm:text-4xl xl:text-[42px] font-medium text-navy leading-[1.08] tracking-[-0.01em]">
+              Mission, Vision &amp;{' '}
+              <span className="italic text-[#8A6318] font-normal">Core Values</span>
             </h2>
           </div>
 
@@ -311,9 +440,16 @@ const About: React.FC = () => {
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-xl space-y-3">
-              <SectionEyebrow>Educational Philosophy</SectionEyebrow>
-              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-white leading-[1.15]">
-                Every child has unique potential
+              <div className="inline-flex items-center gap-2.5 sm:gap-4">
+                <span className="w-6 sm:w-12 md:w-16 h-px bg-gold/60 shrink-0" aria-hidden="true" />
+                <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-gold whitespace-nowrap">
+                  Educational Philosophy
+                </span>
+                <span className="w-6 sm:w-12 md:w-16 h-px bg-gold/60 shrink-0" aria-hidden="true" />
+              </div>
+              <h2 className="font-serif-display text-3xl sm:text-4xl xl:text-[42px] font-medium text-white leading-[1.08] tracking-[-0.01em]">
+                Every child has{' '}
+                <span className="italic text-gold font-normal">unique potential</span>
               </h2>
               <p className="text-white/70 text-sm leading-relaxed">
                 Children flourish when they are heard, encouraged, challenged, inspired, and emotionally secure.
@@ -326,6 +462,13 @@ const About: React.FC = () => {
               <span>Explore Academic Programmes</span>
               <ArrowRight size={16} strokeWidth={1.5} />
             </Link>
+          </div>
+
+          <div className="mb-8 flex items-center gap-4 rounded-2xl bg-white/[0.04] border border-white/10 p-4 sm:p-5">
+            <MascotCompanion id="thinking" variant="badge" size="sm" />
+            <p className="font-serif-display text-base sm:text-lg text-white/90 leading-snug">
+              Thoughtful inquiry begins with wondering why—every classroom invites questions before answers.
+            </p>
           </div>
 
           <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

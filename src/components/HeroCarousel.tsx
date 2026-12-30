@@ -161,6 +161,7 @@ const HeroCarousel: React.FC<HeroCarouselProps> = ({
             <img
               src={currentSlide.desktopImage}
               alt={currentSlide.imageAlt}
+              fetchPriority={activeIndex === 0 ? 'high' : undefined}
               className={`w-full h-full object-cover ${currentSlide.objectPosition ?? 'object-[center_20%]'
                 }`}
             />

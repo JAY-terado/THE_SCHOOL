@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, ChevronUp, Search, X } from 'lucide-react';
 import { CATEGORIES, FACILITY_SPACES } from '../data/facilities';
 import type { FacilitySpace } from '../data/facilities';
+import MascotCompanion from './MascotCompanion';
 
 const INITIAL_ALL_COUNT = 8;
 
@@ -223,7 +224,8 @@ const Home2FacilitiesDirectory: React.FC = () => {
               )}
             </>
           ) : (
-            <div className="text-center py-10 px-4 space-y-2.5">
+            <div className="text-center py-8 px-4 flex flex-col items-center gap-2.5">
+              <MascotCompanion id="helping" size="sm" animate="pop" />
               <p className="text-muted text-sm">No facilities match your search.</p>
               <button
                 type="button"
@@ -412,7 +414,8 @@ const Home2FacilitiesDirectory: React.FC = () => {
             )}
           </>
         ) : (
-          <div className="text-center py-16 px-6 space-y-3">
+          <div className="text-center py-12 px-6 flex flex-col items-center gap-3">
+            <MascotCompanion id="observing" size="md" animate="pop" />
             <p className="text-muted text-sm">No facilities match your search.</p>
             <button
               type="button"

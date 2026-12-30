@@ -4,6 +4,7 @@ import { X, Check, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
 import { validateName, validatePhone, validateEmail, validateRequired, validateMessage } from '../utils/validation';
 import { stopLenis, startLenis } from '../utils/scroll';
 import SectionEyebrow from './SectionEyebrow';
+import MascotCompanion from './MascotCompanion';
 
 const AdmissionModal: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -190,14 +191,22 @@ const AdmissionModal: React.FC = () => {
             <div className="p-5 sm:p-7 md:p-8 [@media(max-height:680px)]:p-5">
               {!isSubmitted ? (
                 <div>
-                  <div className="max-w-md mb-5 [@media(max-height:680px)]:mb-4 space-y-1.5 pr-9">
-                    <SectionEyebrow>Admissions Open 2027–28 · Vasai West</SectionEyebrow>
-                    <h3 id="admission-modal-title" className="font-serif-display text-2xl sm:text-3xl font-medium text-navy leading-tight">
-                      Enquire for Admission
-                    </h3>
-                    <p className="text-muted text-[13px] leading-relaxed">
-                      Cambridge International education from Playgroup to Grade 12. Our admissions desk responds within one working day.
-                    </p>
+                  <div className="flex items-start justify-between gap-4 mb-5 [@media(max-height:680px)]:mb-4 pr-9">
+                    <div className="space-y-1.5 min-w-0">
+                      <SectionEyebrow>Admissions Open 2027–28 · Vasai West</SectionEyebrow>
+                      <h3 id="admission-modal-title" className="font-serif-display text-2xl sm:text-3xl font-medium text-navy leading-tight">
+                        Enquire for Admission
+                      </h3>
+                      <p className="text-muted text-[13px] leading-relaxed">
+                        Cambridge International education from Playgroup to Grade 12. Our admissions desk responds within one working day.
+                      </p>
+                    </div>
+                    <MascotCompanion
+                      id="waving"
+                      variant="badge"
+                      size="sm"
+                      className="hidden sm:inline-flex"
+                    />
                   </div>
 
                   <form onSubmit={handleSubmit} noValidate className="space-y-3.5 sm:space-y-4">
@@ -395,11 +404,13 @@ const AdmissionModal: React.FC = () => {
                 </div>
               ) : (
                 <div className="text-center py-8 space-y-4 max-w-sm mx-auto">
-                  <div className="w-12 h-12 bg-navy/10 text-navy rounded-full flex items-center justify-center mx-auto">
-                    <Check size={20} strokeWidth={1.5} />
+                  <MascotCompanion id="celebrating" size="md" animate="pop" />
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-navy/10 text-navy px-3 py-1 text-xs font-medium">
+                    <Check size={14} strokeWidth={1.75} aria-hidden="true" />
+                    <span>Enquiry Received</span>
                   </div>
                   <h3 className="font-serif-display text-2xl font-medium text-navy">
-                    Enquiry Received
+                    Thank you! We&apos;ll be in touch
                   </h3>
                   <p className="text-muted text-[13px] leading-relaxed">
                     Thank you for your interest in The School of Excellence. Our admissions team will review your enquiry for{' '}

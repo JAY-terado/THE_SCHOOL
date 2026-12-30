@@ -15,17 +15,19 @@ import {
 } from 'lucide-react';
 import CtaBand from '../components/CtaBand';
 import SectionEyebrow from '../components/SectionEyebrow';
+import MascotCompanion from '../components/MascotCompanion';
+import { MASCOT_CATALOG } from '../data/mascots';
+import type { MascotId } from '../data/mascots';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 
 interface MascotStage {
   id: 'playgroup' | 'nursery' | 'junior-kg' | 'senior-kg' | 'grade-1-plus';
+  mascotId: MascotId;
   label: string;
   age: string;
   tagline: string;
   description: string;
   atSchool: string;
-  image: string;
-  imageAlt: string;
   cardImageHeight: string;
   highlights: string[];
 }
@@ -37,73 +39,68 @@ const Mascot: React.FC = () => {
   const mascotStages: MascotStage[] = [
     {
       id: 'playgroup',
-      label: 'Playgroup',
-      age: '1½–2½ years',
+      mascotId: 'stageEarlyYears',
+      label: 'Early Years',
+      age: 'Playgroup – Sr KG',
       tagline: 'A gentle welcome',
       description:
-        'The little cub wears a navy TSE polo. Its round cheeks, tilted head and soft paws give children a friendly face to look for on their first day.',
+        'The little cub wears a navy TSE hoodie. Its round cheeks, tilted ears and soft paws give our youngest learners a friendly, reassuring face on their very first day.',
       atSchool:
-        'Place the cub on welcome cards and cubby labels so children can find a familiar face each morning.',
-      image: '/mascot/01_Playgroup.png',
-      imageAlt: 'Playgroup TSE Wolf cub seated in a navy TSE polo shirt',
+        'Place the cub on welcome cards, cubby labels, and story-time displays so children find a familiar face each morning.',
       cardImageHeight: 'h-24 sm:h-28',
-      highlights: ['Navy TSE polo', 'Tilted head', 'Welcome & cubby cards'],
+      highlights: ['Navy TSE hoodie', 'Gentle seated pose', 'Welcome & cubby cards'],
     },
     {
       id: 'nursery',
-      label: 'Nursery',
-      age: '2½–3½ years',
+      mascotId: 'stagePrimary',
+      label: 'Primary School',
+      age: 'Grades 1–5',
       tagline: 'Ready to explore',
       description:
-        'The cub sits a little taller. Its ears stand up and its eyes look straight ahead, as if it has just heard a sound in the garden.',
+        'With a navy and gold polo, school backpack, and raised fist, the Primary wolf captures curiosity, growing confidence, and enthusiasm for hands-on discovery.',
       atSchool:
-        'Use the cub on discovery cards with a question for the group. “What can you hear outside?”',
-      image: '/mascot/02_Nursery.png',
-      imageAlt: 'Nursery TSE Wolf cub sitting upright with attentive ears',
+        'Use on inquiry boards, reading passports, and project corners to celebrate effort and everyday breakthroughs.',
       cardImageHeight: 'h-28 sm:h-32',
-      highlights: ['Upright ears', 'Curious gaze', 'Discovery cards'],
+      highlights: ['Backpack & polo', 'Enthusiastic pose', 'Discovery & reading cards'],
     },
     {
       id: 'junior-kg',
-      label: 'Junior KG',
-      age: '3½–4½ years',
-      tagline: 'Trying things out',
+      mascotId: 'stageMiddle',
+      label: 'Lower Secondary',
+      age: 'Grades 6–8',
+      tagline: 'Growing independent',
       description:
-        'With a raised tail and a wide smile, the young wolf turns towards something new. Longer legs and a steady stance give it a more independent look.',
+        'Wearing a sleek navy zip hoodie with gold accents, the Lower Secondary wolf stands steady and self-assured—mirroring students stepping into analytical thinking and teamwork.',
       atSchool:
-        'Let the wolf introduce a building activity. “Can you make a bridge that holds three blocks?”',
-      image: '/mascot/03_Junior_KG.png',
-      imageAlt: 'Junior KG young TSE Wolf smiling with raised tail and steady stance',
+        'Feature on robotics club guides, project briefs, and house spirit displays as students build identity and collaboration.',
       cardImageHeight: 'h-32 sm:h-36',
-      highlights: ['Raised tail', 'Steady stance', 'Building prompts'],
+      highlights: ['Navy zip hoodie', 'Steady stance', 'Clubs & project guides'],
     },
     {
       id: 'senior-kg',
-      label: 'Senior KG',
-      age: '4½–6 years',
-      tagline: 'Growing together',
+      mascotId: 'stageHigh',
+      label: 'Upper Secondary',
+      age: 'Grades 9–10',
+      tagline: 'Leading with poise',
       description:
-        "The wolf's coat deepens to midnight navy. Amber eyes and a fuller ruff hint at the older wolf, while the familiar smile stays in place.",
+        'With folded arms and a warm, confident smile in the signature polo, the Upper Secondary wolf represents discipline, resilience, and purposeful preparation.',
       atSchool:
-        'Use the wolf on classroom helper cards to invite children to take turns and look after one another.',
-      image: '/mascot/04_Senior_KG.png',
-      imageAlt: 'Senior KG TSE Wolf in midnight navy coat with amber eyes and fuller ruff',
+        'Use across student council boards, debate showcases, and academic challenge initiatives throughout Grades 9–10.',
       cardImageHeight: 'h-36 sm:h-40',
-      highlights: ['Midnight navy coat', 'Amber eyes', 'Classroom helper cards'],
+      highlights: ['Signature school polo', 'Confident posture', 'Council & athletics boards'],
     },
     {
       id: 'grade-1-plus',
-      label: 'Grade 1 & above',
-      age: 'Primary and beyond',
-      tagline: 'Leading the pack',
+      mascotId: 'stageSenior',
+      label: 'Advance (AS & A Level)',
+      age: 'Grades 11–12',
+      tagline: 'Ready for the world',
       description:
-        'The upright ears, ivory cheeks and amber eyes come together in a single emblem. Its steady gaze gives the older children a symbol they can carry as a team.',
+        'In a tailored navy blazer with gold trim and striped tie, the Senior School wolf embodies scholarship, maturity, and principled leadership. Our crest stays reserved for official records.',
       atSchool:
-        'Use the emblem on team banners, club badges and sports day programmes. Keep the school crest for official documents.',
-      image: '/mascot/05_Grade_1_and_Above.png',
-      imageAlt: 'Grade 1 and above TSE Wolf head emblem with steady amber gaze',
-      cardImageHeight: 'h-28 sm:h-32',
-      highlights: ['Team emblem', 'Club & sports badges', 'Steady amber gaze'],
+        'Display on university readiness guides, graduation programmes, mentorship handbooks, and senior house banners.',
+      cardImageHeight: 'h-36 sm:h-44',
+      highlights: ['Formal blazer & tie', 'Senior leadership', 'Graduation & alumni'],
     },
   ];
 
@@ -150,10 +147,18 @@ const Mascot: React.FC = () => {
     },
   ];
 
-  const tclPillars = [
+  const tclPillars: {
+    keyword: string;
+    icon: typeof Brain;
+    mascotId: MascotId;
+    lead: string;
+    summary: string;
+    habits: string[];
+  }[] = [
     {
       keyword: 'Think',
       icon: Brain,
+      mascotId: 'thinking',
       lead: 'Thoughtful thinkers',
       summary: 'Observe before acting, challenge conventions, and build the judgement to think independently.',
       habits: [
@@ -166,6 +171,7 @@ const Mascot: React.FC = () => {
     {
       keyword: 'Create',
       icon: Lightbulb,
+      mascotId: 'drawing',
       lead: 'Imaginative creators',
       summary: 'Turn open inquiry and foundational knowledge into original, practical ideas.',
       habits: [
@@ -178,6 +184,7 @@ const Mascot: React.FC = () => {
     {
       keyword: 'Lead',
       icon: Flame,
+      mascotId: 'standingConfidently',
       lead: 'Responsible leaders',
       summary: 'Empower those around you through everyday integrity rather than position or title.',
       habits: [
@@ -266,17 +273,16 @@ const Mascot: React.FC = () => {
           <div className="lg:col-span-5">
             <figure className="max-w-sm sm:max-w-md mx-auto">
               <div className="rounded-2xl border border-gold/30 bg-white/[0.04] p-2">
-                <div className="aspect-square w-full rounded-lg bg-ivory p-6 sm:p-8 flex items-center justify-center">
-                  <img
-                    src="/mascot/05_Grade_1_and_Above.png"
-                    alt="The TSE Wolf official emblem with upright ears, ivory cheeks, and steady amber eyes"
-                    width={1024}
-                    height={1024}
-                    className="w-full h-full object-contain"
+                <div className="aspect-square w-full rounded-lg bg-ivory p-4 sm:p-6 flex items-end justify-center overflow-hidden">
+                  <MascotCompanion
+                    id="seniorBookHero"
+                    eager
+                    size="xl"
+                    imgClassName="max-h-[260px] sm:max-h-[340px] w-auto object-contain"
                   />
                 </div>
                 <figcaption className="px-3 py-3 border-t border-white/15 flex items-center justify-between gap-2 text-xs">
-                  <span className="text-gold font-medium">The TSE Wolf emblem</span>
+                  <span className="text-gold font-medium">The TSE Wolf</span>
                   <span className="text-white/70">Playgroup to Grade 12</span>
                 </figcaption>
               </div>
@@ -338,9 +344,13 @@ const Mascot: React.FC = () => {
 
                   <div className="h-40 sm:h-44 flex items-end justify-center pb-3 pt-2">
                     <img
-                      src={stage.image}
+                      src={MASCOT_CATALOG[stage.mascotId].src}
                       alt=""
                       aria-hidden="true"
+                      width={MASCOT_CATALOG[stage.mascotId].width}
+                      height={MASCOT_CATALOG[stage.mascotId].height}
+                      loading="lazy"
+                      decoding="async"
                       className={`${stage.cardImageHeight} w-auto object-contain`}
                     />
                   </div>
@@ -423,11 +433,12 @@ const Mascot: React.FC = () => {
             {/* Right Ivory Full Illustration Canvas */}
             <div className="lg:col-span-7 bg-ivory/70 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
               <div className="flex-1 flex items-center justify-center min-h-[260px] sm:min-h-[340px]">
-                <img
+                <MascotCompanion
                   key={activeStage.id}
-                  src={activeStage.image}
-                  alt={activeStage.imageAlt}
-                  className="max-h-[260px] sm:max-h-[360px] w-auto object-contain"
+                  id={activeStage.mascotId}
+                  size="xl"
+                  animate="pop"
+                  imgClassName="max-h-[260px] sm:max-h-[360px] w-auto object-contain"
                 />
               </div>
 
@@ -446,6 +457,14 @@ const Mascot: React.FC = () => {
                   The TSE Wolf · {activeStage.label}
                 </span>
               </div>
+            </div>
+          </div>
+          <div className="max-w-6xl mx-auto">
+            <div className="rounded-2xl bg-white border border-bordercream p-4 sm:p-6 flex flex-col items-center gap-2">
+              <MascotCompanion id="fiveStagesLineup" size="lineup" animate="settle" />
+              <p className="text-xs text-muted text-center">
+                Five progressive stages of the TSE Wolf — Early Years through Advance (AS &amp; A Level)
+              </p>
             </div>
           </div>
         </div>
@@ -556,11 +575,15 @@ const Mascot: React.FC = () => {
                   className="rounded-2xl bg-white/[0.04] border border-white/15 p-6 flex flex-col justify-between transition-colors duration-200 hover:border-gold/50"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-3 mb-5">
+                    <div className="flex items-center justify-between gap-3 mb-4">
                       <span className="text-xs font-medium text-gold">
                         {pillar.lead}
                       </span>
                       <Icon size={18} strokeWidth={1.5} className="text-gold shrink-0" aria-hidden="true" />
+                    </div>
+
+                    <div className="mb-5 flex justify-center">
+                      <MascotCompanion id={pillar.mascotId} variant="badge" size="md" />
                     </div>
 
                     <h3 className="font-serif-display text-3xl font-medium text-white mb-3">

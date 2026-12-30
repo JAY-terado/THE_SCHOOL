@@ -23,6 +23,7 @@ import {
 } from '../utils/validation';
 import PageHeader from '../components/PageHeader';
 import SectionEyebrow from '../components/SectionEyebrow';
+import MascotCompanion from '../components/MascotCompanion';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 
 const Contact: React.FC = () => {
@@ -142,6 +143,9 @@ const Contact: React.FC = () => {
         title="We'd love to"
         titleAccent="hear from you"
         description="Whether you have a question about admissions, want to schedule a campus tour, or wish to meet our educators—our team is ready to assist."
+        bannerImage="/TSE-Hero-Banners(1)/heroes/contact.webp"
+        bannerAlt="Welcoming admissions coordinator smiling while answering a call at the reception desk"
+        bannerPosition="object-[center_20%]"
       />
 
       {/* ── CONTACT MAIN ── */}
@@ -149,14 +153,17 @@ const Contact: React.FC = () => {
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Info Column */}
           <div data-gsap="reveal" className="lg:col-span-5 space-y-6">
-            <div className="space-y-3">
-              <SectionEyebrow>Contact Details</SectionEyebrow>
-              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-                Reach us <span className="text-teal-dark font-normal">any way you like</span>
-              </h2>
-              <p className="text-muted text-sm leading-relaxed">
-                Our admissions and administrative team is available Monday to Saturday during school hours and responds within one working day.
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-3">
+                <SectionEyebrow>Contact Details</SectionEyebrow>
+                <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                  Reach us <span className="text-teal-dark font-normal">any way you like</span>
+                </h2>
+                <p className="text-muted text-sm leading-relaxed">
+                  Our admissions and administrative team is available Monday to Saturday during school hours and responds within one working day.
+                </p>
+              </div>
+              <MascotCompanion id="welcoming" size="sm" animate="settle" className="shrink-0" />
             </div>
 
             <div className="space-y-3.5">
@@ -436,13 +443,15 @@ const Contact: React.FC = () => {
                     initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-center py-12 space-y-4"
+                    className="text-center py-10 space-y-4"
                   >
-                    <div className="w-12 h-12 bg-navy/10 text-navy rounded-full flex items-center justify-center mx-auto">
-                      <Check size={22} strokeWidth={1.5} />
+                    <MascotCompanion id="celebrating" size="md" animate="pop" />
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-navy/10 text-navy px-3 py-1 text-xs font-medium">
+                      <Check size={14} strokeWidth={1.75} aria-hidden="true" />
+                      <span>Message Sent</span>
                     </div>
                     <h3 className="font-serif-display text-2xl font-medium text-navy">
-                      Message Sent
+                      We&apos;ll reply shortly
                     </h3>
                     <p className="text-muted text-sm max-w-sm mx-auto leading-relaxed">
                       Thank you for contacting us. A representative from our team will email or call you within one working day.

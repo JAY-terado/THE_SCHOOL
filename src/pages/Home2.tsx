@@ -32,6 +32,7 @@ import HeroCarousel from '../components/HeroCarousel';
 import type { HeroSlide } from '../components/HeroCarousel';
 import SectionEyebrow from '../components/SectionEyebrow';
 import Home2FacilitiesDirectory from '../components/Home2FacilitiesDirectory';
+import MascotCompanion from '../components/MascotCompanion';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 
 const Home2: React.FC = () => {
@@ -40,39 +41,38 @@ const Home2: React.FC = () => {
 
   const heroSlides: HeroSlide[] = [
     {
-      id: 'excellence',
-      eyebrow: 'Vasai West Colonnade',
-      desktopImage: '/home/hero-desktop.webp',
-      mobileImage: '/home/hero-mobile.webp',
-      imageAlt: 'Students in navy and gold blazers walking through the sunlit colonnade at The School of Excellence',
-      objectPosition: 'object-[center_20%]',
+      id: 'primary',
+      eyebrow: 'Primary School · Grades 1–5',
+      desktopImage: '/TSE-Uniform-Banners/WebP/Primary.webp',
+      imageAlt: 'Two smiling Primary students in navy TSE-crested polo shirts reading an illustrated storybook together',
+      objectPosition: 'object-[70%_18%] md:object-[center_18%]',
       headlineTop: 'WHERE POTENTIAL',
       headlineBottom: 'BECOMES EXCELLENCE',
     },
     {
-      id: 'academics',
-      eyebrow: 'Cambridge Inquiry & STEAM',
-      desktopImage: '/academics/middle-school.webp',
-      imageAlt: 'Middle school students collaborating around a solar-powered sustainable community model',
-      objectPosition: 'object-[center_18%]',
+      id: 'lower-secondary',
+      eyebrow: 'Lower Secondary · Grades 6–8',
+      desktopImage: '/TSE-Uniform-Banners/WebP/Lower-Secondary.webp',
+      imageAlt: 'Two Lower Secondary students in TSE polos assembling a wind turbine and solar-powered sustainable village model',
+      objectPosition: 'object-[68%_18%] md:object-[center_18%]',
       headlineTop: 'WHERE CURIOSITY',
       headlineBottom: 'SHAPES THE FUTURE',
     },
     {
-      id: 'spaces',
-      eyebrow: 'Central Library & Reading Lounge',
-      desktopImage: '/campus/library-lounge.webp',
-      imageAlt: 'Students reading in the sunlit Central Library and Reading Lounge',
-      objectPosition: 'object-[center_28%]',
-      headlineTop: 'WHERE READING',
-      headlineBottom: 'IGNITES IMAGINATION',
+      id: 'upper-secondary',
+      eyebrow: 'Upper Secondary · Grades 9–10',
+      desktopImage: '/TSE-Uniform-Banners/WebP/Upper-Secondary.webp',
+      imageAlt: 'Two Upper Secondary students in TSE polos testing a wooden truss bridge model and sketching blueprints',
+      objectPosition: 'object-[66%_18%] md:object-[center_18%]',
+      headlineTop: 'WHERE IDEAS',
+      headlineBottom: 'BECOME PRECISION',
     },
     {
-      id: 'community',
-      eyebrow: 'Campus Community',
-      desktopImage: '/pages/campus-life.webp',
-      imageAlt: 'Students smiling together in conversation across the sunlit courtyard',
-      objectPosition: 'object-[center_20%]',
+      id: 'as-a-level',
+      eyebrow: 'Advance · AS & A Level',
+      desktopImage: '/TSE-Uniform-Banners/WebP/AS-A-Level.webp',
+      imageAlt: 'Two AS and A Level students in TSE blazers, striped ties, and lab coats inspecting a specimen through a microscope',
+      objectPosition: 'object-[66%_18%] md:object-[center_18%]',
       headlineTop: 'WHERE CHARACTER',
       headlineBottom: 'LEADS WITH PURPOSE',
     },
@@ -689,9 +689,17 @@ const Home2: React.FC = () => {
               </h2>
             </div>
 
-            <p className="text-[#38495e] text-sm sm:text-[15px] leading-relaxed max-w-md">
-              Five progressive stages tailored to how students think, question, and mature—from Playgroup foundations to Grade 12 university readiness.
-            </p>
+            <div className="flex flex-col items-start lg:items-end gap-3 max-w-md">
+              <MascotCompanion
+                id="fiveStagesLineup"
+                size="lineup"
+                animate="settle"
+                className="max-w-xs sm:max-w-sm"
+              />
+              <p className="text-[#38495e] text-sm sm:text-[15px] leading-relaxed lg:text-right">
+                Five progressive stages tailored to how students think, question, and mature—from Playgroup foundations to Grade 12 university readiness.
+              </p>
+            </div>
           </div>
 
           <div
@@ -1659,7 +1667,13 @@ const Home2: React.FC = () => {
               </h2>
             </div>
 
-            <div className="flex items-center gap-2.5 self-start sm:self-auto">
+            <div className="flex items-center gap-3 self-start sm:self-auto">
+              <MascotCompanion
+                id="encouraging"
+                variant="badge"
+                size="xs"
+                className="hidden sm:inline-flex mr-1"
+              />
               <button
                 type="button"
                 aria-label="Previous testimonial"

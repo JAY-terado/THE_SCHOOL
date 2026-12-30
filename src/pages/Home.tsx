@@ -18,6 +18,7 @@ import type { HeroSlide } from '../components/HeroCarousel';
 import FrameworkPanels from '../components/FrameworkPanels';
 import FacilitiesExplorer from '../components/FacilitiesExplorer';
 import SectionEyebrow from '../components/SectionEyebrow';
+import MascotCompanion from '../components/MascotCompanion';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 
 const Home: React.FC = () => {
@@ -449,7 +450,7 @@ const Home: React.FC = () => {
           </svg>
 
           <div className="relative z-10 max-w-7xl mx-auto">
-            <div className="max-w-xl mb-10 space-y-3">
+            <div className="max-w-xl mb-8 space-y-3">
               <SectionEyebrow>From First Steps to Final Year</SectionEyebrow>
               <h2 className="font-serif-display text-4xl sm:text-5xl font-medium text-navy leading-[1.08] tracking-[-0.01em]">
                 A complete journey,<br />
@@ -458,6 +459,15 @@ const Home: React.FC = () => {
               <p className="text-muted text-[15px] leading-relaxed pt-1 max-w-md">
                 Five progressive stages tailored to how students think, question, and mature—from Playgroup foundations to Grade 12 university readiness.
               </p>
+            </div>
+
+            <div className="mb-8 flex justify-center">
+              <MascotCompanion
+                id="fiveStagesLineup"
+                size="lineup"
+                animate="settle"
+                className="max-w-3xl"
+              />
             </div>
 
             <div data-gsap="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 xl:gap-5 xl:items-end">
@@ -567,11 +577,19 @@ const Home: React.FC = () => {
         {/* ── TESTIMONIALS ── */}
         <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-t border-bordercream">
           <div className="max-w-6xl mx-auto">
-            <div className="max-w-xl mb-12 space-y-3">
-              <SectionEyebrow>Parent Voices</SectionEyebrow>
-              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-                What families say <span className="text-teal-dark font-normal">about us</span>
-              </h2>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+              <div className="max-w-xl space-y-3">
+                <SectionEyebrow>Parent Voices</SectionEyebrow>
+                <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                  What families say <span className="text-teal-dark font-normal">about us</span>
+                </h2>
+              </div>
+              <MascotCompanion
+                id="encouraging"
+                variant="badge"
+                size="sm"
+                className="hidden sm:inline-flex"
+              />
             </div>
 
             <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">

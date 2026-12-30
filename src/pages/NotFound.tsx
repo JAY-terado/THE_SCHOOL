@@ -2,11 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import SectionEyebrow from '../components/SectionEyebrow';
+import MascotCompanion from '../components/MascotCompanion';
 
 const NotFound: React.FC = () => {
   return (
-    <section className="py-20 md:py-28 px-4 md:px-8 bg-ivory">
-      <div className="max-w-xl mx-auto text-center space-y-6">
+    <section className="py-16 md:py-24 px-4 md:px-8 bg-ivory">
+      <div className="max-w-xl mx-auto text-center space-y-5">
+        <MascotCompanion id="exploring" size="lg" animate="pop" />
         <SectionEyebrow className="justify-center">Page Not Found · 404</SectionEyebrow>
         <h1 className="font-serif-display text-3xl sm:text-4xl md:text-5xl font-medium text-navy leading-tight">
           This page could not be found

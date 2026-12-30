@@ -12,6 +12,7 @@ import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 import SectionEyebrow from '../components/SectionEyebrow';
+import MascotCompanion from '../components/MascotCompanion';
 
 const Parents: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -139,6 +140,9 @@ const Parents: React.FC = () => {
         title="You are not just parents—"
         titleAccent="you are partners"
         description="At TSE, we believe the best education happens when school and home work together. Here's everything you need to stay informed, involved, and connected."
+        bannerImage="/TSE-Hero-Banners(1)/heroes/parents.webp"
+        bannerAlt="Father and smiling daughter reviewing her drawing together at home"
+        bannerPosition="object-[center_18%]"
       />
 
       {/* ── PARTNERSHIP PHILOSOPHY ── */}
@@ -158,6 +162,12 @@ const Parents: React.FC = () => {
             <p className="text-muted text-[15px] leading-relaxed">
               Our parents are not spectators. They are partners—and we treat them that way in every interaction.
             </p>
+            <MascotCompanion
+              id="mentoring"
+              size="md"
+              animate="settle"
+              className="pt-2"
+            />
           </div>
 
           <div data-gsap="stagger" className="lg:col-span-5 space-y-4">
@@ -188,11 +198,14 @@ const Parents: React.FC = () => {
       {/* ── SUPPORT SYSTEMS ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-cream border-t border-b border-bordercream">
         <div className="max-w-6xl mx-auto">
-          <div className="max-w-xl mb-12 space-y-3">
-            <SectionEyebrow>How We Keep You Connected</SectionEyebrow>
-            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              Support systems built for modern families
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div className="max-w-xl space-y-3">
+              <SectionEyebrow>How We Keep You Connected</SectionEyebrow>
+              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                Support systems built for modern families
+              </h2>
+            </div>
+            <MascotCompanion id="laptopDigital" size="md" animate="settle" />
           </div>
 
           <div data-gsap="stagger" className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
@@ -293,11 +306,14 @@ const Parents: React.FC = () => {
       {/* ── PARENT FAQS ── */}
       <section className="py-12 sm:py-16 xl:py-24 px-4 sm:px-6 xl:px-8 bg-ivory">
         <div className="max-w-3xl mx-auto">
-          <div className="mb-12 space-y-3">
-            <SectionEyebrow>Parent FAQs</SectionEyebrow>
-            <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
-              Common questions from families
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div className="space-y-3">
+              <SectionEyebrow>Parent FAQs</SectionEyebrow>
+              <h2 className="font-serif-display text-3xl md:text-4xl font-medium text-navy leading-[1.15]">
+                Common questions from families
+              </h2>
+            </div>
+            <MascotCompanion id="askingQuestions" size="sm" animate="settle" />
           </div>
 
           <div className="space-y-3">
